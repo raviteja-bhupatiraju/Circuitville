@@ -1,0 +1,123 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w7-2-toggle
+world: input-islands
+order: 2
+title: A lamp that remembers
+type: remix
+teaches:
+- events
+- button
+- code
+story: A press can flip a lamp and keep it flipped.
+briefing: Run the program and use the button to **toggle** the lamp on and off.
+tutorial:
+- title: Toggle
+  text: '`toggle()` flips the LED to the opposite state. Press once = on. Press again = off.'
+- title: Events
+  text: '`btn.when_pressed = led.toggle` tells the Pi to call `toggle` **each time** the button is pressed.'
+recap: when_pressed runs your code each time the button is pressed.
+quiz:
+  q: '`btn.when_pressed = led.toggle` runs toggle…'
+  options:
+  - Every time the button is pressed
+  - Once at the start
+  - Never
+  answer: 0
+  why: 'It registers an event: do this whenever the button is pressed.'
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: btn
+      type: button
+    wires: &id003
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+    - - c1.GPIO2
+      - btn.b
+    - - btn.a
+      - c1.GND_9
+  pi: true
+  locked:
+  - c1
+  - led
+  - led_r
+  - btn
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED, Button
+    from signal import pause
+
+    led = LED(17)
+    button = Button(2, bounce_time=0.05)    # ignore contact bounce shorter than 50 ms
+
+    button.when_pressed = led.toggle        # on -> off -> on ...
+
+    pause()
+goals:
+- id: s1
+  text: Each press flips the lamp
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 17
+      count: 2
+    - kind: pin_input_changed
+      pin: 2
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Press Run, then click and hold the button on the canvas, then let go. Do it twice.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    - id: btn
+      type: button
+    wires: *id003
+  script:
+  - at: 1.0
+    press: btn
+  - at: 1.2
+    release: btn
+  - at: 2.5
+    press: btn
+  - at: 2.7
+    release: btn
+  seconds: 5
+  stars: 2
+  code: |
+    from gpiozero import LED, Button
+    from signal import pause
+
+    led = LED(17)
+    button = Button(2, bounce_time=0.05)    # ignore contact bounce shorter than 50 ms
+
+    button.when_pressed = led.toggle        # on -> off -> on ...
+
+    pause()

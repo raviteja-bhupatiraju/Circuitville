@@ -1,0 +1,173 @@
+{
+ "id": "e04-01-capacitor-charging",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E4.1",
+ "chapter": "Capacitors and Inductors",
+ "chapter_no": 4,
+ "order": 1,
+ "level": 2,
+ "title": "Charging a capacitor",
+ "summary": "Charge a capacitor through a resistor and watch its voltage climb along the RC curve.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Toggle switch",
+  "1× Ammeter",
+  "1× Resistor 10 kΩ",
+  "1× Capacitor 100 µF",
+  "1× Voltmeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → SW1 Pin A",
+  "SW1 Pin B → AM1 + (current in)",
+  "AM1 − (current out) → R1 A",
+  "R1 B → C1 + (long leg)",
+  "C1 − (short leg) → BT1 − (negative, 0 V)",
+  "VM1 + (red probe) → C1 + (long leg)",
+  "VM1 − (black probe) → C1 − (short leg)"
+ ],
+ "lesson": "# Charging a capacitor\n\n*Basic Electronics · Chapter 4: Capacitors and Inductors · Level 2/3*\n\n> Charge a capacitor through a resistor and watch its voltage climb along the RC curve.\n\n## You will learn\n- What a capacitor stores\n- The time constant τ = R × C\n- That the charging current starts high and falls to zero\n\n## What you need\n- 1× Battery 9 V\n- 1× Toggle switch\n- 1× Ammeter\n- 1× Resistor 10 kΩ\n- 1× Capacitor 100 µF\n- 1× Voltmeter\n\n## How it works\nA **capacitor** stores electric charge on two plates separated by an insulator. Its size is the **capacitance**, measured in **farads**; real parts are **microfarads (µF)**.\n\nWhen you close the switch an *empty* capacitor looks like a wire, so the current starts at its maximum `9 V ÷ 10 kΩ = 0.9 mA`. As charge builds up, the capacitor's own voltage opposes the battery and the current **falls** until, when the capacitor reaches 9 V, it stops. A full capacitor looks like a break in the wire.\n\nThe speed is set by the **time constant** `τ = R × C = 10 kΩ × 100 µF = 1 s`. After 1 τ the capacitor has reached **63 %** of the supply (5.7 V); after 3 τ, 95 %; after 5 τ, 99 %.\n\nUse the **Speed** control in the toolbar to watch faster.\n\n## Wiring\n1. BT1 + (positive) → SW1 Pin A\n2. SW1 Pin B → AM1 + (current in)\n3. AM1 − (current out) → R1 A\n4. R1 B → C1 + (long leg)\n5. C1 − (short leg) → BT1 − (negative, 0 V)\n6. VM1 + (red probe) → C1 + (long leg)\n7. VM1 − (black probe) → C1 − (short leg)\n\n## Key ideas\n- τ = R × C — ohms × farads = seconds\n- 63 % in one τ — the curve is exponential\n- Current falls as it charges — full capacitor = no current\n\n## Try this\n- Press **Pause**, then **Step** to advance in 10 ms steps and read the meters.\n- Select the capacitor and press **Discharge** in the inspector: it empties and you can charge it again.\n- Change R to 22 kΩ: τ doubles and it charges more slowly.\n- How long does it take to reach 5.7 V? Pause and measure.\n\n## Common mistakes\n- Expecting the capacitor to charge instantly: with a resistor it takes about 5 τ.\n- Using a capacitor with too low a voltage rating: above `max_v` Circuitville shows an overvoltage error.\n\n## Read more\n- `concepts/capacitors-and-rc` (Docs tab)\n- `components/capacitor` (Docs tab)\n",
+ "stretch": [
+  "How long does it take to reach 5.7 V? Pause and measure.",
+  "Press **Pause**, then **Step** to advance in 10 ms steps and read the meters.",
+  "Select the capacitor and press **Discharge** in the inspector: it empties and you can charge it again.",
+  "Change R to 22 kΩ: τ doubles and it charges more slowly."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "sw",
+    "type": "toggle_switch",
+    "params": {}
+   },
+   {
+    "id": "am",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "r",
+    "type": "resistor",
+    "params": {
+     "ohms": 10000
+    }
+   },
+   {
+    "id": "c",
+    "type": "capacitor",
+    "params": {
+     "uf": 100
+    }
+   },
+   {
+    "id": "vm",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "sw.a"
+   ],
+   [
+    "sw.b",
+    "am.in"
+   ],
+   [
+    "am.out",
+    "r.a"
+   ],
+   [
+    "r.b",
+    "c.a"
+   ],
+   [
+    "c.b",
+    "bat.minus"
+   ],
+   [
+    "vm.plus",
+    "c.a"
+   ],
+   [
+    "vm.minus",
+    "c.b"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Toggle switch, 1× Ammeter, 1× Resistor 10 kΩ, 1× Capacitor 100 µF, 1× Voltmeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "toggle_switch": 1,
+     "ammeter": 1,
+     "resistor": 1,
+     "capacitor": 1,
+     "voltmeter": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Close the switch",
+   "text": "Click the switch. The ammeter jumps to about **0.9 mA** (the empty capacitor acts like a wire) and then falls.",
+   "check": {
+    "kind": "band",
+    "type": "ammeter",
+    "key": "ma",
+    "lo": 0.8,
+    "hi": 1.0
+   },
+   "hint": "The reading only lasts a moment. Try again after pressing Discharge."
+  },
+  {
+   "title": "Wait for it to charge",
+   "text": "Wait until the voltmeter passes **8.5 V** (about 3 time constants).",
+   "check": {
+    "kind": "reached",
+    "type": "voltmeter",
+    "key": "volts",
+    "high": 8.5
+   },
+   "hint": "Increase the Speed to 5× if you don't want to wait."
+  }
+ ],
+ "script": [
+  {
+   "at": 0.5,
+   "set": [
+    "sw",
+    "closed",
+    true
+   ]
+  }
+ ],
+ "seconds": 6,
+ "concepts": [
+  "concepts/capacitors-and-rc",
+  "components/capacitor"
+ ]
+}

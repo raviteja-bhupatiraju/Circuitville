@@ -1,0 +1,153 @@
+{
+ "id": "07-01-relay-lamp",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Power and Motion",
+ "chapter_no": 7,
+ "order": 1,
+ "level": 3,
+ "title": "A relay clicks a lamp",
+ "summary": "A GPIO pin switches a separate power circuit through a relay.",
+ "parts": [
+  "1× Relay module (1 channel)",
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → K1 VCC (5V)",
+  "Pi pin 6 (GND) → K1 GND",
+  "Pi pin 11 (GPIO17, BCM 17) → K1 IN",
+  "Pi pin 1 (3V3) → K1 COM",
+  "K1 NO → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# A relay clicks a lamp\n\n*Circuitville Starter Kit · Chapter 7: Power and Motion · Level 3/3*\n\n> A GPIO pin switches a separate power circuit through a relay.\n\n## You will learn\n- Switching a separate circuit\n- COM / NO / NC\n- Why relays need 5 V\n\n## What you need\n- 1× Relay module (1 channel)\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA relay is a switch moved by an electromagnet, so the circuit it switches is completely separate from the Pi. The module's **IN** pin takes a GPIO signal; its **VCC** needs **5 V** (the coil is hungry: about 70 mA). The three contacts: **COM** (common), **NO** (normally open — connected only when the relay is ON) and **NC** (normally closed). Here the 'lamp' is an LED on its own supply path. **Never connect mains electricity**; use low-voltage loads only.\n\n## Wiring\n1. Pi pin 2 (5V) → K1 VCC (5V)\n2. Pi pin 6 (GND) → K1 GND\n3. Pi pin 11 (GPIO17, BCM 17) → K1 IN\n4. Pi pin 1 (3V3) → K1 COM\n5. K1 NO → R1 B\n6. R1 A → D1 + anode\n7. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import OutputDevice\nfrom time import sleep\n\nrelay = OutputDevice(17, active_high=True, initial_value=False)\n\nwhile True:\n    relay.on()          # coil energised: COM connects to NO, the lamp lights\n    sleep(2)\n    relay.off()\n    sleep(2)\n```\n- `OutputDevice(17, active_high=True)` — a generic on/off pin; many modules are *active-low*: use `active_high=False`\n\n## Try this\n- Move the lamp to NC: now it is on when the relay is off.\n- Switch it with a button.\n\n## Common mistakes\n- Powering VCC from 3V3: the relay label shows 'needs 5 V'.\n- Active-low modules: the relay clicks on at start-up.\n\n## Read more\n- `concepts/transistor-switch` (Docs tab)\n",
+ "stretch": [
+  "Move the lamp to NC: now it is on when the relay is off.",
+  "Switch it with a button."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "rl",
+    "type": "relay_1ch",
+    "params": {}
+   },
+   {
+    "id": "lamp",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "lamp_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "rl.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "rl.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "rl.in"
+   ],
+   [
+    "c1.3V3_1",
+    "rl.com"
+   ],
+   [
+    "rl.no",
+    "lamp_r.b"
+   ],
+   [
+    "lamp_r.a",
+    "lamp.anode"
+   ],
+   [
+    "lamp.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import OutputDevice\nfrom time import sleep\n\nrelay = OutputDevice(17, active_high=True, initial_value=False)\n\nwhile True:\n    relay.on()          # coil energised: COM connects to NO, the lamp lights\n    sleep(2)\n    relay.off()\n    sleep(2)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Relay module (1 channel), 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "relay_1ch": 1,
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "relay_1ch"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "ever_lit"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "relay_1ch",
+      "flag": "closed"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 9,
+ "concepts": [
+  "concepts/transistor-switch"
+ ]
+}

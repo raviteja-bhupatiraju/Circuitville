@@ -1,0 +1,177 @@
+{
+ "id": "e02-01-series",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E2.1",
+ "chapter": "Resistors in Circuits",
+ "chapter_no": 2,
+ "order": 1,
+ "level": 1,
+ "title": "Resistors in series",
+ "summary": "Two resistors one after the other: the resistances add and the voltage is shared.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Ammeter",
+  "1× Resistor 1 kΩ",
+  "1× Resistor 2 kΩ",
+  "2× Voltmeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → AM1 + (current in)",
+  "AM1 − (current out) → R1 A",
+  "R1 B → R2 A",
+  "R2 B → BT1 − (negative, 0 V)",
+  "VM1 + (red probe) → R1 A",
+  "VM1 − (black probe) → R1 B",
+  "VM2 + (red probe) → R2 A",
+  "VM2 − (black probe) → R2 B"
+ ],
+ "lesson": "# Resistors in series\n\n*Basic Electronics · Chapter 2: Resistors in Circuits · Level 1/3*\n\n> Two resistors one after the other: the resistances add and the voltage is shared.\n\n## You will learn\n- How resistors in series add\n- How the voltage is shared between them\n- That the same current flows through both\n\n## What you need\n- 1× Battery 9 V\n- 1× Ammeter\n- 1× Resistor 1 kΩ\n- 1× Resistor 2 kΩ\n- 2× Voltmeter\n\n## How it works\nWhen resistors are connected **one after another** (in series) there is only one path, so the same current flows through both. Their resistances **add**:\n\n`R_total = R1 + R2 = 1 kΩ + 2 kΩ = 3 kΩ`\n\nThe current is `I = V ÷ R_total = 9 V ÷ 3 kΩ = 3 mA`. Each resistor then drops `V = I × R`: 3 mA × 1 kΩ = **3 V** across R1 and 3 mA × 2 kΩ = **6 V** across R2. 3 + 6 = 9 V.\n\nThe bigger resistor takes the bigger share of the voltage. This idea becomes the voltage divider in a later lesson.\n\n## Wiring\n1. BT1 + (positive) → AM1 + (current in)\n2. AM1 − (current out) → R1 A\n3. R1 B → R2 A\n4. R2 B → BT1 − (negative, 0 V)\n5. VM1 + (red probe) → R1 A\n6. VM1 − (black probe) → R1 B\n7. VM2 + (red probe) → R2 A\n8. VM2 − (black probe) → R2 B\n\n## Key ideas\n- Total — R_total = R1 + R2 + …\n- Same current — one path, so one current\n- Shared voltage — each drop = I × R, and they add up to the battery voltage\n\n## Try this\n- Change R2 to 1 kΩ: the current rises to 4.5 mA and the two voltages become equal.\n- Add a third 1 kΩ resistor in series. Predict the current before checking.\n- Remove R2 and join R1 straight to the battery's −: the current jumps to 9 mA.\n- Predict the current and both voltages for R1 = 470 Ω and R2 = 530 Ω.\n\n## Common mistakes\n- Adding resistances in the wrong units (1 kΩ + 500 Ω = 1.5 kΩ, not 501).\n- Thinking the first resistor 'uses up' the current. It uses up *voltage*; the current is the same.\n\n## Read more\n- `concepts/series-and-parallel` (Docs tab)\n- `concepts/ohms-law` (Docs tab)\n",
+ "stretch": [
+  "Predict the current and both voltages for R1 = 470 Ω and R2 = 530 Ω.",
+  "Change R2 to 1 kΩ: the current rises to 4.5 mA and the two voltages become equal.",
+  "Add a third 1 kΩ resistor in series. Predict the current before checking.",
+  "Remove R2 and join R1 straight to the battery's −: the current jumps to 9 mA."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "am",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 2000
+    }
+   },
+   {
+    "id": "v1",
+    "type": "voltmeter",
+    "params": {}
+   },
+   {
+    "id": "v2",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "am.in"
+   ],
+   [
+    "am.out",
+    "r1.a"
+   ],
+   [
+    "r1.b",
+    "r2.a"
+   ],
+   [
+    "r2.b",
+    "bat.minus"
+   ],
+   [
+    "v1.plus",
+    "r1.a"
+   ],
+   [
+    "v1.minus",
+    "r1.b"
+   ],
+   [
+    "v2.plus",
+    "r2.a"
+   ],
+   [
+    "v2.minus",
+    "r2.b"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Ammeter, 1× Resistor 1 kΩ, 1× Resistor 2 kΩ, 2× Voltmeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "ammeter": 1,
+     "resistor": 2,
+     "voltmeter": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Total current",
+   "text": "The ammeter should read **3 mA** (9 V ÷ 3 kΩ).",
+   "check": {
+    "kind": "band",
+    "type": "ammeter",
+    "key": "ma",
+    "lo": 2.8,
+    "hi": 3.2
+   }
+  },
+  {
+   "title": "Shared voltage",
+   "text": "The voltmeters read **3 V** and **6 V**. Together that is the full 9 V.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "band",
+      "type": "voltmeter",
+      "key": "volts",
+      "lo": 2.8,
+      "hi": 3.2
+     },
+     {
+      "kind": "band",
+      "type": "voltmeter",
+      "key": "volts",
+      "lo": 5.8,
+      "hi": 6.2
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 3,
+ "concepts": [
+  "concepts/series-and-parallel",
+  "concepts/ohms-law"
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "id": "06-04-touch-lamp",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sensors",
+ "chapter_no": 6,
+ "order": 4,
+ "level": 2,
+ "title": "Touch lamp",
+ "summary": "Tap a touch pad to toggle a light.",
+ "parts": [
+  "1× Touch sensor (TTP223)",
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → SN1 VCC",
+  "Pi pin 9 (GND) → SN1 GND",
+  "SN1 OUT → Pi pin 11 (GPIO17, BCM 17)",
+  "Pi pin 13 (GPIO27, BCM 27) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Touch lamp\n\n*Circuitville Starter Kit · Chapter 6: Sensors · Level 2/3*\n\n> Tap a touch pad to toggle a light.\n\n## You will learn\n- `pull_up=False`\n- Active-high inputs\n\n## What you need\n- 1× Touch sensor (TTP223)\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA button to GND needs the pull-up resistor. The touch module actively drives its OUT pin HIGH when touched and LOW otherwise, so we use `pull_up=False` (a pull-down) to match. If you left the default the pin would read the opposite way.\n\n## Wiring\n1. Pi pin 1 (3V3) → SN1 VCC\n2. Pi pin 9 (GND) → SN1 GND\n3. SN1 OUT → Pi pin 11 (GPIO17, BCM 17)\n4. Pi pin 13 (GPIO27, BCM 27) → R1 B\n5. R1 A → D1 + anode\n6. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import Button, LED\nfrom signal import pause\n\npad = Button(17, pull_up=False)     # the module drives OUT HIGH when touched\nled = LED(27)\n\npad.when_pressed = led.toggle\npause()\n```\n- `Button(17, pull_up=False)` — pressed = HIGH\n\n## Try this\n- Dim the lamp with a second tap using `PWMLED`.\n\n## Common mistakes\n- Using `Button(17)` with the default pull-up.\n\n## Read more\n- `concepts/floating-input` (Docs tab)\n",
+ "stretch": [
+  "Dim the lamp with a second tap using `PWMLED`."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "pad",
+    "type": "touch_ttp223",
+    "params": {}
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "pad.vcc"
+   ],
+   [
+    "c1.GND_9",
+    "pad.gnd"
+   ],
+   [
+    "pad.out",
+    "c1.GPIO17"
+   ],
+   [
+    "c1.GPIO27",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Button, LED\nfrom signal import pause\n\npad = Button(17, pull_up=False)     # the module drives OUT HIGH when touched\nled = LED(27)\n\npad.when_pressed = led.toggle\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Touch sensor (TTP223), 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "touch_ttp223": 1,
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "touch_ttp223"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 27,
+      "count": 2
+     },
+     {
+      "kind": "comp_flag",
+      "type": "touch_ttp223",
+      "flag": "touch"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "pad"
+  },
+  {
+   "at": 1.3,
+   "release": "pad"
+  },
+  {
+   "at": 2.5,
+   "press": "pad"
+  },
+  {
+   "at": 2.8,
+   "release": "pad"
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/floating-input"
+ ]
+}

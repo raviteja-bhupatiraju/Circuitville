@@ -1,0 +1,62 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: b1-canvas
+world: boot-camp
+order: 1
+title: Meet the canvas
+type: build
+teaches:
+- interface
+story: Every circuit starts with a power source.
+briefing: Put a **battery** on the canvas.
+tutorial:
+- title: The canvas
+  text: The big dark area in the middle is your **canvas**. This is where you build circuits.
+- title: Parts list
+  text: On the left is the **Parts** list. Find the battery (look under *Power*). **Click it** or **drag
+    it** onto the canvas.
+- title: Move and fit
+  text: Drag a part to move it. Scroll to zoom. Press **F** to fit everything on screen.
+recap: 'Every circuit starts on the canvas: place parts from the Parts list.'
+quiz:
+  q: Where do you find new parts?
+  options:
+  - In the Parts list on the left
+  - In the Console
+  - In the Problems list
+  answer: 0
+  why: The Parts list on the left holds every part. Click one or drag it onto the canvas.
+start:
+  circuit: empty
+  pi: false
+  palette:
+    allow:
+    - battery
+goals:
+- id: bat
+  text: A battery is on the canvas
+  when:
+    kind: has_components
+    types:
+      battery: 1
+stars:
+- text: Move the battery (drag it somewhere else)
+  when:
+    kind: parts_count
+    min: 1
+- text: Put only one battery
+  when:
+    kind: parts_count
+    max: 1
+hints:
+- text: Search the Parts list for "battery". Then click it once.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    wires: []
+  seconds: 1
+  stars: 3

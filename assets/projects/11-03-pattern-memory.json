@@ -1,0 +1,359 @@
+{
+ "id": "11-03-pattern-memory",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 3,
+ "level": 3,
+ "title": "Pattern memory game",
+ "summary": "Watch four lights flash a pattern, then repeat it with the buttons.",
+ "parts": [
+  "1× Red LED",
+  "4× Resistor 330 Ω",
+  "1× Green LED",
+  "1× Blue LED",
+  "1× Yellow LED",
+  "4× Push button",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)",
+  "Pi pin 15 (GPIO22, BCM 22) → R3 B",
+  "R3 A → D3 + anode",
+  "D3 − cathode → Pi pin 9 (GND)",
+  "Pi pin 16 (GPIO23, BCM 23) → R4 B",
+  "R4 A → D4 + anode",
+  "D4 − cathode → Pi pin 14 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B",
+  "SW2 Pin A → Pi pin 9 (GND)",
+  "Pi pin 7 (GPIO4, BCM 4) → SW3 Pin B",
+  "SW3 Pin A → Pi pin 9 (GND)",
+  "Pi pin 19 (GPIO10, BCM 10) → SW4 Pin B",
+  "SW4 Pin A → Pi pin 9 (GND)",
+  "Pi pin 18 (GPIO24, BCM 24) → BZ1 +",
+  "BZ1 − → Pi pin 14 (GND)"
+ ],
+ "lesson": "# Pattern memory game\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> Watch four lights flash a pattern, then repeat it with the buttons.\n\n## You will learn\n- Lists of numbers as data\n- Loops that wait for input\n- Comparing two lists\n\n## What you need\n- 1× Red LED\n- 4× Resistor 330 Ω\n- 1× Green LED\n- 1× Blue LED\n- 1× Yellow LED\n- 4× Push button\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe pattern is a list of light numbers. `show()` plays it; `read_player()` collects button presses until there are enough, then we compare the two lists. `wait_for_release()` stops one long press counting twice. Make the pattern longer, or make it random: `random.choice(range(4))`.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 13 (GPIO27, BCM 27) → R2 B\n5. R2 A → D2 + anode\n6. D2 − cathode → Pi pin 9 (GND)\n7. Pi pin 15 (GPIO22, BCM 22) → R3 B\n8. R3 A → D3 + anode\n9. D3 − cathode → Pi pin 9 (GND)\n10. Pi pin 16 (GPIO23, BCM 23) → R4 B\n11. R4 A → D4 + anode\n12. D4 − cathode → Pi pin 14 (GND)\n13. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n14. SW1 Pin A → Pi pin 9 (GND)\n15. Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B\n16. SW2 Pin A → Pi pin 9 (GND)\n17. Pi pin 7 (GPIO4, BCM 4) → SW3 Pin B\n18. SW3 Pin A → Pi pin 9 (GND)\n19. Pi pin 19 (GPIO10, BCM 10) → SW4 Pin B\n20. SW4 Pin A → Pi pin 9 (GND)\n21. Pi pin 18 (GPIO24, BCM 24) → BZ1 +\n22. BZ1 − → Pi pin 14 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED, Button, Buzzer\nfrom time import sleep\n\nlights = [LED(17), LED(27), LED(22), LED(23)]\nbuttons = [Button(2), Button(3), Button(4), Button(10)]\nbuzzer = Buzzer(24)\nPATTERN = [0, 2, 1]                           # the pattern to remember (try longer ones!)\n\ndef show(pattern):\n    for i in pattern:\n        lights[i].on(); sleep(0.4); lights[i].off(); sleep(0.2)\n\ndef read_player(count):\n    entered = []\n    while len(entered) < count:\n        for i, b in enumerate(buttons):\n            if b.is_pressed:\n                entered.append(i)\n                lights[i].on(); b.wait_for_release(); lights[i].off()\n        sleep(0.02)\n    return entered\n\nprint(\"Watch...\")\nshow(PATTERN)\nprint(\"Your turn!\")\nif read_player(len(PATTERN)) == PATTERN:\n    print(\"You win!\")\n    for _ in range(3):\n        buzzer.on(); sleep(0.1); buzzer.off(); sleep(0.1)\nelse:\n    print(\"Wrong pattern\")\n```\n- `PATTERN = [0, 2, 1]` — light numbers in order\n- `entered == PATTERN` — lists match if every item matches\n\n## Try this\n- Add a growing pattern (Simon).\n- Add a different sound per light.\n\n## Common mistakes\n- Mixing up which button is which light.\n",
+ "stretch": [
+  "Add a growing pattern (Simon).",
+  "Add a different sound per light."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "l0",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "l0_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l1",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "l1_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l2",
+    "type": "led",
+    "params": {
+     "color": "blue"
+    }
+   },
+   {
+    "id": "l2_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l3",
+    "type": "led",
+    "params": {
+     "color": "yellow"
+    }
+   },
+   {
+    "id": "l3_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "b0",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "b1",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "b2",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "b3",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "l0_r.b"
+   ],
+   [
+    "l0_r.a",
+    "l0.anode"
+   ],
+   [
+    "l0.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "l1_r.b"
+   ],
+   [
+    "l1_r.a",
+    "l1.anode"
+   ],
+   [
+    "l1.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO22",
+    "l2_r.b"
+   ],
+   [
+    "l2_r.a",
+    "l2.anode"
+   ],
+   [
+    "l2.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO23",
+    "l3_r.b"
+   ],
+   [
+    "l3_r.a",
+    "l3.anode"
+   ],
+   [
+    "l3.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO2",
+    "b0.b"
+   ],
+   [
+    "b0.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO3",
+    "b1.b"
+   ],
+   [
+    "b1.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO4",
+    "b2.b"
+   ],
+   [
+    "b2.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO10",
+    "b3.b"
+   ],
+   [
+    "b3.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO24",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_14"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED, Button, Buzzer\nfrom time import sleep\n\nlights = [LED(17), LED(27), LED(22), LED(23)]\nbuttons = [Button(2), Button(3), Button(4), Button(10)]\nbuzzer = Buzzer(24)\nPATTERN = [0, 2, 1]                           # the pattern to remember (try longer ones!)\n\ndef show(pattern):\n    for i in pattern:\n        lights[i].on(); sleep(0.4); lights[i].off(); sleep(0.2)\n\ndef read_player(count):\n    entered = []\n    while len(entered) < count:\n        for i, b in enumerate(buttons):\n            if b.is_pressed:\n                entered.append(i)\n                lights[i].on(); b.wait_for_release(); lights[i].off()\n        sleep(0.02)\n    return entered\n\nprint(\"Watch...\")\nshow(PATTERN)\nprint(\"Your turn!\")\nif read_player(len(PATTERN)) == PATTERN:\n    print(\"You win!\")\n    for _ in range(3):\n        buzzer.on(); sleep(0.1); buzzer.off(); sleep(0.1)\nelse:\n    print(\"Wrong pattern\")\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 4× Resistor 330 Ω, 1× Green LED, 1× Blue LED, 1× Yellow LED, 4× Push button, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 4,
+     "resistor": 4,
+     "button": 4,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO22",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO23",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO3",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO4",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO10",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO24",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "You win!"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 5.0,
+   "press": "b0"
+  },
+  {
+   "at": 5.5,
+   "release": "b0"
+  },
+  {
+   "at": 6.2,
+   "press": "b2"
+  },
+  {
+   "at": 6.7,
+   "release": "b2"
+  },
+  {
+   "at": 7.4,
+   "press": "b1"
+  },
+  {
+   "at": 7.9,
+   "release": "b1"
+  }
+ ],
+ "seconds": 12,
+ "concepts": []
+}

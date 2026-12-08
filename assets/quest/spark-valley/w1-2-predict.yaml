@@ -1,0 +1,119 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w1-2-predict
+world: spark-valley
+order: 2
+title: Guess the current
+type: predict
+teaches:
+- current
+- ohms-law
+story: Scientists predict first, then test.
+briefing: The ammeter measures current in **milliamps (mA)**. Guess what it will read, type your guess,
+  then see how close you were.
+tutorial:
+- title: Meet the ammeter
+  text: The round part with the **A** is an **ammeter**. It is a meter that shows how much current is
+    flowing. You do not need to build anything here. Just guess first!
+- title: Current
+  text: '**Current** is how much electricity flows each second. We measure it in **amps**. A milliamp
+    (mA) is one thousandth of an amp, so 0.015 A is 15 mA.'
+- title: Ohm's law, the short version
+  text: Current = voltage ÷ resistance. The resistor gets the battery's 9 V minus the LED's 2 V, so work
+    out **(9 V − 2 V) ÷ 470 Ω**. Use a calculator!
+recap: Current = (supply voltage − LED voltage) ÷ resistance.
+quiz:
+  q: If the resistor gets bigger, the current gets…
+  options:
+  - Smaller
+  - Bigger
+  - Stays the same
+  answer: 0
+  why: More resistance means less current, like a narrower pipe lets less water through.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: am
+      type: ammeter
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - am.in
+    - - am.out
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  pi: false
+  locked:
+  - bat
+  - am
+  - r1
+  - d1
+  palette:
+    allow: []
+goals:
+- id: guess
+  text: Your guess is within 25% of the real value
+  when:
+    kind: prediction_within
+    tolerance_pct: 25
+stars:
+- text: Within 10%
+  when:
+    kind: prediction_within
+    tolerance_pct: 10
+- text: Within 5%
+  when:
+    kind: prediction_within
+    tolerance_pct: 5
+predict:
+  question: How many mA will the ammeter show?
+  unit: mA
+  of:
+    comp: am
+    key: ma
+  tolerance_pct: 25
+hints:
+- text: Voltage across the resistor ≈ 9 V − 2 V = 7 V. Current = voltage ÷ resistance.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: am
+      type: ammeter
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - am.in
+    - - am.out
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  guess: 14.8
+  seconds: 1
+  stars: 3

@@ -1,0 +1,124 @@
+{
+ "id": "04-04-twinkle",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sound",
+ "chapter_no": 4,
+ "order": 4,
+ "level": 2,
+ "title": "Twinkle, twinkle: play a tune",
+ "summary": "Store a melody as data and play it with a loop.",
+ "parts": [
+  "1× Passive buzzer",
+  "1× Resistor 150 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Twinkle, twinkle: play a tune\n\n*Circuitville Starter Kit · Chapter 4: Sound · Level 2/3*\n\n> Store a melody as data and play it with a loop.\n\n## You will learn\n- Data-driven programs: a list of tuples\n- Unpacking `for note, beats in tune`\n- Tempo as a variable\n\n## What you need\n- 1× Passive buzzer\n- 1× Resistor 150 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nInstead of 14 separate `play` calls we describe the tune as a list and loop over it. To change the song you edit the data, not the logic. `BEAT` sets the speed.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → BZ1 +\n3. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import TonalBuzzer\nfrom gpiozero.tones import Tone\nfrom time import sleep\n\nbuzzer = TonalBuzzer(17)\n\n# (note, beats) pairs: the tune is just data\ntune = [(\"C4\", 1), (\"C4\", 1), (\"G4\", 1), (\"G4\", 1), (\"A4\", 1), (\"A4\", 1), (\"G4\", 2),\n        (\"F4\", 1), (\"F4\", 1), (\"E4\", 1), (\"E4\", 1), (\"D4\", 1), (\"D4\", 1), (\"C4\", 2)]\nBEAT = 0.3\n\nfor note, beats in tune:\n    buzzer.play(Tone(note))\n    sleep(beats * BEAT * 0.9)     # sound for most of the beat...\n    buzzer.stop()\n    sleep(beats * BEAT * 0.1)     # ...then a tiny gap so repeated notes are separate\nprint(\"done\")\n```\n- `for note, beats in tune:` — takes each pair apart\n- `sleep(beats * BEAT * 0.9)` — note length depends on the beats\n\n## Try this\n- Add a rest as `(None, 1)` and handle it with `if note is None`.\n- Write another tune (Happy Birthday!).\n\n## Common mistakes\n- Forgetting the gap: repeated notes blur together.\n",
+ "stretch": [
+  "Add a rest as `(None, 1)` and handle it with `if note is None`.",
+  "Write another tune (Happy Birthday!)."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "bz",
+    "type": "passive_buzzer",
+    "params": {}
+   },
+   {
+    "id": "bzr",
+    "type": "resistor",
+    "params": {
+     "ohms": 150
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "bzr.b"
+   ],
+   [
+    "bzr.a",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import TonalBuzzer\nfrom gpiozero.tones import Tone\nfrom time import sleep\n\nbuzzer = TonalBuzzer(17)\n\n# (note, beats) pairs: the tune is just data\ntune = [(\"C4\", 1), (\"C4\", 1), (\"G4\", 1), (\"G4\", 1), (\"A4\", 1), (\"A4\", 1), (\"G4\", 2),\n        (\"F4\", 1), (\"F4\", 1), (\"E4\", 1), (\"E4\", 1), (\"D4\", 1), (\"D4\", 1), (\"C4\", 2)]\nBEAT = 0.3\n\nfor note, beats in tune:\n    buzzer.play(Tone(note))\n    sleep(beats * BEAT * 0.9)     # sound for most of the beat...\n    buzzer.stop()\n    sleep(beats * BEAT * 0.1)     # ...then a tiny gap so repeated notes are separate\nprint(\"done\")\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Passive buzzer, 1× Resistor 150 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "passive_buzzer": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "passive_buzzer"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "passive_buzzer",
+      "key": "freq",
+      "high": 430
+     },
+     {
+      "kind": "console_contains",
+      "text": "done"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 14,
+ "concepts": []
+}

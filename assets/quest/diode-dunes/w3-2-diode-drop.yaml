@@ -1,0 +1,111 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w3-2-diode-drop
+world: diode-dunes
+order: 2
+title: The diode toll
+type: predict
+teaches:
+- diode
+- ohms-law
+story: A diode charges a small toll.
+briefing: A plain diode keeps about **0.7 V** for itself. Guess the current when it is in series with
+  a 470 Ω resistor on 9 V.
+tutorial:
+- title: The one-way valve
+  text: A **diode** is a one-way valve for current. It lets current pass from **anode** to **cathode**,
+    never back.
+- title: The toll
+  text: When a diode conducts, it keeps about **0.7 volts**. So the resistor only gets 9 − 0.7 = 8.3 V.
+- title: Your sum
+  text: Current = 8.3 V ÷ 470 Ω. Use a calculator and answer in **mA** (milliamps).
+recap: A silicon diode passes current one way and keeps about 0.7 V while it does.
+quiz:
+  q: A diode is connected backwards in a circuit. The current is…
+  options:
+  - Almost zero
+  - Very big
+  - The same as before
+  answer: 0
+  why: Backwards, a diode blocks current. That is its whole job.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: am
+      type: ammeter
+    - id: r1
+      type: resistor
+      params: &id002
+        ohms: 470
+    - id: dd
+      type: diode
+    wires:
+    - - bat.plus
+      - am.in
+    - - am.out
+      - r1.a
+    - - r1.b
+      - dd.anode
+    - - dd.cathode
+      - bat.minus
+  pi: false
+  locked:
+  - bat
+  - am
+  - r1
+  - dd
+  palette:
+    allow: []
+goals:
+- id: guess
+  text: Your guess is within 25%
+  when:
+    kind: prediction_within
+    tolerance_pct: 25
+stars:
+- text: Within 10%
+  when:
+    kind: prediction_within
+    tolerance_pct: 10
+- text: Within 5%
+  when:
+    kind: prediction_within
+    tolerance_pct: 5
+predict:
+  question: How many mA flow through the diode?
+  unit: mA
+  of:
+    comp: am
+    key: ma
+  tolerance_pct: 25
+hints:
+- text: (9 − 0.7) ÷ 470 = 0.0177 A.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: am
+      type: ammeter
+    - id: r1
+      type: resistor
+      params: *id002
+    - id: dd
+      type: diode
+    wires:
+    - - bat.plus
+      - am.in
+    - - am.out
+      - r1.a
+    - - r1.b
+      - dd.anode
+    - - dd.cathode
+      - bat.minus
+  guess: 17.7
+  seconds: 1
+  stars: 3

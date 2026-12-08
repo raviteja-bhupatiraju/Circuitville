@@ -1,0 +1,138 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w7-5-reaction
+world: input-islands
+order: 5
+title: 'BOSS: How fast are you?'
+type: boss
+teaches:
+- events
+- timing
+- code
+story: Time how long your reaction takes.
+briefing: 'Run the reaction timer game: wait for the light, then **press the button as fast as you can**.'
+tutorial:
+- title: A game
+  text: The program waits a random time, turns on the LED, then measures how long you take to press.
+- title: Random
+  text: '`random.uniform(1, 3)` picks a random wait between 1 and 3 seconds so you cannot guess.'
+recap: Programs can measure time, so a button press can become a score.
+quiz:
+  q: Why does the game wait a random time?
+  options:
+  - So you cannot guess when the light comes
+  - To save battery
+  - To make the LED brighter
+  answer: 0
+  why: If the wait was always the same, you could press early.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: btn
+      type: button
+    wires: &id003
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+    - - c1.GPIO2
+      - btn.b
+    - - btn.a
+      - c1.GND_9
+  pi: true
+  locked:
+  - c1
+  - led
+  - led_r
+  - btn
+  palette:
+    allow: []
+  code: |
+    import random
+    from time import sleep, monotonic
+    from gpiozero import LED, Button
+
+    led = LED(17)
+    button = Button(2)
+
+    print("Get ready...")
+    while True:
+        led.off()
+        sleep(random.uniform(2, 5))            # unpredictable wait
+        start = monotonic()
+        led.on()
+        button.wait_for_press()
+        reaction = (monotonic() - start) * 1000
+        led.off()
+        print(f"Reaction time: {reaction:.0f} ms")
+        button.wait_for_release()
+        sleep(1)
+goals:
+- id: s1
+  text: 'Press the button after the light: the Console shows your time'
+  when:
+    kind: all
+    checks:
+    - kind: console_contains
+      text: 'Reaction time:'
+    - kind: ever_lit
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Press Run, then watch the LED. When it lights, click the button.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    - id: btn
+      type: button
+    wires: *id003
+  script:
+  - when_lit: led
+    delay: 0.25
+    press: btn
+  - after: 0.2
+    release: btn
+  seconds: 10
+  stars: 2
+  code: |
+    import random
+    from time import sleep, monotonic
+    from gpiozero import LED, Button
+
+    led = LED(17)
+    button = Button(2)
+
+    print("Get ready...")
+    while True:
+        led.off()
+        sleep(random.uniform(2, 5))            # unpredictable wait
+        start = monotonic()
+        led.on()
+        button.wait_for_press()
+        reaction = (monotonic() - start) * 1000
+        led.off()
+        print(f"Reaction time: {reaction:.0f} ms")
+        button.wait_for_release()
+        sleep(1)

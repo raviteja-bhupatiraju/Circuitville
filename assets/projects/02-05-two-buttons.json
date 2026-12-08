@@ -1,0 +1,228 @@
+{
+ "id": "02-05-two-buttons",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Buttons and Switches",
+ "chapter_no": 2,
+ "order": 5,
+ "level": 2,
+ "title": "Two buttons, two lights",
+ "summary": "Each button lights its own LED; learn to handle several inputs.",
+ "parts": [
+  "1× Red LED",
+  "2× Resistor 330 Ω",
+  "1× Green LED",
+  "2× Push button"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B",
+  "SW2 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Two buttons, two lights\n\n*Circuitville Starter Kit · Chapter 2: Buttons and Switches · Level 2/3*\n\n> Each button lights its own LED; learn to handle several inputs.\n\n## You will learn\n- Several inputs and outputs together\n- Tuple assignment (`a, b = x, y`)\n\n## What you need\n- 1× Red LED\n- 2× Resistor 330 Ω\n- 1× Green LED\n- 2× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\ngpiozero events are independent: you can attach as many as you like. Here two buttons each control their own LED. Each button uses gpiozero's internal pull-up, exactly as in project 2.1. (GPIO2 and GPIO3 are the I²C pins, which the board already pulls up with 1.8 kΩ, so they are the usual choice for buttons. Any other GPIO works too.)\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 13 (GPIO27, BCM 27) → R2 B\n5. R2 A → D2 + anode\n6. D2 − cathode → Pi pin 9 (GND)\n7. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n8. SW1 Pin A → Pi pin 9 (GND)\n9. Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B\n10. SW2 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED, Button\nfrom signal import pause\n\nred, green = LED(17), LED(27)\nb1, b2 = Button(2), Button(3)\n\nb1.when_pressed = red.on\nb1.when_released = red.off\nb2.when_pressed = green.on\nb2.when_released = green.off\n\npause()\n```\n- `red, green = LED(17), LED(27)` — creates two objects on one line\n\n## Try this\n- Make the red LED turn the green one off.\n- Light both LEDs only while both buttons are down (`button.is_pressed`).\n\n## Common mistakes\n- Wiring both buttons to the same pin.\n",
+ "stretch": [
+  "Make the red LED turn the green one off.",
+  "Light both LEDs only while both buttons are down (`button.is_pressed`)."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "red",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "red_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "green",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "green_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "b1",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "b2",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "red_r.b"
+   ],
+   [
+    "red_r.a",
+    "red.anode"
+   ],
+   [
+    "red.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "green_r.b"
+   ],
+   [
+    "green_r.a",
+    "green.anode"
+   ],
+   [
+    "green.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO2",
+    "b1.b"
+   ],
+   [
+    "b1.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO3",
+    "b2.b"
+   ],
+   [
+    "b2.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED, Button\nfrom signal import pause\n\nred, green = LED(17), LED(27)\nb1, b2 = Button(2), Button(3)\n\nb1.when_pressed = red.on\nb1.when_released = red.off\nb2.when_pressed = green.on\nb2.when_released = green.off\n\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 2× Resistor 330 Ω, 1× Green LED, 2× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 2,
+     "resistor": 2,
+     "button": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO3",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_input_changed",
+      "pin": 2
+     },
+     {
+      "kind": "pin_input_changed",
+      "pin": 3
+     },
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 2
+     },
+     {
+      "kind": "pin_toggles",
+      "pin": 27,
+      "count": 2
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "b1"
+  },
+  {
+   "at": 1.5,
+   "release": "b1"
+  },
+  {
+   "at": 2.0,
+   "press": "b2"
+  },
+  {
+   "at": 2.5,
+   "release": "b2"
+  }
+ ],
+ "seconds": 5,
+ "concepts": []
+}

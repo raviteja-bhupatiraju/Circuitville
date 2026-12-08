@@ -1,0 +1,136 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w4-4-coil
+world: time-tower
+order: 4
+title: The coil that resists change
+type: build
+teaches:
+- inductor
+- current
+story: Coils fight sudden change.
+briefing: Wire it up and close the switch. The current **builds up slowly** instead of jumping.
+tutorial:
+- title: Inductor
+  text: An **inductor** is a coil of wire. It **resists changes in current**. When you switch it on, the
+    current climbs slowly.
+- title: Compare with a capacitor
+  text: A capacitor resists changes in **voltage**. A coil resists changes in **current**. They are partners
+    in many circuits.
+recap: An inductor makes current rise slowly. A capacitor makes voltage rise slowly.
+quiz:
+  q: An inductor resists changes in…
+  options:
+  - Current
+  - Voltage
+  - Colour
+  answer: 0
+  why: A coil keeps its current steady, so it fights sudden changes in current.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 5
+    - id: sw
+      type: toggle_switch
+    - id: am
+      type: ammeter
+    - id: l
+      type: inductor
+      params: &id002
+        henries: 10
+    - id: r
+      type: resistor
+      params: &id003
+        ohms: 100
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - sw
+  - am
+  - l
+  - r
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Wire BT1 (+ (positive)) to SW1 (Pin A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: sw.a
+- id: w2
+  text: Wire SW1 (Pin B) to AM1 (+ (current in))
+  when:
+    kind: connected
+    a: sw.b
+    b: am.in
+- id: w3
+  text: Wire AM1 (− (current out)) to L1 (A)
+  when:
+    kind: connected
+    a: am.out
+    b: l.a
+- id: w4
+  text: Wire L1 (B) to R1 (A)
+  when:
+    kind: connected
+    a: l.b
+    b: r.a
+- id: w5
+  text: Wire R1 (B) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: r.b
+    b: bat.minus
+- id: s1
+  text: Close the switch
+  when:
+    kind: reached
+    type: ammeter
+    key: ma
+    high: 45
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Click the switch to close it and watch the ammeter for 3 seconds.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: sw
+      type: toggle_switch
+    - id: am
+      type: ammeter
+    - id: l
+      type: inductor
+      params: *id002
+    - id: r
+      type: resistor
+      params: *id003
+    wires:
+    - - bat.plus
+      - sw.a
+    - - sw.b
+      - am.in
+    - - am.out
+      - l.a
+    - - l.b
+      - r.a
+    - - r.b
+      - bat.minus
+  script:
+  - at: 0.5
+    set:
+    - sw
+    - closed
+    - true
+  seconds: 4
+  stars: 2

@@ -1,0 +1,168 @@
+{
+ "id": "10-03-thermometer",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Analog and Buses",
+ "chapter_no": 10,
+ "order": 3,
+ "level": 3,
+ "title": "Thermometer with a thermistor",
+ "summary": "Turn a thermistor's resistance into degrees Celsius and warn when it gets hot.",
+ "parts": [
+  "1× ADS7830 ADC (8 channels)",
+  "1× Thermistor (NTC 10 kΩ)",
+  "1× Resistor 10 kΩ"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 1 (3V3) → R1 A",
+  "R1 B → U1 CH0",
+  "U1 CH0 → TH1 A",
+  "TH1 B → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Thermometer with a thermistor\n\n*Circuitville Starter Kit · Chapter 10: Analog and Buses · Level 3/3*\n\n> Turn a thermistor's resistance into degrees Celsius and warn when it gets hot.\n\n## You will learn\n- Reading a temperature\n- The β (Steinhart) equation\n- `math.log` and a voltage divider\n\n## What you need\n- 1× ADS7830 ADC (8 channels)\n- 1× Thermistor (NTC 10 kΩ)\n- 1× Resistor 10 kΩ\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA thermistor is a resistor whose value falls as it warms: 10 kΩ at 25 °C. It sits in a divider with a fixed 10 kΩ resistor, as in the light sensor of the previous lesson (and Basic Electronics E2.6); the ADC measures the junction. From the voltage we get the thermistor's resistance (`R = Rfixed × V ÷ (3.3 − V)`), and the β equation `1/T = 1/T0 + ln(R/R0)/β` turns that into kelvin. Select the thermistor and move the **Temperature** slider. (An 8-bit ADC is good to roughly ±0.5 °C here.)\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n2. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n3. Pi pin 1 (3V3) → U1 VCC\n4. Pi pin 6 (GND) → U1 GND\n5. Pi pin 1 (3V3) → R1 A\n6. R1 B → U1 CH0\n7. U1 CH0 → TH1 A\n8. TH1 B → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nimport smbus2\nimport math\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nADC = 0x4B                       # ADS7830, channel 0 -> command 0x84\nR_FIXED, R0, T0, BETA = 10000, 10000, 298.15, 3950\n\ndef read_celsius():\n    value = bus.read_byte_data(ADC, 0x84)           # 0..255\n    volts = max(value, 1) / 255 * 3.3\n    r_therm = R_FIXED * volts / (3.3 - volts)       # from the voltage divider\n    kelvin = 1 / (1 / T0 + math.log(r_therm / R0) / BETA)\n    return kelvin - 273.15\n\nwhile True:\n    t = read_celsius()\n    print(f\"Temperature: {t:.1f} C\")\n    if t > 35:\n        print(\"HOT!\")\n    sleep(0.5)\n```\n- `read_byte_data(ADC, 0x84)` — the ADS7830 command byte: single-ended, channel 0\n- `math.log(...)` — natural logarithm\n\n## Try this\n- Convert to Fahrenheit.\n- Print the min and max seen so far.\n\n## Common mistakes\n- Dividing by zero when the ADC reads 0 or 255 (we clamp with `max(value, 1)`).\n\n## Read more\n- `concepts/analog-inputs` (Docs tab)\n- `concepts/i2c` (Docs tab)\n",
+ "stretch": [
+  "Convert to Fahrenheit.",
+  "Print the min and max seen so far."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "adc",
+    "type": "ads7830",
+    "params": {
+     "address": 75
+    }
+   },
+   {
+    "id": "th",
+    "type": "thermistor",
+    "params": {}
+   },
+   {
+    "id": "rt",
+    "type": "resistor",
+    "params": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "adc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "adc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "adc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "adc.gnd"
+   ],
+   [
+    "c1.3V3_1",
+    "rt.a"
+   ],
+   [
+    "rt.b",
+    "adc.ch0"
+   ],
+   [
+    "adc.ch0",
+    "th.a"
+   ],
+   [
+    "th.b",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nimport math\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nADC = 0x4B                       # ADS7830, channel 0 -> command 0x84\nR_FIXED, R0, T0, BETA = 10000, 10000, 298.15, 3950\n\ndef read_celsius():\n    value = bus.read_byte_data(ADC, 0x84)           # 0..255\n    volts = max(value, 1) / 255 * 3.3\n    r_therm = R_FIXED * volts / (3.3 - volts)       # from the voltage divider\n    kelvin = 1 / (1 / T0 + math.log(r_therm / R0) / BETA)\n    return kelvin - 273.15\n\nwhile True:\n    t = read_celsius()\n    print(f\"Temperature: {t:.1f} C\")\n    if t > 35:\n        print(\"HOT!\")\n    sleep(0.5)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× ADS7830 ADC (8 channels), 1× Thermistor (NTC 10 kΩ), 1× Resistor 10 kΩ. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "ads7830": 1,
+     "thermistor": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "ads7830"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Temperature: 25"
+     },
+     {
+      "kind": "console_contains",
+      "text": "HOT!"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 2.5,
+   "set": [
+    "th",
+    "temperature",
+    45
+   ]
+  }
+ ],
+ "seconds": 7,
+ "concepts": [
+  "concepts/analog-inputs",
+  "concepts/i2c"
+ ]
+}

@@ -1,0 +1,117 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: b5-edit
+world: boot-camp
+order: 5
+title: Change the code
+type: remix
+teaches:
+- code
+- timing
+story: Faster! Faster!
+briefing: 'Edit the program so the LED blinks **much faster**: at least 10 changes within 6 seconds.'
+tutorial:
+- title: Edit
+  text: Click in the code box and type. The numbers inside `sleep( )` are seconds to wait.
+- title: Try it
+  text: Change `sleep(1)` to `sleep(0.2)` in **both** places. Then press **Run**.
+recap: Changing the numbers in the code changes how the circuit behaves.
+quiz:
+  q: To blink faster, should the sleep number be smaller or bigger?
+  options:
+  - Smaller
+  - Bigger
+  answer: 0
+  why: sleep(0.2) waits less than sleep(1), so the LED changes faster.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: r1
+      type: resistor
+      params:
+        ohms: 330
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - c1.GPIO17
+      - r1.b
+    - - r1.a
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(1)
+        led.off()
+        sleep(1)
+  pi: true
+  locked:
+  - c1
+  - r1
+  - d1
+  palette:
+    allow: []
+goals:
+- id: fast
+  text: 10 blinks (on/off changes) in 6 seconds
+  when:
+    all:
+    - kind: pin_toggles
+      pin: 17
+      count: 10
+    - kind: time_under_s
+      s: 6
+stars:
+- text: Under 4 seconds
+  when:
+    kind: time_under_s
+    s: 4
+- text: Under 3 seconds
+  when:
+    kind: time_under_s
+    s: 3
+hints:
+- text: Smaller sleep numbers mean less waiting. Try 0.2 in both places.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: r1
+      type: resistor
+      params:
+        ohms: 330
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - c1.GPIO17
+      - r1.b
+    - - r1.a
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(0.2)
+        led.off()
+        sleep(0.2)
+  seconds: 4
+  stars: 3

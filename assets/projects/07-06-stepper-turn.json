@@ -1,0 +1,132 @@
+{
+ "id": "07-06-stepper-turn",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Power and Motion",
+ "chapter_no": 7,
+ "order": 6,
+ "level": 3,
+ "title": "Stepper motor: exact turns",
+ "summary": "Energise four coils in order to turn the shaft exactly 45°, then 22.5° back.",
+ "parts": [
+  "1× Stepper motor + ULN2003 driver"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → ST1 + (5V)",
+  "Pi pin 6 (GND) → ST1 − (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → ST1 IN1",
+  "Pi pin 12 (GPIO18, BCM 18) → ST1 IN2",
+  "Pi pin 13 (GPIO27, BCM 27) → ST1 IN3",
+  "Pi pin 15 (GPIO22, BCM 22) → ST1 IN4"
+ ],
+ "lesson": "# Stepper motor: exact turns\n\n*Circuitville Starter Kit · Chapter 7: Power and Motion · Level 3/3*\n\n> Energise four coils in order to turn the shaft exactly 45°, then 22.5° back.\n\n## You will learn\n- How a stepper works\n- The half-step table\n- Counting steps = measuring angle\n\n## What you need\n- 1× Stepper motor + ULN2003 driver\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nInside the 28BYJ-48 are four coils. Energising them in the pattern of the table pulls the rotor one half-step at a time: 4096 half-steps are one turn of the output shaft, so 512 half-steps are 45°. Run the table backwards to reverse. The ULN2003 board contains transistors so the GPIO pins don't have to carry the coil current. Circuitville counts the steps for you and shows the angle on the motor.\n\n## Wiring\n1. Pi pin 2 (5V) → ST1 + (5V)\n2. Pi pin 6 (GND) → ST1 − (GND)\n3. Pi pin 11 (GPIO17, BCM 17) → ST1 IN1\n4. Pi pin 12 (GPIO18, BCM 18) → ST1 IN2\n5. Pi pin 13 (GPIO27, BCM 27) → ST1 IN3\n6. Pi pin 15 (GPIO22, BCM 22) → ST1 IN4\n\n## The code, line by line\n```python\nimport RPi.GPIO as GPIO\nimport time\n\nPINS = (17, 18, 27, 22)                       # IN1 IN2 IN3 IN4\nHALF_STEPS = [(1, 0, 0, 0), (1, 1, 0, 0), (0, 1, 0, 0), (0, 1, 1, 0),\n              (0, 0, 1, 0), (0, 0, 1, 1), (0, 0, 0, 1), (1, 0, 0, 1)]\n\nGPIO.setmode(GPIO.BCM)\nfor p in PINS:\n    GPIO.setup(p, GPIO.OUT, initial=0)\n\ndef step(count):\n    \"\"\"Positive = clockwise, negative = anticlockwise.\"\"\"\n    order = HALF_STEPS if count > 0 else HALF_STEPS[::-1]\n    for i in range(abs(count)):\n        pattern = order[i % 8]\n        for pin, level in zip(PINS, pattern):\n            GPIO.output(pin, level)\n        time.sleep(0.002)                      # the motor needs ~2 ms per step\n\ntry:\n    step(512)         # 512 half-steps = 45 degrees (4096 = one full turn)\n    print(\"clockwise done\")\n    time.sleep(0.5)\n    step(-256)        # back 22.5 degrees\n    print(\"anticlockwise done\")\nfinally:\n    for p in PINS:\n        GPIO.output(p, 0)       # de-energise the coils so the motor stays cool\n    GPIO.cleanup()\n```\n- `HALF_STEPS` — the eight coil patterns in order\n- `order[i % 8]` — cycle through the table\n- `time.sleep(0.002)` — give the motor time to move\n\n## Try this\n- Turn exactly one full turn (4096) — it takes longer.\n- Add two buttons for clockwise / anticlockwise.\n\n## Common mistakes\n- Stepping too fast: the motor just buzzes.\n- Forgetting to switch the coils off at the end — they stay hot.\n\n## Read more\n- `concepts/stepper-motor` (Docs tab)\n",
+ "stretch": [
+  "Turn exactly one full turn (4096) — it takes longer.",
+  "Add two buttons for clockwise / anticlockwise."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "st",
+    "type": "stepper_28byj48",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "st.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "st.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "st.in1"
+   ],
+   [
+    "c1.GPIO18",
+    "st.in2"
+   ],
+   [
+    "c1.GPIO27",
+    "st.in3"
+   ],
+   [
+    "c1.GPIO22",
+    "st.in4"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import RPi.GPIO as GPIO\nimport time\n\nPINS = (17, 18, 27, 22)                       # IN1 IN2 IN3 IN4\nHALF_STEPS = [(1, 0, 0, 0), (1, 1, 0, 0), (0, 1, 0, 0), (0, 1, 1, 0),\n              (0, 0, 1, 0), (0, 0, 1, 1), (0, 0, 0, 1), (1, 0, 0, 1)]\n\nGPIO.setmode(GPIO.BCM)\nfor p in PINS:\n    GPIO.setup(p, GPIO.OUT, initial=0)\n\ndef step(count):\n    \"\"\"Positive = clockwise, negative = anticlockwise.\"\"\"\n    order = HALF_STEPS if count > 0 else HALF_STEPS[::-1]\n    for i in range(abs(count)):\n        pattern = order[i % 8]\n        for pin, level in zip(PINS, pattern):\n            GPIO.output(pin, level)\n        time.sleep(0.002)                      # the motor needs ~2 ms per step\n\ntry:\n    step(512)         # 512 half-steps = 45 degrees (4096 = one full turn)\n    print(\"clockwise done\")\n    time.sleep(0.5)\n    step(-256)        # back 22.5 degrees\n    print(\"anticlockwise done\")\nfinally:\n    for p in PINS:\n        GPIO.output(p, 0)       # de-energise the coils so the motor stays cool\n    GPIO.cleanup()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Stepper motor + ULN2003 driver. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "stepper_28byj48": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "stepper_28byj48"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "stepper_28byj48",
+      "key": "position",
+      "high": 480
+     },
+     {
+      "kind": "console_contains",
+      "text": "anticlockwise done"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 25,
+ "concepts": [
+  "concepts/stepper-motor"
+ ]
+}

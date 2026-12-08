@@ -1,0 +1,200 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w5-3-night-light
+world: switch-city
+order: 3
+title: 'Capstone: a real night light'
+type: build
+teaches:
+- ldr
+- potentiometer
+- transistor
+story: Put it all together.
+briefing: Wire the night light. Dark = lamp **on**, bright = lamp **off**. The knob sets how dark it must
+  be.
+tutorial:
+- title: Putting it together
+  text: You have a divider (LDR + knob), a transistor switch and an LED with a resistor. Each part has
+    a small job.
+- title: The knob
+  text: The potentiometer adjusts where the divider switches the transistor on.
+recap: Small sub-circuits (a divider, a switch, a lamp) combine into a useful device.
+quiz:
+  q: What does the potentiometer do here?
+  options:
+  - Sets how dark it must be to switch on
+  - Makes the LED a different colour
+  - Stores charge
+  answer: 0
+  why: It moves the switching point of the divider.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: pot
+      type: potentiometer
+      params: &id002
+        ohms: 47000
+    - id: ldr
+      type: ldr
+    - id: rb
+      type: resistor
+      params: &id003
+        ohms: 1000
+    - id: q
+      type: npn_2n2222
+    - id: rl
+      type: resistor
+      params: &id004
+        ohms: 470
+    - id: led
+      type: led
+      params: &id005
+        color: yellow
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - pot
+  - ldr
+  - rb
+  - q
+  - rl
+  - led
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Wire BT1 (+ (positive)) to RV1 (End A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: pot.a
+- id: w2
+  text: Wire RV1 (End B) to RV1 (Wiper)
+  when:
+    kind: connected
+    a: pot.b
+    b: pot.w
+- id: w3
+  text: Wire RV1 (Wiper) to LDR1 (A)
+  when:
+    kind: connected
+    a: pot.w
+    b: ldr.a
+- id: w4
+  text: Wire RV1 (Wiper) to R1 (A)
+  when:
+    kind: connected
+    a: pot.w
+    b: rb.a
+- id: w5
+  text: Wire LDR1 (B) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: ldr.b
+    b: bat.minus
+- id: w6
+  text: Wire R1 (B) to Q1 (Base)
+  when:
+    kind: connected
+    a: rb.b
+    b: q.b
+- id: w7
+  text: Wire BT1 (+ (positive)) to R2 (A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: rl.a
+- id: w8
+  text: Wire R2 (B) to D1 (+ anode)
+  when:
+    kind: connected
+    a: rl.b
+    b: led.anode
+- id: w9
+  text: Wire D1 (− cathode) to Q1 (Collector)
+  when:
+    kind: connected
+    a: led.cathode
+    b: q.c
+- id: w10
+  text: Wire Q1 (Emitter) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: q.e
+    b: bat.minus
+- id: s1
+  text: Dark turns the lamp on, bright turns it off
+  when:
+    kind: saw
+    type: led
+    key: lit
+    values:
+    - true
+    - false
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Click the LDR and move its Light level slider to 0, then 100.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: pot
+      type: potentiometer
+      params: *id002
+    - id: ldr
+      type: ldr
+    - id: rb
+      type: resistor
+      params: *id003
+    - id: q
+      type: npn_2n2222
+    - id: rl
+      type: resistor
+      params: *id004
+    - id: led
+      type: led
+      params: *id005
+    wires:
+    - - bat.plus
+      - pot.a
+    - - pot.b
+      - pot.w
+    - - pot.w
+      - ldr.a
+    - - pot.w
+      - rb.a
+    - - ldr.b
+      - bat.minus
+    - - rb.b
+      - q.b
+    - - bat.plus
+      - rl.a
+    - - rl.b
+      - led.anode
+    - - led.cathode
+      - q.c
+    - - q.e
+      - bat.minus
+  script:
+  - at: 1.0
+    set:
+    - ldr
+    - light
+    - 100
+  - at: 3.0
+    set:
+    - ldr
+    - light
+    - 0
+  seconds: 5
+  stars: 2

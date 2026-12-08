@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Circuitville
+GenericName=Raspberry Pi circuit simulator
+Comment=Build circuits, write Python, learn electronics
+Exec=circuitville %F
+Icon=circuitville
+Categories=Education;Electronics;
+Terminal=false
+MimeType=application/x-circuitville;

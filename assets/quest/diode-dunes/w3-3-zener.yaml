@@ -1,0 +1,108 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w3-3-zener
+world: diode-dunes
+order: 3
+title: A steady 5 volts
+type: build
+teaches:
+- zener
+- voltage
+story: Batteries sag. Can you make a voltage that stays put?
+briefing: 'Build a **5.1 V reference**: battery, resistor and a **Zener diode** pointing the "wrong" way,
+  with a voltmeter across the Zener.'
+tutorial:
+- title: Zener diode
+  text: A **Zener diode** works like a normal diode one way. The other way (reverse), it blocks current
+    **until** the voltage reaches its Zener voltage. Then it lets current through and holds the voltage
+    steady.
+- title: Always add a resistor
+  text: The Zener has nothing to limit the current, so put a resistor in series. Here the resistor is
+    470 Ω.
+- title: Connect it
+  text: Resistor to the Zener's **cathode** (the striped end), Zener anode to battery −. Put the voltmeter
+    across the Zener.
+recap: A Zener diode, connected in reverse with a resistor, holds a steady voltage.
+quiz:
+  q: Why is a resistor needed with a Zener?
+  options:
+  - To limit the current
+  - To change its colour
+  - To make it conduct forward
+  answer: 0
+  why: Once it conducts in reverse, only the resistor stops the current from becoming too large.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    wires: []
+  pi: false
+  locked:
+  - bat
+  palette:
+    allow:
+    - resistor
+    - zener_diode
+    - voltmeter
+goals:
+- id: parts
+  text: A resistor, a Zener and a voltmeter
+  when:
+    kind: has_components
+    types:
+      resistor: 1
+      zener_diode: 1
+      voltmeter: 1
+- id: band
+  text: The voltmeter reads 4.9 to 5.3 V
+  when:
+    kind: band
+    type: voltmeter
+    key: volts
+    lo: 4.9
+    hi: 5.3
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Battery + → resistor → Zener cathode. Zener anode → battery −. Voltmeter across the Zener.
+  cost: 0
+- text: Set the resistor to about 470 Ω in the Inspector.
+  cost: 1
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: z
+      type: zener_diode
+      params:
+        vz: 5.1
+        watts: 0.5
+    - id: vm
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - z.cathode
+    - - z.anode
+      - bat.minus
+    - - vm.plus
+      - z.cathode
+    - - vm.minus
+      - bat.minus
+  seconds: 2
+  stars: 2

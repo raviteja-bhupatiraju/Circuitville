@@ -1,0 +1,108 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w12-3-too-bright
+world: debug-dungeon
+order: 3
+title: Hot LED
+type: debug
+teaches:
+- debugging
+- resistor
+story: The resistor is missing.
+briefing: The LED is lit, but the Problems list is worried. **Make the circuit safe.**
+tutorial:
+- title: Safe or not?
+  text: A lit LED can still be in danger. The Problems tab warns about too much current.
+recap: Every LED on a GPIO pin needs a series resistor.
+quiz:
+  q: Which is the safe fix?
+  options:
+  - Add a resistor in series
+  - Use a bigger battery
+  - Remove the LED
+  answer: 0
+  why: The resistor limits the current to a safe level.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: d1
+      type: led
+      params: &id001
+        color: red
+    wires:
+    - - c1.GPIO17
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(0.5)
+        led.off()
+        sleep(0.5)
+  pi: true
+  palette:
+    allow:
+    - resistor
+goals:
+- id: blink
+  text: The LED blinks (8 changes)
+  when:
+    kind: pin_toggles
+    pin: 17
+    count: 8
+- id: lit
+  text: It lit up
+  when:
+    kind: ever_lit
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: 'Look at the LED''s wire: is anything limiting the current?'
+  cost: 0
+- text: An LED needs a resistor in series. Use the Problems fix button, or add one yourself.
+  cost: 1
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: r1
+      type: resistor
+      params:
+        ohms: 330
+    - id: d1
+      type: led
+      params: *id001
+    wires:
+    - - c1.GPIO17
+      - r1.b
+    - - r1.a
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(0.5)
+        led.off()
+        sleep(0.5)
+  seconds: 6
+  stars: 2

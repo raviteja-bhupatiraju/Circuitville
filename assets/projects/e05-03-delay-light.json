@@ -1,0 +1,217 @@
+{
+ "id": "e05-03-delay-light",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E5.3",
+ "chapter": "Transistors",
+ "chapter_no": 5,
+ "order": 3,
+ "level": 3,
+ "title": "A timer: the delay-off light",
+ "summary": "A capacitor and a transistor make a light that stays on for a few seconds after you let go of the button.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Push button",
+  "1× Resistor 1 kΩ",
+  "1× Capacitor 220 µF",
+  "1× Resistor 10 kΩ",
+  "1× NPN transistor (2N2222)",
+  "1× Resistor 470 Ω",
+  "1× Red LED",
+  "1× Voltmeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → SW1 Pin A",
+  "SW1 Pin B → R1 A",
+  "R1 B → C1 + (long leg)",
+  "C1 − (short leg) → BT1 − (negative, 0 V)",
+  "C1 + (long leg) → R2 A",
+  "R2 B → Q1 Base",
+  "BT1 + (positive) → R3 A",
+  "R3 B → D1 + anode",
+  "D1 − cathode → Q1 Collector",
+  "Q1 Emitter → BT1 − (negative, 0 V)",
+  "VM1 + (red probe) → C1 + (long leg)",
+  "VM1 − (black probe) → C1 − (short leg)"
+ ],
+ "lesson": "# A timer: the delay-off light\n\n*Basic Electronics · Chapter 5: Transistors · Level 3/3*\n\n> A capacitor and a transistor make a light that stays on for a few seconds after you let go of the button.\n\n## You will learn\n- How a capacitor adds a delay to a transistor switch\n- Charging fast and discharging slowly\n- Reading a timing circuit from the capacitor's voltage\n\n## What you need\n- 1× Battery 9 V\n- 1× Push button\n- 1× Resistor 1 kΩ\n- 1× Capacitor 220 µF\n- 1× Resistor 10 kΩ\n- 1× NPN transistor (2N2222)\n- 1× Resistor 470 Ω\n- 1× Red LED\n- 1× Voltmeter\n\n## How it works\nThis is a **stair-light timer**. Pressing the button charges the capacitor quickly through a 1 kΩ resistor (τ = 1 kΩ × 220 µF = 0.22 s). The capacitor's voltage feeds the transistor's base through 10 kΩ, so the LED lights.\n\nWhen you **let go** of the button the capacitor can only drain through the base resistor and the base-emitter junction (τ = 10 kΩ × 220 µF = 2.2 s). The transistor stays on until the capacitor's voltage has fallen to about 2.5 V (below that the base current is too small), which takes **about 3 seconds**. Then the LED goes out.\n\nThe voltmeter shows the capacitor's voltage: it jumps up when you press and then **slowly falls**. The LED goes out when it falls below about 2.5 V.\n\nBigger C or a bigger base resistor makes a longer delay.\n\n## Wiring\n1. BT1 + (positive) → SW1 Pin A\n2. SW1 Pin B → R1 A\n3. R1 B → C1 + (long leg)\n4. C1 − (short leg) → BT1 − (negative, 0 V)\n5. C1 + (long leg) → R2 A\n6. R2 B → Q1 Base\n7. BT1 + (positive) → R3 A\n8. R3 B → D1 + anode\n9. D1 − cathode → Q1 Collector\n10. Q1 Emitter → BT1 − (negative, 0 V)\n11. VM1 + (red probe) → C1 + (long leg)\n12. VM1 − (black probe) → C1 − (short leg)\n\n## Key ideas\n- Fast charge — small resistor: the capacitor fills almost at once\n- Slow discharge — large resistor: the capacitor drains slowly through the base\n- Threshold — the LED turns off when the capacitor voltage drops below about 2.5 V\n\n## Try this\n- Press the button briefly and watch the LED stay on for several seconds.\n- Change C to 470 µF: the delay is about twice as long.\n- Change the base resistor to 4.7 kΩ: the capacitor drains faster, so the LED goes out sooner.\n- Add a second LED to indicate the capacitor is still charged.\n\n## Common mistakes\n- Expecting the LED to go out as soon as you release: that is what the capacitor prevents.\n- Choosing a base resistor that is too small: the capacitor drains very quickly.\n\n## Read more\n- `concepts/capacitors-and-rc` (Docs tab)\n- `concepts/transistors-basics` (Docs tab)\n",
+ "stretch": [
+  "Add a second LED to indicate the capacitor is still charged.",
+  "Press the button briefly and watch the LED stay on for several seconds.",
+  "Change C to 470 µF: the delay is about twice as long.",
+  "Change the base resistor to 4.7 kΩ: the capacitor drains faster, so the LED goes out sooner."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "btn",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "c",
+    "type": "capacitor",
+    "params": {
+     "uf": 220
+    }
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 10000
+    }
+   },
+   {
+    "id": "q",
+    "type": "npn_2n2222",
+    "params": {}
+   },
+   {
+    "id": "rl",
+    "type": "resistor",
+    "params": {
+     "ohms": 470
+    }
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "vm",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "btn.a"
+   ],
+   [
+    "btn.b",
+    "r1.a"
+   ],
+   [
+    "r1.b",
+    "c.a"
+   ],
+   [
+    "c.b",
+    "bat.minus"
+   ],
+   [
+    "c.a",
+    "rb.a"
+   ],
+   [
+    "rb.b",
+    "q.b"
+   ],
+   [
+    "bat.plus",
+    "rl.a"
+   ],
+   [
+    "rl.b",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "q.c"
+   ],
+   [
+    "q.e",
+    "bat.minus"
+   ],
+   [
+    "vm.plus",
+    "c.a"
+   ],
+   [
+    "vm.minus",
+    "c.b"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Push button, 1× Resistor 1 kΩ, 1× Capacitor 220 µF, 1× Resistor 10 kΩ, 1× NPN transistor (2N2222), 1× Resistor 470 Ω, 1× Red LED, 1× Voltmeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "button": 1,
+     "resistor": 3,
+     "capacitor": 1,
+     "npn_2n2222": 1,
+     "led": 1,
+     "voltmeter": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Press the button",
+   "text": "Press and hold the button until the LED lights, then let go.",
+   "check": {
+    "kind": "ever_lit"
+   }
+  },
+  {
+   "title": "Watch the capacitor charge",
+   "text": "The voltmeter rises to nearly **9 V** while you hold the button.",
+   "check": {
+    "kind": "reached",
+    "type": "voltmeter",
+    "key": "volts",
+    "high": 8.0
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "btn"
+  },
+  {
+   "at": 2.0,
+   "release": "btn"
+  }
+ ],
+ "seconds": 9,
+ "concepts": [
+  "concepts/capacitors-and-rc",
+  "concepts/transistors-basics"
+ ]
+}

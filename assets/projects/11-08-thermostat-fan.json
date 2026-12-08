@@ -1,0 +1,225 @@
+{
+ "id": "11-08-thermostat-fan",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 8,
+ "level": 3,
+ "title": "Thermostat fan",
+ "summary": "A DS18B20 thermometer switches a motor fan on above 28 °C.",
+ "parts": [
+  "1× NPN transistor (2N2222)",
+  "1× Resistor 1 kΩ",
+  "1× DC motor",
+  "1× Diode (1N4007)",
+  "1× DS18B20 temperature sensor",
+  "1× Resistor 4.7 kΩ"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → Q1 Base",
+  "Q1 Emitter → Pi pin 6 (GND)",
+  "Pi pin 2 (5V) → M1 Terminal A",
+  "M1 Terminal B → Q1 Collector",
+  "Q1 Collector → D1 + anode",
+  "D1 − cathode → Pi pin 4 (5V)",
+  "Pi pin 14 (GND) → T1 GND",
+  "Pi pin 1 (3V3) → T1 VCC",
+  "Pi pin 7 (GPIO4, BCM 4) → T1 DATA",
+  "Pi pin 17 (3V3) → R2 A",
+  "R2 B → T1 DATA"
+ ],
+ "lesson": "# Thermostat fan\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> A DS18B20 thermometer switches a motor fan on above 28 °C.\n\n## You will learn\n- Hysteresis (two thresholds)\n- A sensor controlling a power load through a transistor\n\n## What you need\n- 1× NPN transistor (2N2222)\n- 1× Resistor 1 kΩ\n- 1× DC motor\n- 1× Diode (1N4007)\n- 1× DS18B20 temperature sensor\n- 1× Resistor 4.7 kΩ\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nIf one threshold turned the fan on and off, a temperature hovering at 28.0 would switch it ten times a second. Using **two** thresholds (on above 28, off below 26) gives a stable dead band — this is how real thermostats work. The motor is driven through the transistor circuit from the motor chapter (with its flyback diode).\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → Q1 Base\n3. Q1 Emitter → Pi pin 6 (GND)\n4. Pi pin 2 (5V) → M1 Terminal A\n5. M1 Terminal B → Q1 Collector\n6. Q1 Collector → D1 + anode\n7. D1 − cathode → Pi pin 4 (5V)\n8. Pi pin 14 (GND) → T1 GND\n9. Pi pin 1 (3V3) → T1 VCC\n10. Pi pin 7 (GPIO4, BCM 4) → T1 DATA\n11. Pi pin 17 (3V3) → R2 A\n12. R2 B → T1 DATA\n\n## The code, line by line\n```python\nfrom w1thermsensor import W1ThermSensor\nfrom gpiozero import DigitalOutputDevice\nfrom time import sleep\n\nsensor = W1ThermSensor()\nfan = DigitalOutputDevice(17)            # drives the transistor that switches the motor\nON_ABOVE, OFF_BELOW = 28, 26             # two thresholds = hysteresis: no rapid on/off chatter\n\nwhile True:\n    t = sensor.get_temperature()\n    if t > ON_ABOVE and not fan.value:\n        fan.on(); print(f\"{t:.1f} C: Fan on\")\n    elif t < OFF_BELOW and fan.value:\n        fan.off(); print(f\"{t:.1f} C: Fan off\")\n    sleep(0.5)\n```\n- `not fan.value` — the fan is currently off\n\n## Try this\n- Add PWM to speed up the fan gradually.\n- Show the temperature on an LCD.\n\n## Common mistakes\n- Motor wired straight to the pin (overcurrent).\n\n## Read more\n- `concepts/transistor-switch` (Docs tab)\n",
+ "stretch": [
+  "Add PWM to speed up the fan gradually.",
+  "Show the temperature on an LCD."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "q",
+    "type": "npn_2n2222",
+    "params": {}
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "m",
+    "type": "dc_motor",
+    "params": {}
+   },
+   {
+    "id": "d",
+    "type": "diode",
+    "params": {}
+   },
+   {
+    "id": "t",
+    "type": "ds18b20",
+    "params": {}
+   },
+   {
+    "id": "pu",
+    "type": "resistor",
+    "params": {
+     "ohms": 4700
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "rb.b"
+   ],
+   [
+    "rb.a",
+    "q.b"
+   ],
+   [
+    "q.e",
+    "c1.GND_6"
+   ],
+   [
+    "c1.5V_2",
+    "m.a"
+   ],
+   [
+    "m.b",
+    "q.c"
+   ],
+   [
+    "q.c",
+    "d.anode"
+   ],
+   [
+    "d.cathode",
+    "c1.5V_4"
+   ],
+   [
+    "c1.GND_14",
+    "t.gnd"
+   ],
+   [
+    "c1.3V3_1",
+    "t.vcc"
+   ],
+   [
+    "c1.GPIO4",
+    "t.data"
+   ],
+   [
+    "c1.3V3_17",
+    "pu.a"
+   ],
+   [
+    "pu.b",
+    "t.data"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from w1thermsensor import W1ThermSensor\nfrom gpiozero import DigitalOutputDevice\nfrom time import sleep\n\nsensor = W1ThermSensor()\nfan = DigitalOutputDevice(17)            # drives the transistor that switches the motor\nON_ABOVE, OFF_BELOW = 28, 26             # two thresholds = hysteresis: no rapid on/off chatter\n\nwhile True:\n    t = sensor.get_temperature()\n    if t > ON_ABOVE and not fan.value:\n        fan.on(); print(f\"{t:.1f} C: Fan on\")\n    elif t < OFF_BELOW and fan.value:\n        fan.off(); print(f\"{t:.1f} C: Fan off\")\n    sleep(0.5)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× NPN transistor (2N2222), 1× Resistor 1 kΩ, 1× DC motor, 1× Diode (1N4007), 1× DS18B20 temperature sensor, 1× Resistor 4.7 kΩ. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "npn_2n2222": 1,
+     "resistor": 2,
+     "dc_motor": 1,
+     "diode": 1,
+     "ds18b20": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "npn_2n2222"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO4",
+      "type": "ds18b20"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "dc_motor",
+      "flag": "spinning"
+     },
+     {
+      "kind": "console_contains",
+      "text": "Fan on"
+     },
+     {
+      "kind": "console_contains",
+      "text": "Fan off"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "t",
+    "temperature",
+    35
+   ]
+  },
+  {
+   "at": 3.0,
+   "set": [
+    "t",
+    "temperature",
+    20
+   ]
+  }
+ ],
+ "seconds": 8,
+ "concepts": [
+  "concepts/transistor-switch"
+ ]
+}

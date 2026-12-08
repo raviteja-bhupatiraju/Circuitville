@@ -1,0 +1,120 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w2-5-dimmer
+world: resistor-ridge
+order: 5
+title: 'BOSS: The dimmer'
+type: boss
+teaches:
+- potentiometer
+- ohms-law
+story: Build a knob that dims a light.
+briefing: 'Build a **dimmer**: a battery, a **potentiometer** (a knob resistor), a resistor and an LED.
+  Turning the knob must change the LED between **bright (over 10 mA)** and **dim (under 2 mA)**.'
+tutorial:
+- title: Potentiometer
+  text: A **potentiometer** is a resistor with a knob. Turning it changes its resistance. Its three ports
+    are the two ends and the **wiper** in the middle.
+- title: Make it a variable resistor
+  text: Connect the wiper (**w**) to one end (**b**) with a wire. Then it acts like one resistor you can
+    change. Put it **in series** with the LED.
+recap: A potentiometer is a resistor you can change by turning a knob.
+quiz:
+  q: Turning a potentiometer changes its…
+  options:
+  - Resistance
+  - Colour
+  - Voltage rating only
+  answer: 0
+  why: The knob moves the wiper, which changes the resistance.
+start:
+  circuit: empty
+  pi: false
+  palette:
+    allow:
+    - battery
+    - potentiometer
+    - resistor
+    - led
+goals:
+- id: pot
+  text: A potentiometer and LED
+  when:
+    kind: has_components
+    types:
+      potentiometer: 1
+      led: 1
+- id: bright
+  text: The LED got brighter than 10 mA
+  when:
+    kind: reached
+    type: led
+    key: current_ma
+    high: 10
+- id: dim
+  text: …and dimmer than 2 mA
+  when:
+    kind: reached
+    type: led
+    key: current_ma
+    low: 2
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+- text: LED never over 20 mA (safe!)
+  when:
+    kind: peak_below
+    type: led
+    key: current_ma
+    below: 20
+hints:
+- text: 'Chain: battery + → pot a; pot w → resistor; resistor → LED; LED → battery −. Add a wire from
+    pot w to pot b. Use a 330–470 Ω resistor.'
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: pot
+      type: potentiometer
+      params:
+        ohms: 10000
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - pot.a
+    - - pot.w
+      - pot.b
+    - - pot.w
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  script:
+  - at: 0.3
+    set:
+    - pot
+    - position
+    - 0
+  - at: 1.2
+    set:
+    - pot
+    - position
+    - 60
+  seconds: 2.5
+  stars: 3

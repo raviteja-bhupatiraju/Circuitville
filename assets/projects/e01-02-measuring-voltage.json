@@ -1,0 +1,180 @@
+{
+ "id": "e01-02-measuring-voltage",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E1.2",
+ "chapter": "Voltage, Current and Resistance",
+ "chapter_no": 1,
+ "order": 2,
+ "level": 1,
+ "title": "Measuring voltage",
+ "summary": "Use voltmeters across the battery, the resistor and the LED, and see the voltages add up.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Resistor 470 Ω",
+  "1× Red LED",
+  "3× Voltmeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → R1 A",
+  "R1 B → D1 + anode",
+  "D1 − cathode → BT1 − (negative, 0 V)",
+  "VM1 + (red probe) → BT1 + (positive)",
+  "VM1 − (black probe) → BT1 − (negative, 0 V)",
+  "VM2 + (red probe) → R1 A",
+  "VM2 − (black probe) → R1 B",
+  "VM3 + (red probe) → D1 + anode",
+  "VM3 − (black probe) → D1 − cathode"
+ ],
+ "lesson": "# Measuring voltage\n\n*Basic Electronics · Chapter 1: Voltage, Current and Resistance · Level 1/3*\n\n> Use voltmeters across the battery, the resistor and the LED, and see the voltages add up.\n\n## You will learn\n- What voltage is, and how to measure it\n- How to connect a voltmeter: across the part\n- Voltage drops around a loop add up to the battery voltage\n\n## What you need\n- 1× Battery 9 V\n- 1× Resistor 470 Ω\n- 1× Red LED\n- 3× Voltmeter\n\n## How it works\n**Voltage** is the electrical 'push' between two points, measured in **volts (V)**. A voltmeter measures it *between two points*, so you connect it **across** the part: one probe on each side. It doesn't break the loop.\n\nThe battery provides 9 V. Going round the loop that voltage is 'used up': the resistor drops about 7 V and the LED about 2 V. 7 + 2 = 9. The voltage drops around a loop always add up to the supply voltage (this is **Kirchhoff's voltage law**).\n\n## Wiring\n1. BT1 + (positive) → R1 A\n2. R1 B → D1 + anode\n3. D1 − cathode → BT1 − (negative, 0 V)\n4. VM1 + (red probe) → BT1 + (positive)\n5. VM1 − (black probe) → BT1 − (negative, 0 V)\n6. VM2 + (red probe) → R1 A\n7. VM2 − (black probe) → R1 B\n8. VM3 + (red probe) → D1 + anode\n9. VM3 − (black probe) → D1 − cathode\n\n## Key ideas\n- Voltage — measured between two points, in volts\n- Across — a voltmeter's two probes go on the two sides of the part\n- Drops add up — the parts in a loop share the battery's voltage\n\n## Try this\n- Change the resistor to 1 kΩ. Which of the three readings changes, and which stays put?\n- Change the LED colour to blue: its drop rises to about 3 V and the resistor's falls to 6 V.\n- Swap a meter's probes (rewire its + and −): the reading goes negative.\n- Predict the resistor's voltage if you use a green LED (about 2.2 V), then check.\n\n## Common mistakes\n- Putting the voltmeter in the loop (in series) instead of across the part: the reading is wrong and the LED goes out.\n- Forgetting that every voltage is *between two points*: one probe alone measures nothing.\n\n## Read more\n- `concepts/using-meters` (Docs tab)\n- `components/voltmeter` (Docs tab)\n",
+ "stretch": [
+  "Predict the resistor's voltage if you use a green LED (about 2.2 V), then check.",
+  "Change the resistor to 1 kΩ. Which of the three readings changes, and which stays put?",
+  "Change the LED colour to blue: its drop rises to about 3 V and the resistor's falls to 6 V.",
+  "Swap a meter's probes (rewire its + and −): the reading goes negative."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "r",
+    "type": "resistor",
+    "params": {
+     "ohms": 470
+    }
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "vb",
+    "type": "voltmeter",
+    "params": {}
+   },
+   {
+    "id": "vr",
+    "type": "voltmeter",
+    "params": {}
+   },
+   {
+    "id": "vl",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "r.a"
+   ],
+   [
+    "r.b",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "bat.minus"
+   ],
+   [
+    "vb.plus",
+    "bat.plus"
+   ],
+   [
+    "vb.minus",
+    "bat.minus"
+   ],
+   [
+    "vr.plus",
+    "r.a"
+   ],
+   [
+    "vr.minus",
+    "r.b"
+   ],
+   [
+    "vl.plus",
+    "led.anode"
+   ],
+   [
+    "vl.minus",
+    "led.cathode"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Resistor 470 Ω, 1× Red LED, 3× Voltmeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "resistor": 1,
+     "led": 1,
+     "voltmeter": 3
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Battery voltage",
+   "text": "One meter reads the battery's voltage: about **9 V**.",
+   "check": {
+    "kind": "band",
+    "type": "voltmeter",
+    "key": "volts",
+    "lo": 8.5,
+    "hi": 9.5
+   }
+  },
+  {
+   "title": "Across the resistor",
+   "text": "Another meter shows what the resistor 'uses up': about **7 V**.",
+   "check": {
+    "kind": "band",
+    "type": "voltmeter",
+    "key": "volts",
+    "lo": 6.4,
+    "hi": 7.6
+   }
+  },
+  {
+   "title": "Across the LED",
+   "text": "The third meter reads the LED: about **2 V**. Add the last two readings: 7 + 2 = 9.",
+   "check": {
+    "kind": "band",
+    "type": "voltmeter",
+    "key": "volts",
+    "lo": 1.7,
+    "hi": 2.3
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 3,
+ "concepts": [
+  "concepts/using-meters",
+  "components/voltmeter"
+ ]
+}

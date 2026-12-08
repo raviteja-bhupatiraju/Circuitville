@@ -1,0 +1,126 @@
+{
+ "id": "01-03-sos",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "First Light",
+ "chapter_no": 1,
+ "order": 3,
+ "level": 1,
+ "title": "SOS in Morse code",
+ "summary": "Blink three short, three long, three short flashes with your own functions.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# SOS in Morse code\n\n*Circuitville Starter Kit · Chapter 1: First Light · Level 1/3*\n\n> Blink three short, three long, three short flashes with your own functions.\n\n## You will learn\n- Writing your own functions (`def`)\n- Using a variable to control timing\n- `for` loops that repeat a fixed number of times\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nMorse code uses short signals (dots) and long signals (dashes, three times as long). S is three dots, O is three dashes. Instead of repeating code, we put one flash into a function `flash(length)` and call it. Change `DOT` once and the whole message speeds up.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED\nfrom time import sleep\n\nled = LED(17)\nDOT = 0.2     # seconds\n\ndef flash(length):\n    led.on()\n    sleep(length)\n    led.off()\n    sleep(DOT)              # gap between flashes\n\ndef letter_s():\n    for _ in range(3):\n        flash(DOT)\n\ndef letter_o():\n    for _ in range(3):\n        flash(DOT * 3)\n\nwhile True:\n    letter_s()\n    letter_o()\n    letter_s()\n    print(\"SOS\")\n    sleep(DOT * 7)          # long pause between words\n```\n- `def flash(length):` — defines a reusable block of code\n- `for _ in range(3):` — runs the indented lines three times\n- `print(\"SOS\")` — writes a message to the Console panel under the editor: your window into what the program is doing\n- `DOT * 3` — a dash is three dots long\n\n## Try this\n- Change `DOT` to 0.1 for a faster message.\n- Write your name in Morse (after project 3.3, which introduces dictionaries, look each letter up in one).\n- Make a function `send(text)` that looks up each letter in a dictionary.\n\n## Common mistakes\n- Forgetting the gap after each flash: the signals merge into one long light.\n- Indenting wrongly — Python groups code by indentation.\n",
+ "stretch": [
+  "Make a function `send(text)` that looks up each letter in a dictionary.",
+  "Change `DOT` to 0.1 for a faster message.",
+  "Write your name in Morse (after project 3.3, which introduces dictionaries, look each letter up in one)."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED\nfrom time import sleep\n\nled = LED(17)\nDOT = 0.2     # seconds\n\ndef flash(length):\n    led.on()\n    sleep(length)\n    led.off()\n    sleep(DOT)              # gap between flashes\n\ndef letter_s():\n    for _ in range(3):\n        flash(DOT)\n\ndef letter_o():\n    for _ in range(3):\n        flash(DOT * 3)\n\nwhile True:\n    letter_s()\n    letter_o()\n    letter_s()\n    print(\"SOS\")\n    sleep(DOT * 7)          # long pause between words\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 12
+     },
+     {
+      "kind": "console_contains",
+      "text": "SOS"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 14,
+ "concepts": []
+}

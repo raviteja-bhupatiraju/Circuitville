@@ -1,0 +1,140 @@
+{
+ "id": "e02-05-potentiometer",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E2.5",
+ "chapter": "Resistors in Circuits",
+ "chapter_no": 2,
+ "order": 5,
+ "level": 1,
+ "title": "The potentiometer",
+ "summary": "A knob is a voltage divider you can turn: the wiper picks any voltage between 0 V and the supply.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Potentiometer (10 kΩ)",
+  "1× Voltmeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → RV1 End A",
+  "RV1 End B → BT1 − (negative, 0 V)",
+  "RV1 Wiper → VM1 + (red probe)",
+  "VM1 − (black probe) → BT1 − (negative, 0 V)"
+ ],
+ "lesson": "# The potentiometer\n\n*Basic Electronics · Chapter 2: Resistors in Circuits · Level 1/3*\n\n> A knob is a voltage divider you can turn: the wiper picks any voltage between 0 V and the supply.\n\n## You will learn\n- What a potentiometer is\n- How a knob makes a variable voltage\n- Where you meet potentiometers: volume knobs and dials\n\n## What you need\n- 1× Battery 9 V\n- 1× Potentiometer (10 kΩ)\n- 1× Voltmeter\n\n## How it works\nA **potentiometer** (pot) has a strip of resistive material with a contact, the **wiper**, that slides along it. The two ends of the strip are connected across the battery. The wiper picks off the voltage at its position: at one end it is 9 V, at the other 0 V, and in the middle about 4.5 V.\n\nIt is exactly the voltage divider from the last lesson, with R1 and R2 replaced by the two sides of the strip. Turn the knob and the ratio changes smoothly.\n\nVolume controls, light dimmers and joystick axes all work this way.\n\n## Wiring\n1. BT1 + (positive) → RV1 End A\n2. RV1 End B → BT1 − (negative, 0 V)\n3. RV1 Wiper → VM1 + (red probe)\n4. VM1 − (black probe) → BT1 − (negative, 0 V)\n\n## Key ideas\n- Ends — go across the supply\n- Wiper — the slider: gives the output voltage\n- Linear — half-way gives half the voltage\n\n## Try this\n- Select the potentiometer and drag the **Knob** slider from 0 to 100 %.\n- Replace the 10 kΩ pot by 1 kΩ: the voltage doesn't change (but the current does). Check with an ammeter in series.\n- Add an LED with a 470 Ω resistor from the wiper to 0 V. Turn the knob and watch the brightness and the voltage.\n- Find the knob position that gives exactly 3 V.\n\n## Common mistakes\n- Wiring the wiper to the supply instead of the output: the knob then does nothing.\n- Loading the wiper with something that draws a lot of current: the voltage sags.\n\n## Read more\n- `concepts/voltage-dividers` (Docs tab)\n- `components/potentiometer` (Docs tab)\n",
+ "stretch": [
+  "Find the knob position that gives exactly 3 V.",
+  "Select the potentiometer and drag the **Knob** slider from 0 to 100 %.",
+  "Replace the 10 kΩ pot by 1 kΩ: the voltage doesn't change (but the current does). Check with an ammeter in series.",
+  "Add an LED with a 470 Ω resistor from the wiper to 0 V. Turn the knob and watch the brightness and the voltage."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "pot",
+    "type": "potentiometer",
+    "params": {
+     "ohms": 10000
+    }
+   },
+   {
+    "id": "vm",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "pot.a"
+   ],
+   [
+    "pot.b",
+    "bat.minus"
+   ],
+   [
+    "pot.w",
+    "vm.plus"
+   ],
+   [
+    "vm.minus",
+    "bat.minus"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Potentiometer (10 kΩ), 1× Voltmeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "potentiometer": 1,
+     "voltmeter": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Turn it all the way down",
+   "text": "Move the **Knob** to near 0 %. The meter falls below **1 V**.",
+   "check": {
+    "kind": "reached",
+    "type": "voltmeter",
+    "key": "volts",
+    "low": 1.0
+   }
+  },
+  {
+   "title": "Turn it all the way up",
+   "text": "Move the **Knob** to near 100 %. The meter rises above **8 V**.",
+   "check": {
+    "kind": "reached",
+    "type": "voltmeter",
+    "key": "volts",
+    "high": 8.0
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "pot",
+    "position",
+    5
+   ]
+  },
+  {
+   "at": 3.0,
+   "set": [
+    "pot",
+    "position",
+    95
+   ]
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/voltage-dividers",
+  "components/potentiometer"
+ ]
+}

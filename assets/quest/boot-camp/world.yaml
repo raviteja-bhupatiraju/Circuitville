@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: boot-camp
+order: 0
+title: Boot Camp
+tagline: Learn how Circuitville works
+color: '#34d399'
+icon: ★
+requires_stars: 0
+story: Welcome, engineer! Five quick missions teach you the buttons, the wires and the code box. Then
+  the real adventure begins.

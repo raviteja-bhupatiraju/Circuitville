@@ -1,0 +1,138 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w7-3-counter
+world: input-islands
+order: 3
+title: Count the presses
+type: remix
+teaches:
+- variables
+- events
+- code
+story: Variables remember things.
+briefing: Run the program. Press the button **several times** and watch the Console count.
+tutorial:
+- title: Variables
+  text: 'A **variable** is a labelled box that remembers a value, like `count = 0`. Your code can add
+    to it: `count += 1`.'
+- title: Printing
+  text: '`print(count)` shows it in the **Console**.'
+recap: A variable remembers a value that your program can change.
+quiz:
+  q: '`count += 1` does what?'
+  options:
+  - Adds one to count
+  - Sets count to 1 forever
+  - Prints one
+  answer: 0
+  why: += 1 adds one to the old value.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: btn
+      type: button
+    wires: &id003
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+    - - c1.GPIO2
+      - btn.b
+    - - btn.a
+      - c1.GND_9
+  pi: true
+  locked:
+  - c1
+  - led
+  - led_r
+  - btn
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED, Button
+    from signal import pause
+
+    led = LED(17)
+    button = Button(2, bounce_time=0.05)
+    presses = 0                      # a variable that remembers
+
+    def counted():
+        global presses               # we want to change the variable outside the function
+        presses += 1
+        print("Pressed", presses, "times")
+        led.blink(on_time=0.1, n=1, background=True)
+
+    button.when_pressed = counted
+    pause()
+goals:
+- id: s1
+  text: The Console counts your presses
+  when:
+    kind: all
+    checks:
+    - kind: console_contains
+      text: Pressed 3 times
+    - kind: ever_lit
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Run the program, then click the button on the canvas 3 times with a short pause between presses.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    - id: btn
+      type: button
+    wires: *id003
+  script:
+  - at: 1.0
+    press: btn
+  - at: 1.3
+    release: btn
+  - at: 2.0
+    press: btn
+  - at: 2.3
+    release: btn
+  - at: 3.0
+    press: btn
+  - at: 3.3
+    release: btn
+  seconds: 6
+  stars: 2
+  code: |
+    from gpiozero import LED, Button
+    from signal import pause
+
+    led = LED(17)
+    button = Button(2, bounce_time=0.05)
+    presses = 0                      # a variable that remembers
+
+    def counted():
+        global presses               # we want to change the variable outside the function
+        presses += 1
+        print("Pressed", presses, "times")
+        led.blink(on_time=0.1, n=1, background=True)
+
+    button.when_pressed = counted
+    pause()

@@ -1,0 +1,397 @@
+{
+ "id": "05-05-level-meter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Rows of Lights",
+ "chapter_no": 5,
+ "order": 5,
+ "level": 3,
+ "title": "Level meter with buttons",
+ "summary": "Up/down buttons fill and empty the bar like a volume control.",
+ "parts": [
+  "1× LED bar graph (10 LEDs)",
+  "10× Resistor 330 Ω",
+  "2× Push button"
+ ],
+ "wiring": [
+  "Pi pin 29 (GPIO5, BCM 5) → R1 B",
+  "R1 A → BG1 A1",
+  "BG1 K1 → Pi pin 9 (GND)",
+  "Pi pin 31 (GPIO6, BCM 6) → R2 B",
+  "R2 A → BG1 A2",
+  "BG1 K2 → Pi pin 9 (GND)",
+  "Pi pin 33 (GPIO13, BCM 13) → R3 B",
+  "R3 A → BG1 A3",
+  "BG1 K3 → Pi pin 9 (GND)",
+  "Pi pin 35 (GPIO19, BCM 19) → R4 B",
+  "R4 A → BG1 A4",
+  "BG1 K4 → Pi pin 9 (GND)",
+  "Pi pin 37 (GPIO26, BCM 26) → R5 B",
+  "R5 A → BG1 A5",
+  "BG1 K5 → Pi pin 9 (GND)",
+  "Pi pin 32 (GPIO12, BCM 12) → R6 B",
+  "R6 A → BG1 A6",
+  "BG1 K6 → Pi pin 14 (GND)",
+  "Pi pin 36 (GPIO16, BCM 16) → R7 B",
+  "R7 A → BG1 A7",
+  "BG1 K7 → Pi pin 14 (GND)",
+  "Pi pin 38 (GPIO20, BCM 20) → R8 B",
+  "R8 A → BG1 A8",
+  "BG1 K8 → Pi pin 14 (GND)",
+  "Pi pin 40 (GPIO21, BCM 21) → R9 B",
+  "R9 A → BG1 A9",
+  "BG1 K9 → Pi pin 14 (GND)",
+  "Pi pin 24 (GPIO8, BCM 8) → R10 B",
+  "R10 A → BG1 A10",
+  "BG1 K10 → Pi pin 14 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B",
+  "SW2 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Level meter with buttons\n\n*Circuitville Starter Kit · Chapter 5: Rows of Lights · Level 3/3*\n\n> Up/down buttons fill and empty the bar like a volume control.\n\n## You will learn\n- Representing a quantity as a row of lights\n- Clamping with `min` / `max` (as in the brightness dimmer, 3.2)\n- Generator expressions: a list comprehension (5.4) that builds a tuple directly\n\n## What you need\n- 1× LED bar graph (10 LEDs)\n- 10× Resistor 330 Ω\n- 2× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe number `level` is the only thing the program remembers; `show()` turns it into lights: LED *i* is on if `i < level`. Clamping with `min` and `max` stops the level going below 0 or above 10.\n\n## Wiring\n1. Pi pin 29 (GPIO5, BCM 5) → R1 B\n2. R1 A → BG1 A1\n3. BG1 K1 → Pi pin 9 (GND)\n4. Pi pin 31 (GPIO6, BCM 6) → R2 B\n5. R2 A → BG1 A2\n6. BG1 K2 → Pi pin 9 (GND)\n7. Pi pin 33 (GPIO13, BCM 13) → R3 B\n8. R3 A → BG1 A3\n9. BG1 K3 → Pi pin 9 (GND)\n10. Pi pin 35 (GPIO19, BCM 19) → R4 B\n11. R4 A → BG1 A4\n12. BG1 K4 → Pi pin 9 (GND)\n13. Pi pin 37 (GPIO26, BCM 26) → R5 B\n14. R5 A → BG1 A5\n15. BG1 K5 → Pi pin 9 (GND)\n16. Pi pin 32 (GPIO12, BCM 12) → R6 B\n17. R6 A → BG1 A6\n18. BG1 K6 → Pi pin 14 (GND)\n19. Pi pin 36 (GPIO16, BCM 16) → R7 B\n20. R7 A → BG1 A7\n21. BG1 K7 → Pi pin 14 (GND)\n22. Pi pin 38 (GPIO20, BCM 20) → R8 B\n23. R8 A → BG1 A8\n24. BG1 K8 → Pi pin 14 (GND)\n25. Pi pin 40 (GPIO21, BCM 21) → R9 B\n26. R9 A → BG1 A9\n27. BG1 K9 → Pi pin 14 (GND)\n28. Pi pin 24 (GPIO8, BCM 8) → R10 B\n29. R10 A → BG1 A10\n30. BG1 K10 → Pi pin 14 (GND)\n31. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n32. SW1 Pin A → Pi pin 9 (GND)\n33. Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B\n34. SW2 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LEDBoard, Button\nfrom signal import pause\n\nbar = LEDBoard(5, 6, 13, 19, 26, 12, 16, 20, 21, 8)    # ten LEDs, left to right\nup, down = Button(2), Button(3)\nlevel = 0\n\ndef show():\n    bar.value = tuple(1 if i < level else 0 for i in range(10))     # first `level` LEDs on\n    print(\"Level\", level)\n\ndef louder():\n    global level\n    level = min(10, level + 1)\n    show()\n\ndef quieter():\n    global level\n    level = max(0, level - 1)\n    show()\n\nup.when_pressed = louder\ndown.when_pressed = quieter\npause()\n```\n- `1 if i < level else 0` — on for the first `level` LEDs\n\n## Try this\n- Hold a button to ramp (`hold_repeat=True` with `when_held`, as in the Try this of 3.2).\n- Add a buzzer that beeps at maximum.\n\n## Common mistakes\n- Forgetting `global`.\n",
+ "stretch": [
+  "Hold a button to ramp (`hold_repeat=True` with `when_held`, as in the Try this of 3.2).",
+  "Add a buzzer that beeps at maximum."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "bar",
+    "type": "led_bar",
+    "params": {}
+   },
+   {
+    "id": "r0",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r3",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r4",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r5",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r6",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r7",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r8",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "r9",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "up",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "down",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO5",
+    "r0.b"
+   ],
+   [
+    "r0.a",
+    "bar.a1"
+   ],
+   [
+    "bar.k1",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO6",
+    "r1.b"
+   ],
+   [
+    "r1.a",
+    "bar.a2"
+   ],
+   [
+    "bar.k2",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO13",
+    "r2.b"
+   ],
+   [
+    "r2.a",
+    "bar.a3"
+   ],
+   [
+    "bar.k3",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO19",
+    "r3.b"
+   ],
+   [
+    "r3.a",
+    "bar.a4"
+   ],
+   [
+    "bar.k4",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO26",
+    "r4.b"
+   ],
+   [
+    "r4.a",
+    "bar.a5"
+   ],
+   [
+    "bar.k5",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO12",
+    "r5.b"
+   ],
+   [
+    "r5.a",
+    "bar.a6"
+   ],
+   [
+    "bar.k6",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO16",
+    "r6.b"
+   ],
+   [
+    "r6.a",
+    "bar.a7"
+   ],
+   [
+    "bar.k7",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO20",
+    "r7.b"
+   ],
+   [
+    "r7.a",
+    "bar.a8"
+   ],
+   [
+    "bar.k8",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO21",
+    "r8.b"
+   ],
+   [
+    "r8.a",
+    "bar.a9"
+   ],
+   [
+    "bar.k9",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO8",
+    "r9.b"
+   ],
+   [
+    "r9.a",
+    "bar.a10"
+   ],
+   [
+    "bar.k10",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO2",
+    "up.b"
+   ],
+   [
+    "up.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO3",
+    "down.b"
+   ],
+   [
+    "down.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LEDBoard, Button\nfrom signal import pause\n\nbar = LEDBoard(5, 6, 13, 19, 26, 12, 16, 20, 21, 8)    # ten LEDs, left to right\nup, down = Button(2), Button(3)\nlevel = 0\n\ndef show():\n    bar.value = tuple(1 if i < level else 0 for i in range(10))     # first `level` LEDs on\n    print(\"Level\", level)\n\ndef louder():\n    global level\n    level = min(10, level + 1)\n    show()\n\ndef quieter():\n    global level\n    level = max(0, level - 1)\n    show()\n\nup.when_pressed = louder\ndown.when_pressed = quieter\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× LED bar graph (10 LEDs), 10× Resistor 330 Ω, 2× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led_bar": 1,
+     "resistor": 10,
+     "button": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO5",
+      "type": "led_bar"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO3",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "led_bar",
+      "key": "lit_count",
+      "high": 4
+     },
+     {
+      "kind": "console_contains",
+      "text": "Level 4"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "up"
+  },
+  {
+   "at": 1.1,
+   "release": "up"
+  },
+  {
+   "at": 1.4,
+   "press": "up"
+  },
+  {
+   "at": 1.5,
+   "release": "up"
+  },
+  {
+   "at": 1.8,
+   "press": "up"
+  },
+  {
+   "at": 1.9,
+   "release": "up"
+  },
+  {
+   "at": 2.2,
+   "press": "up"
+  },
+  {
+   "at": 2.3,
+   "release": "up"
+  }
+ ],
+ "seconds": 6,
+ "concepts": []
+}

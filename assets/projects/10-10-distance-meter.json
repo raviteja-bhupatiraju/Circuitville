@@ -1,0 +1,206 @@
+{
+ "id": "10-10-distance-meter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Analog and Buses",
+ "chapter_no": 10,
+ "order": 10,
+ "level": 3,
+ "title": "Distance meter (ultrasonic)",
+ "summary": "Measure distance with an HC-SR04 and light an LED when something is close.",
+ "parts": [
+  "1× Ultrasonic distance sensor (HC-SR04)",
+  "1× Resistor 1 kΩ",
+  "1× Resistor 2 kΩ",
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → US1 VCC (5V)",
+  "Pi pin 6 (GND) → US1 GND",
+  "Pi pin 16 (GPIO23, BCM 23) → US1 TRIG",
+  "US1 ECHO → R1 A",
+  "R1 B → Pi pin 18 (GPIO24, BCM 24)",
+  "R1 B → R2 A",
+  "R2 B → Pi pin 14 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → R3 B",
+  "R3 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Distance meter (ultrasonic)\n\n*Circuitville Starter Kit · Chapter 10: Analog and Buses · Level 3/3*\n\n> Measure distance with an HC-SR04 and light an LED when something is close.\n\n## You will learn\n- Measuring distance with sound\n- Why the ECHO pin needs a voltage divider\n- Using a library object (`DistanceSensor`)\n\n## What you need\n- 1× Ultrasonic distance sensor (HC-SR04)\n- 1× Resistor 1 kΩ\n- 1× Resistor 2 kΩ\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe sensor sends a burst of ultrasound and times how long the echo takes: `distance = time × 343 m/s ÷ 2`. gpiozero's `DistanceSensor` does the maths. **Important:** the sensor runs on 5 V and its ECHO output is 5 V, but a Pi pin only survives 3.3 V. The two resistors (1 kΩ and 2 kΩ) form a voltage divider (Basic Electronics E2.4): 5 V × 2 ÷ 3 = 3.3 V. Remove them in Circuitville and the pin is damaged. Move the **Distance** slider.\n\n## Wiring\n1. Pi pin 2 (5V) → US1 VCC (5V)\n2. Pi pin 6 (GND) → US1 GND\n3. Pi pin 16 (GPIO23, BCM 23) → US1 TRIG\n4. US1 ECHO → R1 A\n5. R1 B → Pi pin 18 (GPIO24, BCM 24)\n6. R1 B → R2 A\n7. R2 B → Pi pin 14 (GND)\n8. Pi pin 11 (GPIO17, BCM 17) → R3 B\n9. R3 A → D1 + anode\n10. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import DistanceSensor, LED\nfrom time import sleep\n\nsensor = DistanceSensor(echo=24, trigger=23, max_distance=2)     # metres\nnear = LED(17)\n\nwhile True:\n    cm = sensor.distance * 100\n    print(f\"{cm:.0f} cm\")\n    if cm < 20:\n        near.on()\n    else:\n        near.off()\n    sleep(0.3)\n```\n- `DistanceSensor(echo=24, trigger=23)` — the two signal pins\n- `sensor.distance` — metres\n\n## Try this\n- Print the distance in inches.\n- Make the LED blink faster as it gets closer.\n\n## Common mistakes\n- No voltage divider (pin damage).\n- VCC on 3V3: the sensor needs 5 V.\n\n## Read more\n- `concepts/ultrasonic` (Docs tab)\n- `concepts/3v3-vs-5v` (Docs tab)\n",
+ "stretch": [
+  "Print the distance in inches.",
+  "Make the LED blink faster as it gets closer."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "us",
+    "type": "hcsr04",
+    "params": {}
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 2000
+    }
+   },
+   {
+    "id": "near",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "near_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "us.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "us.gnd"
+   ],
+   [
+    "c1.GPIO23",
+    "us.trig"
+   ],
+   [
+    "us.echo",
+    "r1.a"
+   ],
+   [
+    "r1.b",
+    "c1.GPIO24"
+   ],
+   [
+    "r1.b",
+    "r2.a"
+   ],
+   [
+    "r2.b",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO17",
+    "near_r.b"
+   ],
+   [
+    "near_r.a",
+    "near.anode"
+   ],
+   [
+    "near.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import DistanceSensor, LED\nfrom time import sleep\n\nsensor = DistanceSensor(echo=24, trigger=23, max_distance=2)     # metres\nnear = LED(17)\n\nwhile True:\n    cm = sensor.distance * 100\n    print(f\"{cm:.0f} cm\")\n    if cm < 20:\n        near.on()\n    else:\n        near.off()\n    sleep(0.3)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Ultrasonic distance sensor (HC-SR04), 1× Resistor 1 kΩ, 1× Resistor 2 kΩ, 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "hcsr04": 1,
+     "resistor": 3,
+     "led": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO23",
+      "type": "hcsr04"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "ever_lit"
+     },
+     {
+      "kind": "console_contains",
+      "text": "cm"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.5,
+   "set": [
+    "us",
+    "distance",
+    10
+   ]
+  },
+  {
+   "at": 3.5,
+   "set": [
+    "us",
+    "distance",
+    120
+   ]
+  }
+ ],
+ "seconds": 7,
+ "concepts": [
+  "concepts/ultrasonic",
+  "concepts/3v3-vs-5v"
+ ]
+}

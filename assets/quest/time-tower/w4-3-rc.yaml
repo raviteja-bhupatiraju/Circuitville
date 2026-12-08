@@ -1,0 +1,204 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w4-3-rc
+world: time-tower
+order: 3
+title: Fast and slow
+type: build
+teaches:
+- capacitor
+- time-constant
+story: Two capacitors, two speeds.
+briefing: 'Wire it up and close the switch. One capacitor charges **faster** than the other. Watch the
+  two voltmeters: which circuit has the smaller resistor?'
+tutorial:
+- title: Time constant
+  text: 'How fast a capacitor charges depends on the resistor and the capacitor: **time = R × C**. Bigger
+    R or bigger C means a **slower** charge.'
+- title: Compare
+  text: Both circuits start together. Watch the two voltmeters.
+recap: 'Charging time depends on R × C: a bigger resistor or capacitor takes longer.'
+quiz:
+  q: Which charges slower?
+  options:
+  - A bigger resistor with the same capacitor
+  - A smaller resistor with the same capacitor
+  answer: 0
+  why: A big resistor lets less current through, so the capacitor fills more slowly.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: sw
+      type: toggle_switch
+    - id: r1
+      type: resistor
+      params: &id002
+        ohms: 4700
+    - id: c1
+      type: capacitor
+      params: &id003
+        uf: 100
+    - id: v1
+      type: voltmeter
+    - id: r2
+      type: resistor
+      params: &id004
+        ohms: 22000
+    - id: c2
+      type: capacitor
+      params: &id005
+        uf: 100
+    - id: v2
+      type: voltmeter
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - sw
+  - r1
+  - c1
+  - v1
+  - r2
+  - c2
+  - v2
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Wire BT1 (+ (positive)) to SW1 (Pin A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: sw.a
+- id: w2
+  text: Wire SW1 (Pin B) to R1 (A)
+  when:
+    kind: connected
+    a: sw.b
+    b: r1.a
+- id: w3
+  text: Wire SW1 (Pin B) to R2 (A)
+  when:
+    kind: connected
+    a: sw.b
+    b: r2.a
+- id: w4
+  text: Wire R1 (B) to C1 (+ (long leg))
+  when:
+    kind: connected
+    a: r1.b
+    b: c1.a
+- id: w5
+  text: Wire C1 (− (short leg)) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: c1.b
+    b: bat.minus
+- id: w6
+  text: Wire R2 (B) to C2 (+ (long leg))
+  when:
+    kind: connected
+    a: r2.b
+    b: c2.a
+- id: w7
+  text: Wire C2 (− (short leg)) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: c2.b
+    b: bat.minus
+- id: w8
+  text: Wire VM1 (+ (red probe)) to C1 (+ (long leg))
+  when:
+    kind: connected
+    a: v1.plus
+    b: c1.a
+- id: w9
+  text: Wire VM1 (− (black probe)) to C1 (− (short leg))
+  when:
+    kind: connected
+    a: v1.minus
+    b: c1.b
+- id: w10
+  text: Wire VM2 (+ (red probe)) to C2 (+ (long leg))
+  when:
+    kind: connected
+    a: v2.plus
+    b: c2.a
+- id: w11
+  text: Wire VM2 (− (black probe)) to C2 (− (short leg))
+  when:
+    kind: connected
+    a: v2.minus
+    b: c2.b
+- id: s1
+  text: Close the switch
+  when:
+    kind: reached
+    type: voltmeter
+    key: volts
+    high: 8.5
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Close the switch on the canvas and watch both meters for about 5 seconds.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: sw
+      type: toggle_switch
+    - id: r1
+      type: resistor
+      params: *id002
+    - id: c1
+      type: capacitor
+      params: *id003
+    - id: v1
+      type: voltmeter
+    - id: r2
+      type: resistor
+      params: *id004
+    - id: c2
+      type: capacitor
+      params: *id005
+    - id: v2
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - sw.a
+    - - sw.b
+      - r1.a
+    - - sw.b
+      - r2.a
+    - - r1.b
+      - c1.a
+    - - c1.b
+      - bat.minus
+    - - r2.b
+      - c2.a
+    - - c2.b
+      - bat.minus
+    - - v1.plus
+      - c1.a
+    - - v1.minus
+      - c1.b
+    - - v2.plus
+      - c2.a
+    - - v2.minus
+      - c2.b
+  script:
+  - at: 0.5
+    set:
+    - sw
+    - closed
+    - true
+  seconds: 7
+  stars: 2

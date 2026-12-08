@@ -1,0 +1,94 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w12-6-floating
+world: debug-dungeon
+order: 6
+title: The silent button
+type: debug
+teaches:
+- debugging
+- input
+- pull-up
+story: The button only has one wire.
+briefing: The program waits for a button press, but nothing ever happens. **What is the button missing?**
+tutorial:
+- title: Floating pins
+  text: A pin with nothing attached can read random values. We call it **floating**. A button wired to
+    a GND pin gives it a clear answer when pressed.
+recap: A button must connect the input pin to GND (with the pull-up) to be read.
+quiz:
+  q: The other side of the button goes to…
+  options:
+  - GND
+  - A random pin
+  - Nothing
+  answer: 0
+  why: Pressing the button pulls the pin to ground.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: btn
+      type: button
+    wires:
+    - - c1.GPIO2
+      - btn.a
+  code: |
+    from gpiozero import Button
+    from time import sleep
+
+    btn = Button(2)
+    while True:
+        if btn.is_pressed:
+            print('pressed')
+        sleep(0.1)
+  pi: true
+  palette:
+    allow: []
+goals:
+- id: press
+  text: The Console says pressed
+  when:
+    kind: console_contains
+    text: pressed
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: A button joins two things when pressed. What is the second one?
+  cost: 0
+- text: One side goes to the GPIO pin. The other side must go to a GND pin.
+  cost: 1
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: btn
+      type: button
+    wires:
+    - - c1.GPIO2
+      - btn.a
+    - - btn.b
+      - c1.GND_9
+  code: |
+    from gpiozero import Button
+    from time import sleep
+
+    btn = Button(2)
+    while True:
+        if btn.is_pressed:
+            print('pressed')
+        sleep(0.1)
+  script:
+  - at: 0.5
+    press: btn
+  - at: 1.2
+    release: btn
+  seconds: 3
+  stars: 2

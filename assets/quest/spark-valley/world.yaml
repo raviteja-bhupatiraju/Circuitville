@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: spark-valley
+order: 1
+title: Spark Valley
+tagline: Batteries, LEDs and safe circuits
+color: '#5ea1ff'
+icon: ⚡
+requires_stars: 0
+story: In the valley, every light needs a loop of wire. Learn what makes electricity flow, and what makes
+  it dangerous.

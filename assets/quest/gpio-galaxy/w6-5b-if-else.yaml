@@ -1,0 +1,122 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w6-5b-if-else
+world: gpio-galaxy
+order: 5
+title: If the button is pressed…
+type: remix
+teaches:
+- code
+- if-else
+- input
+story: Programs make decisions. The decision words are if and else.
+briefing: 'Finish the program: **if** the button is pressed the LED turns on, **else** it turns off. Then
+  press Run and use the button.'
+tutorial:
+- title: Making a decision
+  text: '`if` asks a question. If the answer is yes, the indented lines run. `else` says what to do when
+    the answer is no.'
+- title: The question
+  text: '`button.is_pressed` is **True** while the button is held down and **False** otherwise.'
+- title: Indent with 4 spaces
+  text: Lines inside `if` and `else` start 4 spaces further in. The Tab key adds 4 spaces for you.
+recap: 'if / else lets a program choose: one thing when the answer is yes, another when it is no.'
+quiz:
+  q: '`else` runs when the `if` question is…'
+  options:
+  - 'False'
+  - 'True'
+  - Never asked
+  answer: 0
+  why: else is the plan B for when the if question is not true.
+start:
+  circuit: &id001
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params:
+        color: red
+    - id: led_r
+      type: resistor
+      params:
+        ohms: 330
+    - id: btn
+      type: button
+    wires:
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+    - - c1.GPIO2
+      - btn.b
+    - - btn.a
+      - c1.GND_9
+  pi: true
+  locked:
+  - c1
+  - led
+  - led_r
+  - btn
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED, Button
+    from time import sleep
+
+    led = LED(17)
+    button = Button(2)
+
+    while True:
+        # If the button is pressed, turn the LED on. Otherwise, turn it off.
+        sleep(0.05)
+goals:
+- id: if
+  text: The code uses if
+  when:
+    kind: code_contains
+    text: 'if '
+- id: else
+  text: The code uses else
+  when:
+    kind: code_contains
+    text: else
+- id: work
+  text: The LED follows the button
+  when:
+    kind: pin_toggles
+    pin: 17
+    count: 2
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: 'Inside the loop write: if button.is_pressed:  then, indented, led.on()  then else:  and led.off()'
+  cost: 0
+- text: Do not forget the colons (:) after if and else.
+  cost: 1
+solution:
+  circuit: *id001
+  code: |
+    from gpiozero import LED, Button
+    from time import sleep
+
+    led = LED(17)
+    button = Button(2)
+
+    while True:
+        if button.is_pressed:
+            led.on()
+        else:
+            led.off()
+        sleep(0.05)
+  script:
+  - at: 0.5
+    press: btn
+  - at: 1.5
+    release: btn
+  seconds: 3
+  stars: 2

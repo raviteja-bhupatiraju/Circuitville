@@ -1,0 +1,119 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w1-4-switch
+world: spark-valley
+order: 4
+title: Add a switch
+type: build
+teaches:
+- switch
+- circuit-loop
+story: A lamp that never turns off is not much use.
+briefing: Add a **switch** to the circuit. Flip it so the LED goes on **and** off.
+tutorial:
+- title: A switch
+  text: A **switch** opens or closes the loop. Open = broken loop = no current. Closed = loop complete
+    = current flows.
+- title: Series
+  text: Put the switch **in the loop**, in line with the other parts. Parts in a row like this are in
+    **series**.
+recap: A switch opens or closes the loop. Open = no current.
+quiz:
+  q: A switch is open. Is there current?
+  options:
+  - 'No'
+  - 'Yes'
+  answer: 0
+  why: An open switch breaks the loop, so no current can flow.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  pi: false
+  palette:
+    allow:
+    - toggle_switch
+goals:
+- id: sw
+  text: A switch is in the circuit
+  when:
+    kind: has_components
+    types:
+      toggle_switch: 1
+- id: saw
+  text: The LED was on AND off
+  when:
+    kind: saw
+    type: led
+    key: lit
+    values:
+    - true
+    - false
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+- text: Only 4 parts in total
+  when:
+    kind: parts_count
+    max: 4
+hints:
+- text: Remove one wire, then connect the switch between the two loose ends. Click the switch to flip
+    it.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: sw
+      type: toggle_switch
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - sw.a
+    - - sw.b
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  script:
+  - at: 0.3
+    set:
+    - sw
+    - closed
+    - 1
+  - at: 1.0
+    set:
+    - sw
+    - closed
+    - 0
+  seconds: 2
+  stars: 3

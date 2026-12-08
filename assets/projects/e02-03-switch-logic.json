@@ -1,0 +1,217 @@
+{
+ "id": "e02-03-switch-logic",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E2.3",
+ "chapter": "Resistors in Circuits",
+ "chapter_no": 2,
+ "order": 3,
+ "level": 1,
+ "title": "Switches: AND and OR",
+ "summary": "Switches in series make an AND; switches in parallel make an OR.",
+ "parts": [
+  "1× Battery 9 V",
+  "4× Push button",
+  "2× Resistor 470 Ω",
+  "1× Green LED",
+  "1× Yellow LED"
+ ],
+ "wiring": [
+  "BT1 + (positive) → SW1 Pin A",
+  "SW1 Pin B → SW2 Pin A",
+  "SW2 Pin B → R1 A",
+  "R1 B → D1 + anode",
+  "D1 − cathode → BT1 − (negative, 0 V)",
+  "BT1 + (positive) → SW3 Pin A",
+  "BT1 + (positive) → SW4 Pin A",
+  "SW3 Pin B → R2 A",
+  "SW4 Pin B → R2 A",
+  "R2 B → D2 + anode",
+  "D2 − cathode → BT1 − (negative, 0 V)"
+ ],
+ "lesson": "# Switches: AND and OR\n\n*Basic Electronics · Chapter 2: Resistors in Circuits · Level 1/3*\n\n> Switches in series make an AND; switches in parallel make an OR.\n\n## You will learn\n- How switch wiring makes logic\n- AND: both switches must be closed\n- OR: either switch is enough\n\n## What you need\n- 1× Battery 9 V\n- 4× Push button\n- 2× Resistor 470 Ω\n- 1× Green LED\n- 1× Yellow LED\n\n## How it works\nA switch is the simplest logic gate. The way you wire two of them decides the rule.\n\n- **Series (AND):** the current has only one path and must pass through **both** switches. The green LED lights only if **A and B** are pressed together.\n- **Parallel (OR):** there are two paths. The current can go through **either** switch. The yellow LED lights if **C or D** (or both) is pressed.\n\nReal logic chips use transistors instead of switches, but the rules are the same. Staircase lights (two switches, either of which toggles the light) and door-open alarms (any one of several contacts) use these ideas.\n\n## Wiring\n1. BT1 + (positive) → SW1 Pin A\n2. SW1 Pin B → SW2 Pin A\n3. SW2 Pin B → R1 A\n4. R1 B → D1 + anode\n5. D1 − cathode → BT1 − (negative, 0 V)\n6. BT1 + (positive) → SW3 Pin A\n7. BT1 + (positive) → SW4 Pin A\n8. SW3 Pin B → R2 A\n9. SW4 Pin B → R2 A\n10. R2 B → D2 + anode\n11. D2 − cathode → BT1 − (negative, 0 V)\n\n## Key ideas\n- Series = AND — all switches must be closed\n- Parallel = OR — any one switch is enough\n- Truth table — list every combination of presses and the result\n\n## Try this\n- Press each button on its own, then in every combination. Write down which combinations light each LED.\n- Add a third switch to the AND branch: now you need all three.\n- Build a circuit that lights when (A and B) or C.\n- Build the truth table for your circuit on paper and check it.\n\n## Common mistakes\n- Wiring both 'parallel' switches to the same terminal.\n- Forgetting each LED needs its own resistor.\n\n## Read more\n- `concepts/series-and-parallel` (Docs tab)\n- `components/button` (Docs tab)\n",
+ "stretch": [
+  "Build the truth table for your circuit on paper and check it.",
+  "Press each button on its own, then in every combination. Write down which combinations light each LED.",
+  "Add a third switch to the AND branch: now you need all three.",
+  "Build a circuit that lights when (A and B) or C."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "a",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "b",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 470
+    }
+   },
+   {
+    "id": "l1",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "c",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "d",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 470
+    }
+   },
+   {
+    "id": "l2",
+    "type": "led",
+    "params": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "a.a"
+   ],
+   [
+    "a.b",
+    "b.a"
+   ],
+   [
+    "b.b",
+    "r1.a"
+   ],
+   [
+    "r1.b",
+    "l1.anode"
+   ],
+   [
+    "l1.cathode",
+    "bat.minus"
+   ],
+   [
+    "bat.plus",
+    "c.a"
+   ],
+   [
+    "bat.plus",
+    "d.a"
+   ],
+   [
+    "c.b",
+    "r2.a"
+   ],
+   [
+    "d.b",
+    "r2.a"
+   ],
+   [
+    "r2.b",
+    "l2.anode"
+   ],
+   [
+    "l2.cathode",
+    "bat.minus"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 4× Push button, 2× Resistor 470 Ω, 1× Green LED, 1× Yellow LED. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "button": 4,
+     "resistor": 2,
+     "led": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Light the AND LED",
+   "text": "Press and hold **A and B** together: the green LED lights.",
+   "check": {
+    "kind": "ever_lit"
+   }
+  },
+  {
+   "title": "Both LEDs at once",
+   "text": "Hold **A**, **B** and **C** together. Both LEDs light.",
+   "check": {
+    "kind": "lit_now",
+    "count": 2
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "a"
+  },
+  {
+   "at": 1.5,
+   "press": "b"
+  },
+  {
+   "at": 2.0,
+   "press": "c"
+  },
+  {
+   "at": 5.0,
+   "release": "a"
+  },
+  {
+   "at": 5.0,
+   "release": "b"
+  },
+  {
+   "at": 5.0,
+   "release": "c"
+  }
+ ],
+ "seconds": 6,
+ "concepts": [
+  "concepts/series-and-parallel",
+  "components/button"
+ ]
+}

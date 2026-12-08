@@ -1,0 +1,148 @@
+{
+ "id": "e02-04-voltage-divider",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E2.4",
+ "chapter": "Resistors in Circuits",
+ "chapter_no": 2,
+ "order": 4,
+ "level": 2,
+ "title": "The voltage divider",
+ "summary": "Two resistors in series give you any voltage between 0 V and the supply.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Resistor 1 kΩ",
+  "1× Resistor 2 kΩ",
+  "1× Voltmeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → R1 A",
+  "R1 B → R2 A",
+  "R2 B → BT1 − (negative, 0 V)",
+  "VM1 + (red probe) → R2 A",
+  "VM1 − (black probe) → R2 B"
+ ],
+ "lesson": "# The voltage divider\n\n*Basic Electronics · Chapter 2: Resistors in Circuits · Level 2/3*\n\n> Two resistors in series give you any voltage between 0 V and the supply.\n\n## You will learn\n- What a voltage divider is\n- The divider formula\n- Why dividers are the heart of every sensor\n\n## What you need\n- 1× Battery 9 V\n- 1× Resistor 1 kΩ\n- 1× Resistor 2 kΩ\n- 1× Voltmeter\n\n## How it works\nTwo resistors in series share the battery's voltage in proportion to their sizes. The voltage at the junction between them (measured against the battery's −, which is 0 V) is:\n\n`V_out = V_in × R2 ÷ (R1 + R2)`\n\nWith 9 V, R1 = 1 kΩ and R2 = 2 kΩ: V_out = 9 × 2 ÷ 3 = **6 V**.\n\nIf R2 is the bigger resistor, most of the voltage appears across it. If R2 is tiny, V_out is close to 0 V.\n\nReplace one resistor with a part whose resistance changes (a knob, a light sensor, a thermistor) and the output voltage follows. That is how almost every analog sensor is read. (A very large resistor in this role is how a Raspberry Pi pin gets a *pull-up*, which you meet in starter-kit project 2.1.)\n\n## Wiring\n1. BT1 + (positive) → R1 A\n2. R1 B → R2 A\n3. R2 B → BT1 − (negative, 0 V)\n4. VM1 + (red probe) → R2 A\n5. VM1 − (black probe) → R2 B\n\n## Key ideas\n- V_out — V_in × R2 ÷ (R1 + R2)\n- R2 is the bottom resistor — the one between the junction and 0 V\n- Light load only — the meter must draw far less current than flows through R1 and R2\n\n## Try this\n- Swap the two resistors: V_out becomes 3 V.\n- Make both 2 kΩ: V_out is exactly half, 4.5 V.\n- Connect an LED across R2: the divider is 'loaded' and V_out collapses. Dividers only work for light loads.\n- Which two standard resistors give exactly 1/3 of the supply?\n\n## Common mistakes\n- Mixing up R1 and R2 in the formula. R2 is the one the voltmeter is across.\n- Using a divider to power something that needs real current: it can't deliver it.\n\n## Read more\n- `concepts/voltage-dividers` (Docs tab)\n- `concepts/ohms-law` (Docs tab)\n",
+ "stretch": [
+  "Which two standard resistors give exactly 1/3 of the supply?",
+  "Swap the two resistors: V_out becomes 3 V.",
+  "Make both 2 kΩ: V_out is exactly half, 4.5 V.",
+  "Connect an LED across R2: the divider is 'loaded' and V_out collapses. Dividers only work for light loads."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 2000
+    }
+   },
+   {
+    "id": "vm",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "r1.a"
+   ],
+   [
+    "r1.b",
+    "r2.a"
+   ],
+   [
+    "r2.b",
+    "bat.minus"
+   ],
+   [
+    "vm.plus",
+    "r2.a"
+   ],
+   [
+    "vm.minus",
+    "r2.b"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Resistor 1 kΩ, 1× Resistor 2 kΩ, 1× Voltmeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "resistor": 2,
+     "voltmeter": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Read the output",
+   "text": "The voltmeter reads **6 V**: 9 × 2k ÷ (1k + 2k).",
+   "check": {
+    "kind": "band",
+    "type": "voltmeter",
+    "key": "volts",
+    "lo": 5.8,
+    "hi": 6.2
+   }
+  },
+  {
+   "title": "Design a 3 V output",
+   "text": "Change **R1** to **4 kΩ** (select it and edit its value). The output should drop to **3 V**.",
+   "check": {
+    "kind": "band",
+    "type": "voltmeter",
+    "key": "volts",
+    "lo": 2.8,
+    "hi": 3.2
+   },
+   "hint": "Click R1, then change *ohms* in the inspector."
+  }
+ ],
+ "script": [
+  {
+   "at": 2.0,
+   "param": [
+    "r1",
+    "ohms",
+    4000
+   ]
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/voltage-dividers",
+  "concepts/ohms-law"
+ ]
+}

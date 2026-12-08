@@ -1,0 +1,187 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w8-2-rgb
+world: pwm-peaks
+order: 2
+title: Mix any colour
+type: build
+teaches:
+- led
+- pwm
+- gpio
+story: Red, green and blue make every colour.
+briefing: Wire the RGB LED through three resistors and press **Run** to see the colours mix.
+tutorial:
+- title: RGB
+  text: 'An **RGB LED** has three tiny LEDs in one: red, green and blue. Different brightness mixes make
+    different colours.'
+- title: Common cathode
+  text: All three share one ground leg. Each colour has its own pin and resistor.
+recap: Three LEDs with different brightness can mix any colour.
+quiz:
+  q: Red and green light together look…
+  options:
+  - Yellow
+  - Purple
+  - Black
+  answer: 0
+  why: Red + green light mix to yellow.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: rgb
+      type: rgb_led
+    - id: rr
+      type: resistor
+      params: &id001
+        ohms: 220
+    - id: rg
+      type: resistor
+      params: &id002
+        ohms: 220
+    - id: rb
+      type: resistor
+      params: &id003
+        ohms: 220
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - rgb
+  - rr
+  - rg
+  - rb
+  palette:
+    allow: []
+  code: |
+    from gpiozero import RGBLED
+    from time import sleep
+
+    led = RGBLED(red=17, green=27, blue=22, pwm=False)    # on/off only: 8 colours
+
+    colours = {
+        "red": (1, 0, 0), "green": (0, 1, 0), "blue": (0, 0, 1),
+        "yellow": (1, 1, 0), "cyan": (0, 1, 1), "magenta": (1, 0, 1), "white": (1, 1, 1),
+    }
+
+    while True:
+        for name, rgb in colours.items():
+            print(name)
+            led.color = rgb          # (red, green, blue), each 0 or 1
+            sleep(1)
+goals:
+- id: w1
+  text: Wire GPIO17 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: rr.b
+- id: w2
+  text: Wire R1 (A) to D1 (R)
+  when:
+    kind: connected
+    a: rr.a
+    b: rgb.r
+- id: w3
+  text: Wire GPIO27 to R2 (B)
+  when:
+    kind: connected
+    a: c1.GPIO27
+    b: rg.b
+- id: w4
+  text: Wire R2 (A) to D1 (G)
+  when:
+    kind: connected
+    a: rg.a
+    b: rgb.g
+- id: w5
+  text: Wire GPIO22 to R3 (B)
+  when:
+    kind: connected
+    a: c1.GPIO22
+    b: rb.b
+- id: w6
+  text: Wire R3 (A) to D1 (B)
+  when:
+    kind: connected
+    a: rb.a
+    b: rgb.b
+- id: w7
+  text: Wire D1 (common) to a GND pin
+  when:
+    kind: connected
+    a: rgb.common
+    b: c1.GND_9
+- id: s1
+  text: The RGB LED shows its colours
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 17
+      count: 2
+    - kind: pin_toggles
+      pin: 27
+      count: 2
+    - kind: pin_toggles
+      pin: 22
+      count: 2
+    - kind: ever_lit
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Each colour pin needs a resistor on the way to its own GPIO pin. The long common leg goes to GND.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: rgb
+      type: rgb_led
+    - id: rr
+      type: resistor
+      params: *id001
+    - id: rg
+      type: resistor
+      params: *id002
+    - id: rb
+      type: resistor
+      params: *id003
+    wires:
+    - - c1.GPIO17
+      - rr.b
+    - - rr.a
+      - rgb.r
+    - - c1.GPIO27
+      - rg.b
+    - - rg.a
+      - rgb.g
+    - - c1.GPIO22
+      - rb.b
+    - - rb.a
+      - rgb.b
+    - - rgb.common
+      - c1.GND_9
+  script: []
+  seconds: 12
+  stars: 2
+  code: |
+    from gpiozero import RGBLED
+    from time import sleep
+
+    led = RGBLED(red=17, green=27, blue=22, pwm=False)    # on/off only: 8 colours
+
+    colours = {
+        "red": (1, 0, 0), "green": (0, 1, 0), "blue": (0, 0, 1),
+        "yellow": (1, 1, 0), "cyan": (0, 1, 1), "magenta": (1, 0, 1), "white": (1, 1, 1),
+    }
+
+    while True:
+        for name, rgb in colours.items():
+            print(name)
+            led.color = rgb          # (red, green, blue), each 0 or 1
+            sleep(1)

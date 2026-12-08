@@ -1,0 +1,196 @@
+{
+ "id": "e06-01-night-light",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E6.1",
+ "chapter": "Putting It Together",
+ "chapter_no": 6,
+ "order": 1,
+ "level": 3,
+ "title": "Capstone: a night light",
+ "summary": "Combine a divider, a light sensor and a transistor: an LED that switches on when it gets dark.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Potentiometer 47 kΩ",
+  "1× Light sensor (LDR)",
+  "1× Resistor 1 kΩ",
+  "1× NPN transistor (2N2222)",
+  "1× Resistor 470 Ω",
+  "1× Yellow LED"
+ ],
+ "wiring": [
+  "BT1 + (positive) → RV1 End A",
+  "RV1 End B → RV1 Wiper",
+  "RV1 Wiper → LDR1 A",
+  "RV1 Wiper → R1 A",
+  "LDR1 B → BT1 − (negative, 0 V)",
+  "R1 B → Q1 Base",
+  "BT1 + (positive) → R2 A",
+  "R2 B → D1 + anode",
+  "D1 − cathode → Q1 Collector",
+  "Q1 Emitter → BT1 − (negative, 0 V)"
+ ],
+ "lesson": "# Capstone: a night light\n\n*Basic Electronics · Chapter 6: Putting It Together · Level 3/3*\n\n> Combine a divider, a light sensor and a transistor: an LED that switches on when it gets dark.\n\n## You will learn\n- How to combine everything from the course into one device\n- Making a light that comes on in the dark\n- Adding an adjustment (sensitivity)\n\n## What you need\n- 1× Battery 9 V\n- 1× Potentiometer 47 kΩ\n- 1× Light sensor (LDR)\n- 1× Resistor 1 kΩ\n- 1× NPN transistor (2N2222)\n- 1× Resistor 470 Ω\n- 1× Yellow LED\n\n## How it works\nThis night light uses the ideas of the whole course:\n\n1. A **voltage divider** (the potentiometer on top, the LDR on the bottom) turns the light level into a voltage. In the **dark** the LDR's resistance is huge, so the divider output is high; in **bright light** the LDR is small and the output falls close to 0 V.\n2. A **base resistor** feeds that voltage to the base of the **transistor**. When the output is high enough the transistor is on.\n3. The **LED** and its **resistor** are the load. The transistor switches them on when it gets dark.\n\nThe potentiometer sets the **sensitivity**: turn it to choose how dark it has to be before the light comes on. Notice the LDR's position in the divider: it is on the *bottom* here, which is the opposite of lesson E5.2, so the behaviour is reversed.\n\n## Wiring\n1. BT1 + (positive) → RV1 End A\n2. RV1 End B → RV1 Wiper\n3. RV1 Wiper → LDR1 A\n4. RV1 Wiper → R1 A\n5. LDR1 B → BT1 − (negative, 0 V)\n6. R1 B → Q1 Base\n7. BT1 + (positive) → R2 A\n8. R2 B → D1 + anode\n9. D1 − cathode → Q1 Collector\n10. Q1 Emitter → BT1 − (negative, 0 V)\n\n## Key ideas\n- LDR on the bottom — dark means high resistance means high output voltage means the LED is on\n- Potentiometer — chooses the switching threshold\n- Everything you learned — divider, sensor, transistor, resistor-protected LED\n\n## Try this\n- Slide the LDR's **Light level** from 100 % down to 0 %: the LED comes on once it is darker than about two thirds light.\n- Move the potentiometer's **Knob** to change the threshold: the light comes on earlier or later.\n- Add an ammeter in the LED branch and a voltmeter at the divider's output, and trace how the numbers change.\n- Turn the circuit into a day-night alarm by adding a buzzer in parallel with the LED.\n\n## Common mistakes\n- Wiring the LDR on top of the divider: the light then comes on when it is *bright*.\n- Making the base resistor very small: the transistor then loads the divider and its output collapses.\n\n## Read more\n- `concepts/voltage-dividers` (Docs tab)\n- `concepts/transistors-basics` (Docs tab)\n",
+ "stretch": [
+  "Turn the circuit into a day-night alarm by adding a buzzer in parallel with the LED.",
+  "Slide the LDR's **Light level** from 100 % down to 0 %: the LED comes on once it is darker than about two thirds light.",
+  "Move the potentiometer's **Knob** to change the threshold: the light comes on earlier or later.",
+  "Add an ammeter in the LED branch and a voltmeter at the divider's output, and trace how the numbers change."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "pot",
+    "type": "potentiometer",
+    "params": {
+     "ohms": 47000
+    }
+   },
+   {
+    "id": "ldr",
+    "type": "ldr",
+    "params": {}
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "q",
+    "type": "npn_2n2222",
+    "params": {}
+   },
+   {
+    "id": "rl",
+    "type": "resistor",
+    "params": {
+     "ohms": 470
+    }
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "pot.a"
+   ],
+   [
+    "pot.b",
+    "pot.w"
+   ],
+   [
+    "pot.w",
+    "ldr.a"
+   ],
+   [
+    "pot.w",
+    "rb.a"
+   ],
+   [
+    "ldr.b",
+    "bat.minus"
+   ],
+   [
+    "rb.b",
+    "q.b"
+   ],
+   [
+    "bat.plus",
+    "rl.a"
+   ],
+   [
+    "rl.b",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "q.c"
+   ],
+   [
+    "q.e",
+    "bat.minus"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Potentiometer 47 kΩ, 1× Light sensor (LDR), 1× Resistor 1 kΩ, 1× NPN transistor (2N2222), 1× Resistor 470 Ω, 1× Yellow LED. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "potentiometer": 1,
+     "ldr": 1,
+     "resistor": 2,
+     "npn_2n2222": 1,
+     "led": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Dark: lights on, bright: lights off",
+   "text": "Slide the **Light level** to 100 % (the LED goes out) and then to 0 % (it comes on).",
+   "check": {
+    "kind": "saw",
+    "type": "led",
+    "key": "lit",
+    "values": [
+     true,
+     false
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "ldr",
+    "light",
+    100
+   ]
+  },
+  {
+   "at": 3.0,
+   "set": [
+    "ldr",
+    "light",
+    0
+   ]
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/voltage-dividers",
+  "concepts/transistors-basics"
+ ]
+}

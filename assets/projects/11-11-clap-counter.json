@@ -1,0 +1,175 @@
+{
+ "id": "11-11-clap-counter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 11,
+ "level": 3,
+ "title": "Clap counter on the LCD",
+ "summary": "Count claps and show the total on the display.",
+ "parts": [
+  "1× Sound sensor",
+  "1× LCD 16×2 (I²C backpack)"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → SN1 VCC",
+  "Pi pin 9 (GND) → SN1 GND",
+  "SN1 OUT → Pi pin 11 (GPIO17, BCM 17)",
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 2 (5V) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND"
+ ],
+ "lesson": "# Clap counter on the LCD\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> Count claps and show the total on the display.\n\n## You will learn\n- Counting events\n- Updating a display from an event handler\n\n## What you need\n- 1× Sound sensor\n- 1× LCD 16×2 (I²C backpack)\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nEach time the sound sensor goes HIGH the `clapped` function adds one and redraws the first line. Trailing spaces in the string overwrite digits left over from a longer number.\n\n## Wiring\n1. Pi pin 1 (3V3) → SN1 VCC\n2. Pi pin 9 (GND) → SN1 GND\n3. SN1 OUT → Pi pin 11 (GPIO17, BCM 17)\n4. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n5. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n6. Pi pin 2 (5V) → U1 VCC\n7. Pi pin 6 (GND) → U1 GND\n\n## The code, line by line\n```python\nimport smbus2\nfrom gpiozero import DigitalInputDevice\nfrom signal import pause\nfrom lcd import LCD1602\n\nlcd = LCD1602(smbus2.SMBus(1), 0x27)\nmic = DigitalInputDevice(17, bounce_time=0.3)\nclaps = 0\n\ndef clapped():\n    global claps\n    claps += 1\n    lcd.print(f\"Claps: {claps}      \", line=0)\n    print(f\"Claps: {claps}\")\n\nlcd.print(\"Clap!\", line=0)\nmic.when_activated = clapped\npause()\n```\n- `mic.when_activated = clapped` — run on every clap\n\n## Try this\n- Reset the count with a button.\n- Light an LED per ten claps.\n\n## Common mistakes\n- Echoes counted as extra claps: tune `bounce_time`.\n\n## Read more\n- `concepts/i2c` (Docs tab)\n- `concepts/digital-sensors` (Docs tab)\n",
+ "stretch": [
+  "Reset the count with a button.",
+  "Light an LED per ten claps."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "mic",
+    "type": "sound_sensor",
+    "params": {}
+   },
+   {
+    "id": "lcd",
+    "type": "lcd1602_i2c",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "mic.vcc"
+   ],
+   [
+    "c1.GND_9",
+    "mic.gnd"
+   ],
+   [
+    "mic.out",
+    "c1.GPIO17"
+   ],
+   [
+    "c1.GPIO2",
+    "lcd.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "lcd.scl"
+   ],
+   [
+    "c1.5V_2",
+    "lcd.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "lcd.gnd"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nfrom gpiozero import DigitalInputDevice\nfrom signal import pause\nfrom lcd import LCD1602\n\nlcd = LCD1602(smbus2.SMBus(1), 0x27)\nmic = DigitalInputDevice(17, bounce_time=0.3)\nclaps = 0\n\ndef clapped():\n    global claps\n    claps += 1\n    lcd.print(f\"Claps: {claps}      \", line=0)\n    print(f\"Claps: {claps}\")\n\nlcd.print(\"Clap!\", line=0)\nmic.when_activated = clapped\npause()\n",
+  "lcd.py": "\"\"\"Minimal driver for a 16x2 LCD with a PCF8574 I2C backpack (HD44780 in 4-bit mode).\"\"\"\nimport time\n\nclass LCD1602:\n    BACKLIGHT, ENABLE, RS = 0x08, 0x04, 0x01\n\n    def __init__(self, bus, address=0x27):\n        self.bus, self.address = bus, address\n        for nibble in (0x3, 0x3, 0x3, 0x2):          # the magic wake-up sequence: 3,3,3 then 2 = \"switch to 4-bit mode\"\n            self._nibble(nibble, 0)\n        self._send(0x28, 0)                           # 4-bit, 2 lines, 5x8 font\n        self._send(0x0C, 0)                           # display on, cursor off\n        self._send(0x06, 0)                           # cursor moves right after each character\n        self.clear()\n\n    def _nibble(self, nibble, rs):\n        byte = (nibble << 4) | self.BACKLIGHT | rs\n        self.bus.write_byte(self.address, byte | self.ENABLE)    # E high ...\n        time.sleep(0.0005)\n        self.bus.write_byte(self.address, byte & ~self.ENABLE)   # ... E low: the display latches the nibble\n        time.sleep(0.0005)\n\n    def _send(self, byte, rs):\n        self._nibble(byte >> 4, rs)\n        self._nibble(byte & 0x0F, rs)\n\n    def clear(self):\n        self._send(0x01, 0)\n        time.sleep(0.002)\n\n    def print(self, text, line=0, col=0):\n        self._send(0x80 | (0x40 if line else 0x00) | col, 0)     # move the cursor\n        for ch in str(text)[:16 - col]:\n            self._send(ord(ch) if ord(ch) < 128 else 0xDF, self.RS)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Sound sensor, 1× LCD 16×2 (I²C backpack). (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "sound_sensor": 1,
+     "lcd1602_i2c": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "sound_sensor"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "lcd1602_i2c"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Claps: 3"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "lcd1602_i2c",
+      "flag": "on"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "mic"
+  },
+  {
+   "at": 1.2,
+   "release": "mic"
+  },
+  {
+   "at": 2.0,
+   "press": "mic"
+  },
+  {
+   "at": 2.2,
+   "release": "mic"
+  },
+  {
+   "at": 3.0,
+   "press": "mic"
+  },
+  {
+   "at": 3.2,
+   "release": "mic"
+  }
+ ],
+ "seconds": 7,
+ "concepts": [
+  "concepts/i2c",
+  "concepts/digital-sensors"
+ ]
+}

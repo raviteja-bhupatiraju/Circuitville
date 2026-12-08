@@ -1,0 +1,9 @@
+# Circuitville Quest world.
+id: switch-city
+order: 5
+title: Switch City
+tagline: Transistors, relays and big loads
+color: '#34d399'
+icon: ⚙
+requires_stars: 24
+story: In the city, tiny signals switch big machines. Learn how a whisper of current can control a roar.

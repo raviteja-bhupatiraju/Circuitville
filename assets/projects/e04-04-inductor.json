@@ -1,0 +1,144 @@
+{
+ "id": "e04-04-inductor",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E4.4",
+ "chapter": "Capacitors and Inductors",
+ "chapter_no": 4,
+ "order": 4,
+ "level": 3,
+ "title": "The inductor: current builds slowly",
+ "summary": "A coil resists changes in current: the current ramps up over a time set by L ÷ R.",
+ "parts": [
+  "1× Battery 5 V",
+  "1× Toggle switch",
+  "1× Ammeter",
+  "1× Inductor 10 H",
+  "1× Resistor 100 Ω"
+ ],
+ "wiring": [
+  "BT1 + (positive) → SW1 Pin A",
+  "SW1 Pin B → AM1 + (current in)",
+  "AM1 − (current out) → L1 A",
+  "L1 B → R1 A",
+  "R1 B → BT1 − (negative, 0 V)"
+ ],
+ "lesson": "# The inductor: current builds slowly\n\n*Basic Electronics · Chapter 4: Capacitors and Inductors · Level 3/3*\n\n> A coil resists changes in current: the current ramps up over a time set by L ÷ R.\n\n## You will learn\n- What an inductor is\n- That a coil opposes changes in current\n- The time constant τ = L ÷ R\n\n## What you need\n- 1× Battery 5 V\n- 1× Toggle switch\n- 1× Ammeter\n- 1× Inductor 10 H\n- 1× Resistor 100 Ω\n\n## How it works\nAn **inductor** is a coil of wire. A current through it creates a magnetic field, and building that field takes energy, so the coil **resists changes in current**. The size is the **inductance**, in **henries (H)**. (Circuitville uses a large 10 H coil so the effect is slow enough to see; real small coils are millihenries.)\n\nWithout the coil, closing the switch would make the current jump straight to `5 V ÷ 100 Ω = 50 mA`. With the coil it **climbs gradually**, along the same kind of curve as a capacitor charging, with `τ = L ÷ R = 10 H ÷ 100 Ω = 0.1 s`. After the current has settled the coil is just a piece of wire.\n\nA capacitor opposes changes in *voltage*; an inductor opposes changes in *current*. When you break the current in a coil suddenly it generates a voltage spike. That is why relays and motors need a **flyback diode**.\n\n## Wiring\n1. BT1 + (positive) → SW1 Pin A\n2. SW1 Pin B → AM1 + (current in)\n3. AM1 − (current out) → L1 A\n4. L1 B → R1 A\n5. R1 B → BT1 − (negative, 0 V)\n\n## Key ideas\n- τ = L ÷ R — bigger L or smaller R means a slower rise\n- Final current — 5 V ÷ 100 Ω = 50 mA: the coil has no effect once settled\n- Dual of the capacitor — resists changes in current, not voltage\n\n## Try this\n- Change the resistor to 50 Ω: the final current doubles to 100 mA and τ becomes 0.2 s.\n- Open the switch. The current stops abruptly and a coil would make a spike: this is why motors need a diode.\n- Compare with lesson E4.1: both curves have the same exponential shape.\n- Replace the inductor with a plain wire and close the switch: the current jumps at once.\n\n## Common mistakes\n- Expecting the current to jump instantly. A coil makes it ramp.\n- Using a tiny inductance and expecting to see the ramp: it is over in microseconds.\n\n## Read more\n- `concepts/inductors` (Docs tab)\n- `components/inductor` (Docs tab)\n",
+ "stretch": [
+  "Replace the inductor with a plain wire and close the switch: the current jumps at once.",
+  "Change the resistor to 50 Ω: the final current doubles to 100 mA and τ becomes 0.2 s.",
+  "Open the switch. The current stops abruptly and a coil would make a spike: this is why motors need a diode.",
+  "Compare with lesson E4.1: both curves have the same exponential shape."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 5
+    }
+   },
+   {
+    "id": "sw",
+    "type": "toggle_switch",
+    "params": {}
+   },
+   {
+    "id": "am",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "l",
+    "type": "inductor",
+    "params": {
+     "henries": 10
+    }
+   },
+   {
+    "id": "r",
+    "type": "resistor",
+    "params": {
+     "ohms": 100
+    }
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "sw.a"
+   ],
+   [
+    "sw.b",
+    "am.in"
+   ],
+   [
+    "am.out",
+    "l.a"
+   ],
+   [
+    "l.b",
+    "r.a"
+   ],
+   [
+    "r.b",
+    "bat.minus"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 5 V, 1× Toggle switch, 1× Ammeter, 1× Inductor 10 H, 1× Resistor 100 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "toggle_switch": 1,
+     "ammeter": 1,
+     "inductor": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Close the switch",
+   "text": "Click the switch. The ammeter climbs towards **50 mA** instead of jumping there. Wait until it passes **45 mA**.",
+   "check": {
+    "kind": "reached",
+    "type": "ammeter",
+    "key": "ma",
+    "high": 45
+   },
+   "hint": "The ramp takes about 0.3 s: use Pause and Step to see the stages."
+  }
+ ],
+ "script": [
+  {
+   "at": 0.5,
+   "set": [
+    "sw",
+    "closed",
+    true
+   ]
+  }
+ ],
+ "seconds": 4,
+ "concepts": [
+  "concepts/inductors",
+  "components/inductor"
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "id": "06-02-obstacle-alarm",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sensors",
+ "chapter_no": 6,
+ "order": 2,
+ "level": 2,
+ "title": "Obstacle detector",
+ "summary": "An IR sensor lights a warning LED when something is in the way.",
+ "parts": [
+  "1× IR obstacle sensor",
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → SN1 VCC",
+  "Pi pin 9 (GND) → SN1 GND",
+  "SN1 OUT → Pi pin 11 (GPIO17, BCM 17)",
+  "Pi pin 13 (GPIO27, BCM 27) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Obstacle detector\n\n*Circuitville Starter Kit · Chapter 6: Sensors · Level 2/3*\n\n> An IR sensor lights a warning LED when something is in the way.\n\n## You will learn\n- Active-low sensors: HIGH normally, LOW when triggered\n- A plain digital input (`DigitalInputDevice`) read through `.value`\n- Polling with `if / else` once more (first met in 2.3)\n\n## What you need\n- 1× IR obstacle sensor\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThis module is **active-low**: OUT is HIGH normally and drops to LOW when an obstacle reflects the infra-red light back. Always check a module's datasheet (or just test it) to see which way round it works. The loop asks the sensor ten times a second.\n\n## Wiring\n1. Pi pin 1 (3V3) → SN1 VCC\n2. Pi pin 9 (GND) → SN1 GND\n3. SN1 OUT → Pi pin 11 (GPIO17, BCM 17)\n4. Pi pin 13 (GPIO27, BCM 27) → R1 B\n5. R1 A → D1 + anode\n6. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import DigitalInputDevice, LED\nfrom time import sleep\n\nsensor = DigitalInputDevice(17)       # reads the module's OUT pin\nwarning = LED(27)\n\nwhile True:\n    if sensor.value == 0:             # this module pulls OUT LOW when it sees something\n        warning.on()\n    else:\n        warning.off()\n    sleep(0.1)\n```\n- `DigitalInputDevice(17)` — a plain digital input without button logic\n- `sensor.value == 0` — 0 means 'obstacle'\n\n## Try this\n- Add a buzzer that beeps while blocked.\n- Print how long the obstacle stayed.\n\n## Common mistakes\n- Treating it as active-high: the LED would be lit when the path is clear.\n\n## Read more\n- `concepts/digital-sensors` (Docs tab)\n",
+ "stretch": [
+  "Add a buzzer that beeps while blocked.",
+  "Print how long the obstacle stayed."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "ir",
+    "type": "ir_obstacle",
+    "params": {}
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "ir.vcc"
+   ],
+   [
+    "c1.GND_9",
+    "ir.gnd"
+   ],
+   [
+    "ir.out",
+    "c1.GPIO17"
+   ],
+   [
+    "c1.GPIO27",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import DigitalInputDevice, LED\nfrom time import sleep\n\nsensor = DigitalInputDevice(17)       # reads the module's OUT pin\nwarning = LED(27)\n\nwhile True:\n    if sensor.value == 0:             # this module pulls OUT LOW when it sees something\n        warning.on()\n    else:\n        warning.off()\n    sleep(0.1)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× IR obstacle sensor, 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "ir_obstacle": 1,
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "ir_obstacle"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "ever_lit"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "ir_obstacle",
+      "flag": "obstacle"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 2.0,
+   "set": [
+    "ir",
+    "obstacle",
+    true
+   ]
+  },
+  {
+   "at": 4.0,
+   "set": [
+    "ir",
+    "obstacle",
+    false
+   ]
+  }
+ ],
+ "seconds": 7,
+ "concepts": [
+  "concepts/digital-sensors"
+ ]
+}

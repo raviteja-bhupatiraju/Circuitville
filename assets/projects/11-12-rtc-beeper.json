@@ -1,0 +1,143 @@
+{
+ "id": "11-12-rtc-beeper",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 12,
+ "level": 3,
+ "title": "Beep every second from the clock chip",
+ "summary": "Use the real-time clock as a tick source and beep when the second changes.",
+ "parts": [
+  "1× DS3231 real-time clock",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 11 (GPIO17, BCM 17) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Beep every second from the clock chip\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> Use the real-time clock as a tick source and beep when the second changes.\n\n## You will learn\n- Detecting a change by remembering the last value\n- BCD again\n\n## What you need\n- 1× DS3231 real-time clock\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\n`last` remembers the previous second; when the clock shows a different one we beep and update it. The same *compare with last time* pattern detects button presses, level changes and more.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n2. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n3. Pi pin 1 (3V3) → U1 VCC\n4. Pi pin 6 (GND) → U1 GND\n5. Pi pin 11 (GPIO17, BCM 17) → BZ1 +\n6. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nimport smbus2\nfrom gpiozero import Buzzer\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nbuzzer = Buzzer(17)\nlast = None\n\ndef seconds():\n    b = bus.read_byte_data(0x68, 0)               # register 0 = seconds, in BCD\n    return (b >> 4) * 10 + (b & 0x0F)\n\nwhile True:\n    now = seconds()\n    if now != last:                                # a new second has started\n        last = now\n        buzzer.on(); sleep(0.05); buzzer.off()\n        print(\"Beep at second\", now)\n    sleep(0.05)\n```\n- `now != last` — different from before?\n\n## Try this\n- Beep a different tone on the minute.\n- Show the time on an LCD.\n\n## Common mistakes\n- Reading the clock in a tight loop without `sleep`: wastes CPU.\n\n## Read more\n- `concepts/i2c` (Docs tab)\n",
+ "stretch": [
+  "Beep a different tone on the minute.",
+  "Show the time on an LCD."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "rtc",
+    "type": "ds3231",
+    "params": {}
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "rtc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "rtc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "rtc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "rtc.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nfrom gpiozero import Buzzer\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nbuzzer = Buzzer(17)\nlast = None\n\ndef seconds():\n    b = bus.read_byte_data(0x68, 0)               # register 0 = seconds, in BCD\n    return (b >> 4) * 10 + (b & 0x0F)\n\nwhile True:\n    now = seconds()\n    if now != last:                                # a new second has started\n        last = now\n        buzzer.on(); sleep(0.05); buzzer.off()\n        print(\"Beep at second\", now)\n    sleep(0.05)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× DS3231 real-time clock, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "ds3231": 1,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "ds3231"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Beep at second"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 6,
+ "concepts": [
+  "concepts/i2c"
+ ]
+}

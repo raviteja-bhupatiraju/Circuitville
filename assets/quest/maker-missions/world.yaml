@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: maker-missions
+order: 13
+title: Maker Missions
+tagline: 'Open challenges: many right answers'
+color: '#fb923c'
+icon: ✚
+requires_stars: 20
+story: No more step-by-step. Each mission gives you a goal and some parts. How you get there is up to
+  you, and there is more than one way.

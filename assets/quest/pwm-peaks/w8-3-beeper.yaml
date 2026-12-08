@@ -1,0 +1,105 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w8-3-beeper
+world: pwm-peaks
+order: 3
+title: Make it beep
+type: build
+teaches:
+- buzzer
+- gpio
+story: Some parts make their own sound. Just give them power.
+briefing: Wire the buzzer to a pin and ground, then press **Run**.
+tutorial:
+- title: Buzzers
+  text: An **active buzzer** has its own tiny oscillator. Give it power and it beeps. A **passive** one
+    needs you to supply the rhythm.
+- title: In code
+  text: '`buzzer.on()` and `buzzer.off()` work like an LED.'
+recap: An active buzzer beeps whenever it has power.
+quiz:
+  q: An active buzzer beeps when…
+  options:
+  - It gets power
+  - Its pin is left unconnected
+  - Its voltage is below 1 V
+  answer: 0
+  why: It has a built-in oscillator, so power alone makes it beep.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: bz
+      type: buzzer_active
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - bz
+  palette:
+    allow: []
+  code: |
+    from gpiozero import Buzzer
+    from time import sleep
+
+    buzzer = Buzzer(17)
+
+    while True:
+        buzzer.on()
+        sleep(0.2)
+        buzzer.off()
+        sleep(0.8)
+goals:
+- id: w1
+  text: Wire GPIO17 to BZ1 (+)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: bz.plus
+- id: w2
+  text: Wire BZ1 (−) to a GND pin
+  when:
+    kind: connected
+    a: bz.minus
+    b: c1.GND_9
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: comp_flag
+      type: buzzer_active
+      flag: sounding
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: The buzzer has + and −. Connect + to a GPIO pin from the code and − to GND.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: bz
+      type: buzzer_active
+    wires:
+    - - c1.GPIO17
+      - bz.plus
+    - - bz.minus
+      - c1.GND_9
+  script: []
+  seconds: 6
+  stars: 2
+  code: |
+    from gpiozero import Buzzer
+    from time import sleep
+
+    buzzer = Buzzer(17)
+
+    while True:
+        buzzer.on()
+        sleep(0.2)
+        buzzer.off()
+        sleep(0.8)

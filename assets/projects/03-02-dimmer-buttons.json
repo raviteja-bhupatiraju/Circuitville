@@ -1,0 +1,201 @@
+{
+ "id": "03-02-dimmer-buttons",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Brightness and Colour",
+ "chapter_no": 3,
+ "order": 2,
+ "level": 2,
+ "title": "Dimmer with up/down buttons",
+ "summary": "Two buttons raise and lower the brightness in steps.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω",
+  "2× Push button"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B",
+  "SW2 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Dimmer with up/down buttons\n\n*Circuitville Starter Kit · Chapter 3: Brightness and Colour · Level 2/3*\n\n> Two buttons raise and lower the brightness in steps.\n\n## You will learn\n- Keeping a value inside limits (`min` / `max`)\n- `lambda` for tiny functions\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- 2× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\n`level` stores the brightness. `min(1.0, max(0.0, x))` squeezes any number into the range 0–1. The `lambda` lets us give `change` an argument when the event fires.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n5. SW1 Pin A → Pi pin 9 (GND)\n6. Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B\n7. SW2 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import PWMLED, Button\nfrom signal import pause\n\nled = PWMLED(17)\nup, down = Button(2), Button(3)\nlevel = 0.0                       # brightness 0..1\n\ndef change(step):\n    global level\n    level = min(1.0, max(0.0, level + step))     # keep it between 0 and 1\n    led.value = level\n    print(\"Brightness\", round(level, 1))\n\nup.when_pressed = lambda: change(+0.2)\ndown.when_pressed = lambda: change(-0.2)\npause()\n```\n- `min(1.0, max(0.0, ...))` — clamp\n- `lambda: change(+0.2)` — a function with no name that calls `change(0.2)`\n\n## Try this\n- Use 10 steps instead of 5.\n- Hold a button to keep dimming (`Button(2, hold_time=0.3, hold_repeat=True)` fires `when_held` again and again while the button stays down).\n\n## Common mistakes\n- Letting the value go above 1: gpiozero raises an error.\n\n## Read more\n- `concepts/pwm` (Docs tab)\n",
+ "stretch": [
+  "Use 10 steps instead of 5.",
+  "Hold a button to keep dimming (`Button(2, hold_time=0.3, hold_repeat=True)` fires `when_held` again and again while the button stays down)."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "up",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "down",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO2",
+    "up.b"
+   ],
+   [
+    "up.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO3",
+    "down.b"
+   ],
+   [
+    "down.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import PWMLED, Button\nfrom signal import pause\n\nled = PWMLED(17)\nup, down = Button(2), Button(3)\nlevel = 0.0                       # brightness 0..1\n\ndef change(step):\n    global level\n    level = min(1.0, max(0.0, level + step))     # keep it between 0 and 1\n    led.value = level\n    print(\"Brightness\", round(level, 1))\n\nup.when_pressed = lambda: change(+0.2)\ndown.when_pressed = lambda: change(-0.2)\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω, 2× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 1,
+     "resistor": 1,
+     "button": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO3",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pwm_seen",
+      "pin": 17
+     },
+     {
+      "kind": "console_contains",
+      "text": "Brightness 0.6"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "up"
+  },
+  {
+   "at": 1.2,
+   "release": "up"
+  },
+  {
+   "at": 1.6,
+   "press": "up"
+  },
+  {
+   "at": 1.8,
+   "release": "up"
+  },
+  {
+   "at": 2.2,
+   "press": "up"
+  },
+  {
+   "at": 2.4,
+   "release": "up"
+  },
+  {
+   "at": 3.0,
+   "press": "down"
+  },
+  {
+   "at": 3.2,
+   "release": "down"
+  }
+ ],
+ "seconds": 6,
+ "concepts": [
+  "concepts/pwm"
+ ]
+}

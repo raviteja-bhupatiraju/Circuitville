@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: resistor-ridge
+order: 2
+title: Resistor Ridge
+tagline: Ohm's law, series, parallel and dividers
+color: '#ffb84d'
+icon: Ω
+requires_stars: 6
+story: Up on the ridge, resistors rule. Learn to predict exactly how much current and voltage you will
+  get.

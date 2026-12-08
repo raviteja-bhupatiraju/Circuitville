@@ -1,0 +1,9 @@
+# Circuitville Quest world.
+id: sensor-savannah
+order: 9
+title: Sensor Savannah
+tagline: Sensing the world
+color: '#facc15'
+icon: ◉
+requires_stars: 56
+story: Out in the grasslands, tiny sensors watch for movement, light and sound. Teach the Pi to notice.

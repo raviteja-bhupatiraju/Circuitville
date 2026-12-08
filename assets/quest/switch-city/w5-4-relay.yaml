@@ -1,0 +1,163 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w5-4-relay
+world: switch-city
+order: 4
+title: A relay clicks a lamp
+type: build
+teaches:
+- relay
+- gpio
+story: Relays let a tiny pin switch something big.
+briefing: Wire the Pi to the relay and the lamp, then press **Run**. You should hear a (pretend) **click**.
+tutorial:
+- title: Relay
+  text: A **relay** is a switch moved by an electromagnet. The Pi's pin only drives the coil. The load
+    is on **separate contacts**.
+- title: Safe switching
+  text: Relays keep the Pi isolated from the big load.
+recap: A relay switches a separate circuit using an electromagnet.
+quiz:
+  q: Why use a relay instead of connecting the lamp to the Pi pin?
+  options:
+  - To keep the Pi safe from the big load
+  - To make the lamp dimmer
+  - Relays are cheaper than wire
+  answer: 0
+  why: A relay isolates the Pi's pin from the load's higher current.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: rl
+      type: relay_1ch
+    - id: lamp
+      type: led
+      params: &id001
+        color: red
+    - id: lamp_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - rl
+  - lamp
+  - lamp_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import OutputDevice
+    from time import sleep
+
+    relay = OutputDevice(17, active_high=True, initial_value=False)
+
+    while True:
+        relay.on()          # coil energised: COM connects to NO, the lamp lights
+        sleep(2)
+        relay.off()
+        sleep(2)
+goals:
+- id: w1
+  text: Wire a 5V pin to K1 (VCC (5V))
+  when:
+    kind: connected
+    a: c1.5V_2
+    b: rl.vcc
+- id: w2
+  text: Wire a GND pin to K1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_6
+    b: rl.gnd
+- id: w3
+  text: Wire GPIO17 to K1 (IN)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: rl.in
+- id: w4
+  text: Wire a 3V3 pin to K1 (COM)
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: rl.com
+- id: w5
+  text: Wire K1 (NO) to R1 (B)
+  when:
+    kind: connected
+    a: rl.no
+    b: lamp_r.b
+- id: w6
+  text: Wire R1 (A) to D1 (+ anode)
+  when:
+    kind: connected
+    a: lamp_r.a
+    b: lamp.anode
+- id: w7
+  text: Wire D1 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: lamp.cathode
+    b: c1.GND_9
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: ever_lit
+    - kind: comp_flag
+      type: relay_1ch
+      flag: closed
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Connect the Pi's 5V and GND to the relay power pins, a GPIO pin to IN, then COM and NO to the
+    lamp.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: rl
+      type: relay_1ch
+    - id: lamp
+      type: led
+      params: *id001
+    - id: lamp_r
+      type: resistor
+      params: *id002
+    wires:
+    - - c1.5V_2
+      - rl.vcc
+    - - c1.GND_6
+      - rl.gnd
+    - - c1.GPIO17
+      - rl.in
+    - - c1.3V3_1
+      - rl.com
+    - - rl.no
+      - lamp_r.b
+    - - lamp_r.a
+      - lamp.anode
+    - - lamp.cathode
+      - c1.GND_9
+  script: []
+  seconds: 9
+  stars: 2
+  code: |
+    from gpiozero import OutputDevice
+    from time import sleep
+
+    relay = OutputDevice(17, active_high=True, initial_value=False)
+
+    while True:
+        relay.on()          # coil energised: COM connects to NO, the lamp lights
+        sleep(2)
+        relay.off()
+        sleep(2)

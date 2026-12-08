@@ -1,0 +1,202 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w10-2-seven
+world: bus-bazaar
+order: 3
+title: Count with a display
+type: remix
+teaches:
+- display
+- code
+story: Seven segments make any digit.
+briefing: Run the counter. It shows the digits **0 to 9** on the display.
+tutorial:
+- title: Seven segments
+  text: A 7-segment display is seven LEDs shaped like an 8. Light the right ones to show a digit.
+- title: A lookup table
+  text: The code keeps a table saying which segments make each digit.
+recap: Lighting the right segments shows each digit.
+quiz:
+  q: How many segments make a digit display?
+  options:
+  - Seven (plus a dot)
+  - Two
+  - Twelve
+  answer: 0
+  why: Seven bars arranged like an 8, plus a decimal dot.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: ds
+      type: seven_seg
+    - id: ra
+      type: resistor
+      params: &id001
+        ohms: 330
+    - id: rb
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: rc
+      type: resistor
+      params: &id003
+        ohms: 330
+    - id: rd
+      type: resistor
+      params: &id004
+        ohms: 330
+    - id: re
+      type: resistor
+      params: &id005
+        ohms: 330
+    - id: rf
+      type: resistor
+      params: &id006
+        ohms: 330
+    - id: rg
+      type: resistor
+      params: &id007
+        ohms: 330
+    wires: &id008
+    - - ds.com
+      - c1.GND_6
+    - - ds.dp
+      - c1.GND_14
+    - - c1.GPIO17
+      - ra.b
+    - - ra.a
+      - ds.a
+    - - c1.GPIO18
+      - rb.b
+    - - rb.a
+      - ds.b
+    - - c1.GPIO27
+      - rc.b
+    - - rc.a
+      - ds.c
+    - - c1.GPIO22
+      - rd.b
+    - - rd.a
+      - ds.d
+    - - c1.GPIO23
+      - re.b
+    - - re.a
+      - ds.e
+    - - c1.GPIO24
+      - rf.b
+    - - rf.a
+      - ds.f
+    - - c1.GPIO25
+      - rg.b
+    - - rg.a
+      - ds.g
+  pi: true
+  locked:
+  - c1
+  - ds
+  - ra
+  - rb
+  - rc
+  - rd
+  - re
+  - rf
+  - rg
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LEDBoard
+    from time import sleep
+
+    display = LEDBoard(17, 18, 27, 22, 23, 24, 25)      # segments a b c d e f g
+    DIGITS = {            # which segments (a..g) are on for each digit
+        0: "abcdef", 1: "bc", 2: "abdeg", 3: "abcdg", 4: "bcfg",
+        5: "acdfg", 6: "acdefg", 7: "abc", 8: "abcdefg", 9: "abcdfg",
+    }
+
+    def show(n):
+        display.value = tuple(1 if s in DIGITS[n] else 0 for s in "abcdefg")
+
+    while True:
+        for n in range(10):
+            show(n)
+            print(n)
+            sleep(0.5)
+goals:
+- id: s1
+  text: The display shows the digits
+  when:
+    kind: all
+    checks:
+    - kind: saw
+      type: seven_seg
+      key: digit
+      values:
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Each digit is a pattern of 7 on/off values. Press Run, then compare each digit on the display
+    with the table in the code.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: ds
+      type: seven_seg
+    - id: ra
+      type: resistor
+      params: *id001
+    - id: rb
+      type: resistor
+      params: *id002
+    - id: rc
+      type: resistor
+      params: *id003
+    - id: rd
+      type: resistor
+      params: *id004
+    - id: re
+      type: resistor
+      params: *id005
+    - id: rf
+      type: resistor
+      params: *id006
+    - id: rg
+      type: resistor
+      params: *id007
+    wires: *id008
+  script: []
+  seconds: 14
+  stars: 2
+  code: |
+    from gpiozero import LEDBoard
+    from time import sleep
+
+    display = LEDBoard(17, 18, 27, 22, 23, 24, 25)      # segments a b c d e f g
+    DIGITS = {            # which segments (a..g) are on for each digit
+        0: "abcdef", 1: "bc", 2: "abdeg", 3: "abcdg", 4: "bcfg",
+        5: "acdfg", 6: "acdefg", 7: "abc", 8: "abcdefg", 9: "abcdfg",
+    }
+
+    def show(n):
+        display.value = tuple(1 if s in DIGITS[n] else 0 for s in "abcdefg")
+
+    while True:
+        for n in range(10):
+            show(n)
+            print(n)
+            sleep(0.5)

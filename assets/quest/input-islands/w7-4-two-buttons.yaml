@@ -1,0 +1,226 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w7-4-two-buttons
+world: input-islands
+order: 4
+title: Two buttons, two lights
+type: build
+teaches:
+- input
+- events
+- gpio
+story: More inputs, more choices.
+briefing: Wire two buttons and two LEDs. Each button lights its own LED.
+tutorial:
+- title: Pairing
+  text: 'Each button and each LED gets its own pin. The code links them: button 1 with red, button 2 with
+    green.'
+- title: Wiring check
+  text: 'Remember: one side of each button goes to GND.'
+recap: Every input and output needs its own pin.
+quiz:
+  q: Can two buttons share one GPIO pin?
+  options:
+  - No, the Pi could not tell them apart
+  - Yes, always
+  - Only on Tuesdays
+  answer: 0
+  why: Each button needs its own pin so the code can tell which one you pressed.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: red
+      type: led
+      params: &id001
+        color: red
+    - id: red_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: green
+      type: led
+      params: &id003
+        color: green
+    - id: green_r
+      type: resistor
+      params: &id004
+        ohms: 330
+    - id: b1
+      type: button
+    - id: b2
+      type: button
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - red
+  - red_r
+  - green
+  - green_r
+  - b1
+  - b2
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED, Button
+    from signal import pause
+
+    red, green = LED(17), LED(27)
+    b1, b2 = Button(2), Button(3)
+
+    b1.when_pressed = red.on
+    b1.when_released = red.off
+    b2.when_pressed = green.on
+    b2.when_released = green.off
+
+    pause()
+goals:
+- id: w1
+  text: Wire GPIO17 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: red_r.b
+- id: w2
+  text: Wire R1 (A) to D1 (+ anode)
+  when:
+    kind: connected
+    a: red_r.a
+    b: red.anode
+- id: w3
+  text: Wire D1 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: red.cathode
+    b: c1.GND_9
+- id: w4
+  text: Wire GPIO27 to R2 (B)
+  when:
+    kind: connected
+    a: c1.GPIO27
+    b: green_r.b
+- id: w5
+  text: Wire R2 (A) to D2 (+ anode)
+  when:
+    kind: connected
+    a: green_r.a
+    b: green.anode
+- id: w6
+  text: Wire D2 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: green.cathode
+    b: c1.GND_9
+- id: w7
+  text: Wire GPIO2 to SW1 (Pin B)
+  when:
+    kind: connected
+    a: c1.GPIO2
+    b: b1.b
+- id: w8
+  text: Wire SW1 (Pin A) to a GND pin
+  when:
+    kind: connected
+    a: b1.a
+    b: c1.GND_9
+- id: w9
+  text: Wire GPIO3 to SW2 (Pin B)
+  when:
+    kind: connected
+    a: c1.GPIO3
+    b: b2.b
+- id: w10
+  text: Wire SW2 (Pin A) to a GND pin
+  when:
+    kind: connected
+    a: b2.a
+    b: c1.GND_9
+- id: s1
+  text: Each button lights its own LED
+  when:
+    kind: all
+    checks:
+    - kind: pin_input_changed
+      pin: 2
+    - kind: pin_input_changed
+      pin: 3
+    - kind: pin_toggles
+      pin: 17
+      count: 2
+    - kind: pin_toggles
+      pin: 27
+      count: 2
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Hold each button in turn on the canvas after pressing Run.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: red
+      type: led
+      params: *id001
+    - id: red_r
+      type: resistor
+      params: *id002
+    - id: green
+      type: led
+      params: *id003
+    - id: green_r
+      type: resistor
+      params: *id004
+    - id: b1
+      type: button
+    - id: b2
+      type: button
+    wires:
+    - - c1.GPIO17
+      - red_r.b
+    - - red_r.a
+      - red.anode
+    - - red.cathode
+      - c1.GND_9
+    - - c1.GPIO27
+      - green_r.b
+    - - green_r.a
+      - green.anode
+    - - green.cathode
+      - c1.GND_9
+    - - c1.GPIO2
+      - b1.b
+    - - b1.a
+      - c1.GND_9
+    - - c1.GPIO3
+      - b2.b
+    - - b2.a
+      - c1.GND_9
+  script:
+  - at: 1.0
+    press: b1
+  - at: 1.5
+    release: b1
+  - at: 2.0
+    press: b2
+  - at: 2.5
+    release: b2
+  seconds: 5
+  stars: 2
+  code: |
+    from gpiozero import LED, Button
+    from signal import pause
+
+    red, green = LED(17), LED(27)
+    b1, b2 = Button(2), Button(3)
+
+    b1.when_pressed = red.on
+    b1.when_released = red.off
+    b2.when_pressed = green.on
+    b2.when_released = green.off
+
+    pause()

@@ -1,0 +1,186 @@
+{
+ "id": "11-01-knob-servo",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 1,
+ "level": 3,
+ "title": "Knob-controlled servo",
+ "summary": "Turn a potentiometer and a servo follows.",
+ "parts": [
+  "1× PCF8591 ADC (4 channels)",
+  "1× Potentiometer (10 kΩ)",
+  "1× SG90 servo"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 14 (GND) → RV1 End A",
+  "RV1 End B → Pi pin 17 (3V3)",
+  "RV1 Wiper → U1 AIN0",
+  "Pi pin 4 (5V) → SV1 5V (red)",
+  "Pi pin 20 (GND) → SV1 GND (brown)",
+  "Pi pin 12 (GPIO18, BCM 18) → SV1 Signal (orange)"
+ ],
+ "lesson": "# Knob-controlled servo\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> Turn a potentiometer and a servo follows.\n\n## You will learn\n- Scaling between ranges\n- An input controlling an actuator\n\n## What you need\n- 1× PCF8591 ADC (4 channels)\n- 1× Potentiometer (10 kΩ)\n- 1× SG90 servo\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe knob gives 0…255, the servo wants −1…+1: `value / 255 × 2 − 1`. Reading → mapping → output is the pattern of every control system.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n2. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n3. Pi pin 1 (3V3) → U1 VCC\n4. Pi pin 6 (GND) → U1 GND\n5. Pi pin 14 (GND) → RV1 End A\n6. RV1 End B → Pi pin 17 (3V3)\n7. RV1 Wiper → U1 AIN0\n8. Pi pin 4 (5V) → SV1 5V (red)\n9. Pi pin 20 (GND) → SV1 GND (brown)\n10. Pi pin 12 (GPIO18, BCM 18) → SV1 Signal (orange)\n\n## The code, line by line\n```python\nimport smbus2\nfrom gpiozero import Servo\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nservo = Servo(18, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\n\nwhile True:\n    value = bus.read_byte_data(0x48, 0x40)       # 0..255 from the knob\n    servo.value = value / 255 * 2 - 1            # 0..255 -> -1..+1\n    print(\"Angle\", round(value / 255 * 180))\n    sleep(0.1)\n```\n- `value / 255 * 2 - 1` — map 0…255 onto −1…1\n\n## Try this\n- Add a second knob and servo.\n- Smooth the movement by averaging readings.\n\n## Common mistakes\n- Servo jitter on real hardware: add a capacitor across its power.\n\n## Read more\n- `concepts/servo-pwm` (Docs tab)\n- `concepts/analog-inputs` (Docs tab)\n",
+ "stretch": [
+  "Add a second knob and servo.",
+  "Smooth the movement by averaging readings."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "adc",
+    "type": "pcf8591",
+    "params": {}
+   },
+   {
+    "id": "pot",
+    "type": "potentiometer",
+    "params": {}
+   },
+   {
+    "id": "sv",
+    "type": "sg90_servo",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "adc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "adc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "adc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "adc.gnd"
+   ],
+   [
+    "c1.GND_14",
+    "pot.a"
+   ],
+   [
+    "pot.b",
+    "c1.3V3_17"
+   ],
+   [
+    "pot.w",
+    "adc.ain0"
+   ],
+   [
+    "c1.5V_4",
+    "sv.vcc"
+   ],
+   [
+    "c1.GND_20",
+    "sv.gnd"
+   ],
+   [
+    "c1.GPIO18",
+    "sv.signal"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nfrom gpiozero import Servo\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nservo = Servo(18, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\n\nwhile True:\n    value = bus.read_byte_data(0x48, 0x40)       # 0..255 from the knob\n    servo.value = value / 255 * 2 - 1            # 0..255 -> -1..+1\n    print(\"Angle\", round(value / 255 * 180))\n    sleep(0.1)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× PCF8591 ADC (4 channels), 1× Potentiometer (10 kΩ), 1× SG90 servo. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "pcf8591": 1,
+     "potentiometer": 1,
+     "sg90_servo": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "pcf8591"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO18",
+      "type": "sg90_servo"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "sg90_servo",
+      "key": "angle",
+      "low": 30,
+      "high": 150
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "pot",
+    "position",
+    10
+   ]
+  },
+  {
+   "at": 2.0,
+   "set": [
+    "pot",
+    "position",
+    90
+   ]
+  }
+ ],
+ "seconds": 6,
+ "concepts": [
+  "concepts/servo-pwm",
+  "concepts/analog-inputs"
+ ]
+}

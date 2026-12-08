@@ -1,0 +1,62 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: m8-say-hello
+world: maker-missions
+order: 8
+title: Say hello
+type: remix
+teaches:
+- code
+- print
+story: Programs can talk. Teach yours to say hello.
+briefing: Make the program **print** `Hello, Circuitville!` in the Console, then press **Run**.
+tutorial:
+- title: print()
+  text: '`print("text")` shows words in the **Console**. It is how a program talks to you.'
+- title: Your turn
+  text: Add the line `print("Hello, Circuitville!")` to the program, then press Run.
+recap: print() shows text in the Console.
+quiz:
+  q: Where does print() show its text?
+  options:
+  - In the Console
+  - On the LED
+  - On the battery
+  answer: 0
+  why: The Console is the program's voice.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    wires: []
+  pi: true
+  locked:
+  - c1
+  palette:
+    allow: []
+  code: |
+    # Write your program here
+goals:
+- id: say
+  text: The Console says Hello, Circuitville!
+  when:
+    kind: console_contains
+    text: Hello, Circuitville!
+stars:
+- text: Only one line of code
+  when:
+    kind: code_lines_max
+    n: 1
+hints:
+- text: 'Type: print("Hello, Circuitville!")'
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    wires: []
+  code: |
+    print("Hello, Circuitville!")
+  seconds: 2
+  stars: 2

@@ -1,0 +1,114 @@
+{
+ "id": "07-04-servo-sweep",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Power and Motion",
+ "chapter_no": 7,
+ "order": 4,
+ "level": 2,
+ "title": "Servo sweep",
+ "summary": "Swing a servo from 0° to 180° and back.",
+ "parts": [
+  "1× SG90 servo"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → SV1 5V (red)",
+  "Pi pin 6 (GND) → SV1 GND (brown)",
+  "Pi pin 11 (GPIO17, BCM 17) → SV1 Signal (orange)"
+ ],
+ "lesson": "# Servo sweep\n\n*Circuitville Starter Kit · Chapter 7: Power and Motion · Level 2/3*\n\n> Swing a servo from 0° to 180° and back.\n\n## You will learn\n- How a servo takes commands\n- Pulse width = angle\n- Powering a servo from 5V\n\n## What you need\n- 1× SG90 servo\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA servo has a motor, gears and a little circuit that turns to an angle you request. You request it with a 50 Hz pulse train: a 0.5 ms pulse means 0°, 1.5 ms means 90°, 2.5 ms means 180°. gpiozero's `Servo` maps −1…+1 onto that range. Power (red) goes to **5V**, ground (brown) to GND, and the signal (orange) to a GPIO. Watch the angle label under the servo in Circuitville.\n\n## Wiring\n1. Pi pin 2 (5V) → SV1 5V (red)\n2. Pi pin 6 (GND) → SV1 GND (brown)\n3. Pi pin 11 (GPIO17, BCM 17) → SV1 Signal (orange)\n\n## The code, line by line\n```python\nfrom gpiozero import Servo\nfrom time import sleep\n\n# 0.5 ms .. 2.5 ms pulses = the SG90's full 180 degrees (gpiozero's default 1..2 ms is only ~90)\nservo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\n\nwhile True:\n    servo.min()          # 0 degrees\n    sleep(1)\n    servo.mid()          # 90 degrees\n    sleep(1)\n    servo.max()          # 180 degrees\n    sleep(1)\n```\n- `min_pulse_width=0.5/1000` — 0.5 ms in seconds\n- `servo.mid()` — centre position\n\n## Try this\n- Sweep smoothly with `servo.value = x` in a loop.\n- Use `AngularServo` for degrees directly.\n\n## Common mistakes\n- Powering from 3V3: the servo label says 'no 5 V power'.\n- Leaving the default pulse widths: the horn only turns about 90°.\n\n## Read more\n- `concepts/servo-pwm` (Docs tab)\n",
+ "stretch": [
+  "Sweep smoothly with `servo.value = x` in a loop.",
+  "Use `AngularServo` for degrees directly."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "sv",
+    "type": "sg90_servo",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "sv.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "sv.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "sv.signal"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Servo\nfrom time import sleep\n\n# 0.5 ms .. 2.5 ms pulses = the SG90's full 180 degrees (gpiozero's default 1..2 ms is only ~90)\nservo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\n\nwhile True:\n    servo.min()          # 0 degrees\n    sleep(1)\n    servo.mid()          # 90 degrees\n    sleep(1)\n    servo.max()          # 180 degrees\n    sleep(1)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× SG90 servo. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "sg90_servo": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "sg90_servo"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "sg90_servo",
+      "key": "angle",
+      "low": 5,
+      "high": 175
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 10,
+ "concepts": [
+  "concepts/servo-pwm"
+ ]
+}

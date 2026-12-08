@@ -1,0 +1,35 @@
+//! Circuitville: Raspberry Pi and electronics simulator for beginners.
+pub mod ai;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod audio;
+#[cfg(target_arch = "wasm32")]
+#[path = "web/audio.rs"]
+pub mod audio;
+pub mod breadboard;
+pub mod catalog;
+pub mod evaluate;
+pub mod helper;
+pub mod i2c;
+pub mod mcp;
+pub mod model;
+pub mod netlist;
+pub mod netlist_io;
+pub mod parts;
+pub mod pins;
+pub mod problems;
+pub mod profile;
+pub mod progress;
+pub mod quest;
+pub mod project;
+pub mod sim;
+pub mod solver;
+pub mod layout;
+pub mod runner;
+pub mod scope;
+pub mod settings;
+pub mod ui;
+
+pub mod platform;
+pub mod storage;
+#[cfg(target_arch = "wasm32")]
+pub mod web;

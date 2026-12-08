@@ -1,0 +1,180 @@
+{
+ "id": "12-04-rotary-dimmer",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Keypads, Dials, Pixels and Pictures",
+ "chapter_no": 12,
+ "order": 4,
+ "level": 3,
+ "title": "Rotary dimmer",
+ "summary": "Turn the knob to make an LED brighter or dimmer.",
+ "parts": [
+  "1× Rotary encoder (KY-040)",
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → ENC1 + (3V3)",
+  "Pi pin 9 (GND) → ENC1 GND",
+  "Pi pin 11 (GPIO17, BCM 17) → ENC1 CLK (A)",
+  "Pi pin 13 (GPIO27, BCM 27) → ENC1 DT (B)",
+  "Pi pin 15 (GPIO22, BCM 22) → ENC1 SW (button)",
+  "Pi pin 18 (GPIO24, BCM 24) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 14 (GND)"
+ ],
+ "lesson": "# Rotary dimmer\n\n*Circuitville Starter Kit · Chapter 12: Keypads, Dials, Pixels and Pictures · Level 3/3*\n\n> Turn the knob to make an LED brighter or dimmer.\n\n## You will learn\n- Scaling one range onto another\n- Combining a dial with PWM\n\n## What you need\n- 1× Rotary encoder (KY-040)\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe encoder counts from -10 to 10, but an LED's brightness goes from 0 to 1. Adding 10 and dividing by 20 maps one range onto the other. A real volume knob does exactly this.\n\n## Wiring\n1. Pi pin 1 (3V3) → ENC1 + (3V3)\n2. Pi pin 9 (GND) → ENC1 GND\n3. Pi pin 11 (GPIO17, BCM 17) → ENC1 CLK (A)\n4. Pi pin 13 (GPIO27, BCM 27) → ENC1 DT (B)\n5. Pi pin 15 (GPIO22, BCM 22) → ENC1 SW (button)\n6. Pi pin 18 (GPIO24, BCM 24) → R1 B\n7. R1 A → D1 + anode\n8. D1 − cathode → Pi pin 14 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import RotaryEncoder, PWMLED\nfrom signal import pause\n\nencoder = RotaryEncoder(17, 27, max_steps=10)\nled = PWMLED(24)\n\ndef changed():\n    led.value = (encoder.steps + 10) / 20           # -10..10  ->  0..1\n    print(\"Brightness\", round(led.value * 100), \"%\")\n\nencoder.when_rotated = changed\nprint(\"Turn to dim\")\npause()\n```\n- `(steps + 10) / 20` — -10..10 becomes 0..1\n\n## Try this\n- Make each click change brightness by 5 %.\n- Pushing the knob turns the LED off.\n\n## Common mistakes\n- Forgetting that the count starts in the middle.\n\n## Read more\n- `concepts/pwm` (Docs tab)\n- `concepts/rotary-encoder` (Docs tab)\n",
+ "stretch": [
+  "Make each click change brightness by 5 %.",
+  "Pushing the knob turns the LED off."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "enc",
+    "type": "rotary_encoder",
+    "params": {}
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "enc.vcc"
+   ],
+   [
+    "c1.GND_9",
+    "enc.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "enc.clk"
+   ],
+   [
+    "c1.GPIO27",
+    "enc.dt"
+   ],
+   [
+    "c1.GPIO22",
+    "enc.sw"
+   ],
+   [
+    "c1.GPIO24",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_14"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import RotaryEncoder, PWMLED\nfrom signal import pause\n\nencoder = RotaryEncoder(17, 27, max_steps=10)\nled = PWMLED(24)\n\ndef changed():\n    led.value = (encoder.steps + 10) / 20           # -10..10  ->  0..1\n    print(\"Brightness\", round(led.value * 100), \"%\")\n\nencoder.when_rotated = changed\nprint(\"Turn to dim\")\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Rotary encoder (KY-040), 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "rotary_encoder": 1,
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "rotary_encoder"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO24",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Brightness 60 %"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "led",
+      "flag": "lit"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "action": [
+    "enc",
+    "cw"
+   ]
+  },
+  {
+   "at": 1.6,
+   "action": [
+    "enc",
+    "cw"
+   ]
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/pwm",
+  "concepts/rotary-encoder"
+ ]
+}

@@ -1,0 +1,112 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w6-2-heartbeat
+world: gpio-galaxy
+order: 2
+title: Blink in the background
+type: remix
+teaches:
+- code
+- led
+- timing
+story: Programs can do two things at once.
+briefing: The program is a little broken. Run it, read the Console, and make it print **ready** and keep
+  blinking.
+tutorial:
+- title: Background blinking
+  text: '`led.blink()` makes the LED blink **by itself** in the background. Your program can keep doing
+    other things meanwhile.'
+- title: Fix it
+  text: Read the code. Something is missing or wrong. The Console shows what the program prints.
+recap: blink() lets an LED blink on its own while the rest of the program runs.
+quiz:
+  q: What does `led.blink()` do?
+  options:
+  - Blinks the LED in the background
+  - Turns the LED off forever
+  - Deletes the LED
+  answer: 0
+  why: It starts blinking and the program carries on.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    wires: &id003
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+  pi: true
+  locked:
+  - c1
+  - led
+  - led_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+    led.blink(on_time=0.1, off_time=0.9)    # runs in a background thread
+
+    count = 0
+    while True:
+        count += 1
+        print("Main program is free to work: tick", count)
+        sleep(2)
+goals:
+- id: s1
+  text: The Console prints ready and the LED keeps blinking
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 17
+      count: 4
+    - kind: console_contains
+      text: tick
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Compare the starter code with what the goals ask for. Is something not printed?
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    wires: *id003
+  script: []
+  seconds: 8
+  stars: 2
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+    led.blink(on_time=0.1, off_time=0.9)    # runs in a background thread
+
+    count = 0
+    while True:
+        count += 1
+        print("Main program is free to work: tick", count)
+        sleep(2)

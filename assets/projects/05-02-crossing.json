@@ -1,0 +1,226 @@
+{
+ "id": "05-02-crossing",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Rows of Lights",
+ "chapter_no": 5,
+ "order": 2,
+ "level": 3,
+ "title": "Pedestrian crossing",
+ "summary": "Cars have green until a pedestrian presses the button.",
+ "parts": [
+  "1× Red LED",
+  "3× Resistor 330 Ω",
+  "1× Yellow LED",
+  "1× Green LED",
+  "1× Push button"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)",
+  "Pi pin 15 (GPIO22, BCM 22) → R3 B",
+  "R3 A → D3 + anode",
+  "D3 − cathode → Pi pin 9 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Pedestrian crossing\n\n*Circuitville Starter Kit · Chapter 5: Rows of Lights · Level 3/3*\n\n> Cars have green until a pedestrian presses the button.\n\n## You will learn\n- Waiting for an event: `wait_for_press()`\n- A state machine driven by input\n\n## What you need\n- 1× Red LED\n- 3× Resistor 330 Ω\n- 1× Yellow LED\n- 1× Green LED\n- 1× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nUnlike the plain traffic light, this one *waits* for you. `button.wait_for_press()` pauses the program until the button goes down — no busy loop needed. After the crossing sequence the lights go back to the resting state (green) and the loop waits again.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 13 (GPIO27, BCM 27) → R2 B\n5. R2 A → D2 + anode\n6. D2 − cathode → Pi pin 9 (GND)\n7. Pi pin 15 (GPIO22, BCM 22) → R3 B\n8. R3 A → D3 + anode\n9. D3 − cathode → Pi pin 9 (GND)\n10. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n11. SW1 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED, Button\nfrom time import sleep\n\nred, amber, green = LED(17), LED(27), LED(22)\nbutton = Button(2)\n\ngreen.on()                       # cars may go\nwhile True:\n    button.wait_for_press()      # sleep until a pedestrian presses\n    print(\"Pedestrian waiting\")\n    sleep(1)\n    green.off()\n    amber.on()\n    sleep(1.5)\n    amber.off()\n    red.on()\n    print(\"Please cross\")\n    sleep(3)\n    red.off()\n    green.on()\n```\n- `button.wait_for_press()` — blocks until pressed\n- `green.on()` before the loop — the resting state\n\n## Try this\n- Add a 'walk' LED for pedestrians.\n- Ignore presses while the cycle is running.\n\n## Common mistakes\n- Presses during the sequence are remembered or lost depending on the code — test it!\n",
+ "stretch": [
+  "Add a 'walk' LED for pedestrians.",
+  "Ignore presses while the cycle is running."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "red",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "red_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "amber",
+    "type": "led",
+    "params": {
+     "color": "yellow"
+    }
+   },
+   {
+    "id": "amber_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "green",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "green_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "btn",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "red_r.b"
+   ],
+   [
+    "red_r.a",
+    "red.anode"
+   ],
+   [
+    "red.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "amber_r.b"
+   ],
+   [
+    "amber_r.a",
+    "amber.anode"
+   ],
+   [
+    "amber.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO22",
+    "green_r.b"
+   ],
+   [
+    "green_r.a",
+    "green.anode"
+   ],
+   [
+    "green.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO2",
+    "btn.b"
+   ],
+   [
+    "btn.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED, Button\nfrom time import sleep\n\nred, amber, green = LED(17), LED(27), LED(22)\nbutton = Button(2)\n\ngreen.on()                       # cars may go\nwhile True:\n    button.wait_for_press()      # sleep until a pedestrian presses\n    print(\"Pedestrian waiting\")\n    sleep(1)\n    green.off()\n    amber.on()\n    sleep(1.5)\n    amber.off()\n    red.on()\n    print(\"Please cross\")\n    sleep(3)\n    red.off()\n    green.on()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 3× Resistor 330 Ω, 1× Yellow LED, 1× Green LED, 1× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 3,
+     "resistor": 3,
+     "button": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO22",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 2
+     },
+     {
+      "kind": "console_contains",
+      "text": "Please cross"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.5,
+   "press": "btn"
+  },
+  {
+   "at": 1.8,
+   "release": "btn"
+  }
+ ],
+ "seconds": 10,
+ "concepts": []
+}

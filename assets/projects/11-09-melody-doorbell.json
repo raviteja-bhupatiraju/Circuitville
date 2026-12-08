@@ -1,0 +1,155 @@
+{
+ "id": "11-09-melody-doorbell",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 9,
+ "level": 3,
+ "title": "Melody doorbell",
+ "summary": "Press the button to play a short tune.",
+ "parts": [
+  "1× Push button",
+  "1× Passive buzzer",
+  "1× Resistor 150 Ω"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Melody doorbell\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> Press the button to play a short tune.\n\n## You will learn\n- Combining the doorbell (4.2) with a stored tune (4.4)\n- Playing a whole sequence from one press\n\n## What you need\n- 1× Push button\n- 1× Passive buzzer\n- 1× Resistor 150 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nPressing the button starts the chime; `wait_for_release()` prevents it repeating while you hold the button. Changing the tune means changing the list only.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n2. SW1 Pin A → Pi pin 9 (GND)\n3. Pi pin 11 (GPIO17, BCM 17) → R1 B\n4. R1 A → BZ1 +\n5. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import TonalBuzzer, Button\nfrom gpiozero.tones import Tone\nfrom time import sleep\n\nbuzzer = TonalBuzzer(17, octaves=2)      # G3 is below the default one-octave range\nbutton = Button(2)\nCHIME = [(\"E4\", 0.25), (\"C4\", 0.25), (\"D4\", 0.25), (\"G3\", 0.5)]       # (note, seconds)\n\nwhile True:\n    button.wait_for_press()\n    print(\"Ding dong!\")\n    for note, length in CHIME:\n        buzzer.play(Tone(note))\n        sleep(length)\n    buzzer.stop()\n    button.wait_for_release()\n```\n- `CHIME` — a list of (note, seconds) pairs\n\n## Try this\n- Play a different tune each press.\n- Add a light that flashes with the notes.\n\n## Common mistakes\n- Notes outside TonalBuzzer's range (A3 to A5 by default) raise `ValueError`: set `octaves=2`, as this project does for the low G.\n",
+ "stretch": [
+  "Play a different tune each press.",
+  "Add a light that flashes with the notes."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "btn",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "bz",
+    "type": "passive_buzzer",
+    "params": {}
+   },
+   {
+    "id": "bzr",
+    "type": "resistor",
+    "params": {
+     "ohms": 150
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "btn.b"
+   ],
+   [
+    "btn.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO17",
+    "bzr.b"
+   ],
+   [
+    "bzr.a",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import TonalBuzzer, Button\nfrom gpiozero.tones import Tone\nfrom time import sleep\n\nbuzzer = TonalBuzzer(17, octaves=2)      # G3 is below the default one-octave range\nbutton = Button(2)\nCHIME = [(\"E4\", 0.25), (\"C4\", 0.25), (\"D4\", 0.25), (\"G3\", 0.5)]       # (note, seconds)\n\nwhile True:\n    button.wait_for_press()\n    print(\"Ding dong!\")\n    for note, length in CHIME:\n        buzzer.play(Tone(note))\n        sleep(length)\n    buzzer.stop()\n    button.wait_for_release()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Push button, 1× Passive buzzer, 1× Resistor 150 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "button": 1,
+     "passive_buzzer": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "passive_buzzer"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "passive_buzzer",
+      "key": "freq",
+      "high": 320
+     },
+     {
+      "kind": "console_contains",
+      "text": "Ding dong!"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "btn"
+  },
+  {
+   "at": 1.2,
+   "release": "btn"
+  }
+ ],
+ "seconds": 6,
+ "concepts": []
+}

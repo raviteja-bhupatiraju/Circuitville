@@ -1,0 +1,2 @@
+DejaVu Sans is derived from Bitstream Vera and is distributed under a free licence
+(https://dejavu-fonts.github.io/License.html) that allows redistribution and embedding.

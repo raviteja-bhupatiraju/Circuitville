@@ -1,0 +1,158 @@
+{
+ "id": "12-01-keypad-reader",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Keypads, Dials, Pixels and Pictures",
+ "chapter_no": 12,
+ "order": 1,
+ "level": 3,
+ "title": "Keypad reader",
+ "summary": "Scan a 4×4 keypad to find out which key is pressed.",
+ "parts": [
+  "1× Keypad 4×4"
+ ],
+ "wiring": [
+  "Pi pin 29 (GPIO5, BCM 5) → KP1 Row 1",
+  "Pi pin 31 (GPIO6, BCM 6) → KP1 Row 2",
+  "Pi pin 33 (GPIO13, BCM 13) → KP1 Row 3",
+  "Pi pin 35 (GPIO19, BCM 19) → KP1 Row 4",
+  "Pi pin 32 (GPIO12, BCM 12) → KP1 Col 1",
+  "Pi pin 36 (GPIO16, BCM 16) → KP1 Col 2",
+  "Pi pin 38 (GPIO20, BCM 20) → KP1 Col 3",
+  "Pi pin 40 (GPIO21, BCM 21) → KP1 Col 4"
+ ],
+ "lesson": "# Keypad reader\n\n*Circuitville Starter Kit · Chapter 12: Keypads, Dials, Pixels and Pictures · Level 3/3*\n\n> Scan a 4×4 keypad to find out which key is pressed.\n\n## You will learn\n- Matrix scanning: 8 wires for 16 keys\n- Functions that return a value\n- Remembering the previous state\n\n## What you need\n- 1× Keypad 4×4\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA keypad joins each key between one row wire and one column wire. To find the pressed key, drive one row HIGH at a time and look at which column goes HIGH: the (row, column) pair names the key. `last` stops one long press from printing again and again.\n\n## Wiring\n1. Pi pin 29 (GPIO5, BCM 5) → KP1 Row 1\n2. Pi pin 31 (GPIO6, BCM 6) → KP1 Row 2\n3. Pi pin 33 (GPIO13, BCM 13) → KP1 Row 3\n4. Pi pin 35 (GPIO19, BCM 19) → KP1 Row 4\n5. Pi pin 32 (GPIO12, BCM 12) → KP1 Col 1\n6. Pi pin 36 (GPIO16, BCM 16) → KP1 Col 2\n7. Pi pin 38 (GPIO20, BCM 20) → KP1 Col 3\n8. Pi pin 40 (GPIO21, BCM 21) → KP1 Col 4\n\n## The code, line by line\n```python\nfrom gpiozero import OutputDevice, DigitalInputDevice\nfrom time import sleep\n\nrows = [OutputDevice(p) for p in (5, 6, 13, 19)]\ncols = [DigitalInputDevice(p, pull_up=False) for p in (12, 16, 20, 21)]\nKEYS = [\"123A\", \"456B\", \"789C\", \"*0#D\"]\n\ndef read_key():\n    for r, row in enumerate(rows):\n        row.on()                  # send current down this row...\n        sleep(0.02)               # (give the signal a moment to settle)\n        for c, col in enumerate(cols):\n            if col.value:         # ...and see which column it comes back on\n                row.off()\n                return KEYS[r][c]\n        row.off()\n    return None\n\nlast = None\nwhile True:\n    key = read_key()\n    if key and key != last:\n        print(\"Key\", key)\n    last = key\n    sleep(0.05)\n```\n- `row.on()` / `col.value` — send a signal down a row and look for it on a column\n- `KEYS[r][c]` — look up the label from the row and column numbers\n\n## Try this\n- Print the key only once per press, then also when it is released.\n- Make '*' clear a typed number.\n\n## Common mistakes\n- Columns without `pull_up=False` (they float).\n- Leaving a row ON while you check the next one.\n\n## Read more\n- `concepts/keypad` (Docs tab)\n",
+ "stretch": [
+  "Print the key only once per press, then also when it is released.",
+  "Make '*' clear a typed number."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "kp",
+    "type": "keypad_4x4",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO5",
+    "kp.r1"
+   ],
+   [
+    "c1.GPIO6",
+    "kp.r2"
+   ],
+   [
+    "c1.GPIO13",
+    "kp.r3"
+   ],
+   [
+    "c1.GPIO19",
+    "kp.r4"
+   ],
+   [
+    "c1.GPIO12",
+    "kp.c1"
+   ],
+   [
+    "c1.GPIO16",
+    "kp.c2"
+   ],
+   [
+    "c1.GPIO20",
+    "kp.c3"
+   ],
+   [
+    "c1.GPIO21",
+    "kp.c4"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import OutputDevice, DigitalInputDevice\nfrom time import sleep\n\nrows = [OutputDevice(p) for p in (5, 6, 13, 19)]\ncols = [DigitalInputDevice(p, pull_up=False) for p in (12, 16, 20, 21)]\nKEYS = [\"123A\", \"456B\", \"789C\", \"*0#D\"]\n\ndef read_key():\n    for r, row in enumerate(rows):\n        row.on()                  # send current down this row...\n        sleep(0.02)               # (give the signal a moment to settle)\n        for c, col in enumerate(cols):\n            if col.value:         # ...and see which column it comes back on\n                row.off()\n                return KEYS[r][c]\n        row.off()\n    return None\n\nlast = None\nwhile True:\n    key = read_key()\n    if key and key != last:\n        print(\"Key\", key)\n    last = key\n    sleep(0.05)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Keypad 4×4. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "keypad_4x4": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO5",
+      "type": "keypad_4x4"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO12",
+      "type": "keypad_4x4"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Key 6"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "kp",
+    "pressed",
+    6
+   ]
+  },
+  {
+   "at": 2.0,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/keypad"
+ ]
+}

@@ -1,0 +1,159 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w9-3-clap
+world: sensor-savannah
+order: 3
+title: Clap on, clap off
+type: build
+teaches:
+- sensor
+- events
+story: A sound sensor can toggle a lamp.
+briefing: Wire it. **Run**, then press and hold the sound sensor on the canvas to "clap".
+tutorial:
+- title: Sound sensor
+  text: A **sound sensor** outputs HIGH during a loud noise. The code toggles the lamp on each clap.
+recap: Each loud noise triggers an event that can toggle something.
+quiz:
+  q: A clap switch toggles the lamp because the code…
+  options:
+  - Reacts to each loud noise
+  - Counts minutes
+  - Guesses randomly
+  answer: 0
+  why: Every clap makes the sensor pulse, and the code toggles the lamp each time.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: mic
+      type: sound_sensor
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - mic
+  - led
+  - led_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import DigitalInputDevice, LED
+    from signal import pause
+
+    mic = DigitalInputDevice(17, bounce_time=0.3)    # ignore echoes for 0.3 s
+    led = LED(27)
+
+    mic.when_activated = led.toggle
+    print("Clap to toggle the light")
+    pause()
+goals:
+- id: w1
+  text: Wire a 3V3 pin to SN1 (VCC)
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: mic.vcc
+- id: w2
+  text: Wire a GND pin to SN1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_9
+    b: mic.gnd
+- id: w3
+  text: Wire SN1 (OUT) to GPIO17
+  when:
+    kind: connected
+    a: mic.out
+    b: c1.GPIO17
+- id: w4
+  text: Wire GPIO27 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO27
+    b: led_r.b
+- id: w5
+  text: Wire R1 (A) to D1 (+ anode)
+  when:
+    kind: connected
+    a: led_r.a
+    b: led.anode
+- id: w6
+  text: Wire D1 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: led.cathode
+    b: c1.GND_9
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 27
+      count: 2
+    - kind: comp_flag
+      type: sound_sensor
+      flag: sound
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Connect the sensor's power, GND and OUT, plus the LED with its resistor.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: mic
+      type: sound_sensor
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    wires:
+    - - c1.3V3_1
+      - mic.vcc
+    - - c1.GND_9
+      - mic.gnd
+    - - mic.out
+      - c1.GPIO17
+    - - c1.GPIO27
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+  script:
+  - at: 1.0
+    press: mic
+  - at: 1.3
+    release: mic
+  - at: 3.0
+    press: mic
+  - at: 3.3
+    release: mic
+  seconds: 6
+  stars: 2
+  code: |
+    from gpiozero import DigitalInputDevice, LED
+    from signal import pause
+
+    mic = DigitalInputDevice(17, bounce_time=0.3)    # ignore echoes for 0.3 s
+    led = LED(27)
+
+    mic.when_activated = led.toggle
+    print("Clap to toggle the light")
+    pause()

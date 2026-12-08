@@ -1,0 +1,246 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w6-4-chaser
+world: gpio-galaxy
+order: 4
+title: Ten lights in a row
+type: remix
+teaches:
+- code
+- loops
+- lists
+story: Lists let you control many pins at once.
+briefing: Run the Knight Rider light and make the light **sweep across all 10 LEDs**.
+tutorial:
+- title: Lists
+  text: 'A **list** holds many values: `[17, 18, 27]`. A `for` loop can visit each one.'
+- title: A chaser
+  text: The program turns each LED on, waits, then off, moving along the list.
+recap: A for loop over a list lets one piece of code control many LEDs.
+quiz:
+  q: A list like `[17, 18, 27]` holds…
+  options:
+  - Several values in order
+  - One big number
+  - A picture
+  answer: 0
+  why: Lists keep several values in order.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: bar
+      type: led_bar
+    - id: r0
+      type: resistor
+      params: &id001
+        ohms: 330
+    - id: r1
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: r2
+      type: resistor
+      params: &id003
+        ohms: 330
+    - id: r3
+      type: resistor
+      params: &id004
+        ohms: 330
+    - id: r4
+      type: resistor
+      params: &id005
+        ohms: 330
+    - id: r5
+      type: resistor
+      params: &id006
+        ohms: 330
+    - id: r6
+      type: resistor
+      params: &id007
+        ohms: 330
+    - id: r7
+      type: resistor
+      params: &id008
+        ohms: 330
+    - id: r8
+      type: resistor
+      params: &id009
+        ohms: 330
+    - id: r9
+      type: resistor
+      params: &id010
+        ohms: 330
+    wires: &id011
+    - - c1.GPIO5
+      - r0.b
+    - - r0.a
+      - bar.a1
+    - - bar.k1
+      - c1.GND_9
+    - - c1.GPIO6
+      - r1.b
+    - - r1.a
+      - bar.a2
+    - - bar.k2
+      - c1.GND_9
+    - - c1.GPIO13
+      - r2.b
+    - - r2.a
+      - bar.a3
+    - - bar.k3
+      - c1.GND_9
+    - - c1.GPIO19
+      - r3.b
+    - - r3.a
+      - bar.a4
+    - - bar.k4
+      - c1.GND_9
+    - - c1.GPIO26
+      - r4.b
+    - - r4.a
+      - bar.a5
+    - - bar.k5
+      - c1.GND_9
+    - - c1.GPIO12
+      - r5.b
+    - - r5.a
+      - bar.a6
+    - - bar.k6
+      - c1.GND_14
+    - - c1.GPIO16
+      - r6.b
+    - - r6.a
+      - bar.a7
+    - - bar.k7
+      - c1.GND_14
+    - - c1.GPIO20
+      - r7.b
+    - - r7.a
+      - bar.a8
+    - - bar.k8
+      - c1.GND_14
+    - - c1.GPIO21
+      - r8.b
+    - - r8.a
+      - bar.a9
+    - - bar.k9
+      - c1.GND_14
+    - - c1.GPIO8
+      - r9.b
+    - - r9.a
+      - bar.a10
+    - - bar.k10
+      - c1.GND_14
+  pi: true
+  locked:
+  - c1
+  - bar
+  - r0
+  - r1
+  - r2
+  - r3
+  - r4
+  - r5
+  - r6
+  - r7
+  - r8
+  - r9
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LEDBoard
+    from time import sleep
+
+    bar = LEDBoard(5, 6, 13, 19, 26, 12, 16, 20, 21, 8)    # ten LEDs, left to right
+
+    position = 0
+    direction = 1                       # +1 moving right, -1 moving left
+
+    while True:
+        bar.off()
+        bar[position].on()              # light just one LED
+        sleep(0.06)
+        position += direction
+        if position in (0, 9):          # reached an end: turn round
+            direction = -direction
+goals:
+- id: s1
+  text: The light sweeps across the LEDs
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 5
+      count: 2
+    - kind: pin_toggles
+      pin: 8
+      count: 2
+    - kind: reached
+      type: led_bar
+      key: lit_count
+      high: 1
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Press Run and watch. If the light does not move across, read the loop in the code.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: bar
+      type: led_bar
+    - id: r0
+      type: resistor
+      params: *id001
+    - id: r1
+      type: resistor
+      params: *id002
+    - id: r2
+      type: resistor
+      params: *id003
+    - id: r3
+      type: resistor
+      params: *id004
+    - id: r4
+      type: resistor
+      params: *id005
+    - id: r5
+      type: resistor
+      params: *id006
+    - id: r6
+      type: resistor
+      params: *id007
+    - id: r7
+      type: resistor
+      params: *id008
+    - id: r8
+      type: resistor
+      params: *id009
+    - id: r9
+      type: resistor
+      params: *id010
+    wires: *id011
+  script: []
+  seconds: 6
+  stars: 2
+  code: |
+    from gpiozero import LEDBoard
+    from time import sleep
+
+    bar = LEDBoard(5, 6, 13, 19, 26, 12, 16, 20, 21, 8)    # ten LEDs, left to right
+
+    position = 0
+    direction = 1                       # +1 moving right, -1 moving left
+
+    while True:
+        bar.off()
+        bar[position].on()              # light just one LED
+        sleep(0.06)
+        position += direction
+        if position in (0, 9):          # reached an end: turn round
+            direction = -direction

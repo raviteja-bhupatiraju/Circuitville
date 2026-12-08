@@ -1,0 +1,120 @@
+{
+ "id": "04-05-siren",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sound",
+ "chapter_no": 4,
+ "order": 5,
+ "level": 2,
+ "title": "Police siren",
+ "summary": "Sweep the pitch up and down with a loop.",
+ "parts": [
+  "1× Passive buzzer",
+  "1× Resistor 150 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Police siren\n\n*Circuitville Starter Kit · Chapter 4: Sound · Level 2/3*\n\n> Sweep the pitch up and down with a loop.\n\n## You will learn\n- `range(start, stop, step)`\n- Sweeping a value\n\n## What you need\n- 1× Passive buzzer\n- 1× Resistor 150 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\n`range(500, 1000, 25)` counts 500, 525, 550 … 975. Playing each frequency for 10 ms gives a smooth rising whoop; the second loop counts downwards (negative step).\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → BZ1 +\n3. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import TonalBuzzer\nfrom gpiozero.tones import Tone\nfrom time import sleep\n\nbuzzer = TonalBuzzer(17, octaves=2)      # allow a wider range than the default one octave\n\nwhile True:\n    for hz in range(500, 1000, 25):          # rising\n        buzzer.play(Tone(frequency=hz))\n        sleep(0.01)\n    for hz in range(1000, 500, -25):         # falling\n        buzzer.play(Tone(frequency=hz))\n        sleep(0.01)\n```\n- `Tone(frequency=hz)` — a tone from a number instead of a note name\n\n## Try this\n- Make it a two-tone 'nee-naw' with just two frequencies.\n- Add a button that turns the siren on and off.\n\n## Common mistakes\n- Stop is the only way to end it: `while True`.\n",
+ "stretch": [
+  "Make it a two-tone 'nee-naw' with just two frequencies.",
+  "Add a button that turns the siren on and off."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "bz",
+    "type": "passive_buzzer",
+    "params": {}
+   },
+   {
+    "id": "bzr",
+    "type": "resistor",
+    "params": {
+     "ohms": 150
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "bzr.b"
+   ],
+   [
+    "bzr.a",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import TonalBuzzer\nfrom gpiozero.tones import Tone\nfrom time import sleep\n\nbuzzer = TonalBuzzer(17, octaves=2)      # allow a wider range than the default one octave\n\nwhile True:\n    for hz in range(500, 1000, 25):          # rising\n        buzzer.play(Tone(frequency=hz))\n        sleep(0.01)\n    for hz in range(1000, 500, -25):         # falling\n        buzzer.play(Tone(frequency=hz))\n        sleep(0.01)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Passive buzzer, 1× Resistor 150 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "passive_buzzer": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "passive_buzzer"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "passive_buzzer",
+      "key": "freq",
+      "high": 900
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 6,
+ "concepts": []
+}

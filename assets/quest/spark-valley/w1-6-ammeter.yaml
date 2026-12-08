@@ -1,0 +1,116 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w1-6-ammeter
+world: spark-valley
+order: 6
+title: Measure the current
+type: build
+teaches:
+- current
+- ammeter
+story: Now count the flow.
+briefing: Put an **ammeter** into the loop so it measures the LED current (between 5 and 30 mA).
+tutorial:
+- title: Ammeters go in the loop
+  text: To measure current, the current must **pass through** the meter. So you break the loop and put
+    the ammeter **in the gap**.
+- title: Careful!
+  text: If you connect an ammeter *across* a part like a voltmeter, you make a shortcut. The Problems
+    list will complain.
+recap: An ammeter goes in the loop (in series) so the current passes through it.
+quiz:
+  q: How do you connect an ammeter?
+  options:
+  - In the loop (in series)
+  - Across the part (in parallel)
+  answer: 0
+  why: The current you want to measure must flow through the meter.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  pi: false
+  locked:
+  - bat
+  - r1
+  - d1
+  palette:
+    allow:
+    - ammeter
+goals:
+- id: am
+  text: There is an ammeter
+  when:
+    kind: has_components
+    types:
+      ammeter: 1
+- id: band
+  text: The ammeter reads 5 to 30 mA
+  when:
+    kind: band
+    type: ammeter
+    key: ma
+    lo: 5
+    hi: 30
+- id: lit
+  text: The LED still glows
+  when:
+    kind: lit_now
+    count: 1
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Delete the wire from battery + to the resistor. Then connect battery + → ammeter in, and ammeter
+    out → resistor.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    - id: am
+      type: ammeter
+    wires:
+    - - bat.plus
+      - am.in
+    - - am.out
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  seconds: 2
+  stars: 2

@@ -1,0 +1,192 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w5-2-light-switch
+world: switch-city
+order: 2
+title: A switch that sees light
+type: build
+teaches:
+- ldr
+- transistor
+- voltage-divider
+story: Use a light-sensing resistor to switch a lamp.
+briefing: Wire it. Use the **Light level** slider (select the LDR) to go dark and then bright. The lamp
+  should switch on in the dark.
+tutorial:
+- title: LDR
+  text: An **LDR** is a resistor that changes with light. Bright light = **low** resistance. Dark = **high**
+    resistance.
+- title: Divider + transistor
+  text: The LDR and a resistor make a **voltage divider**. The divider's voltage drives the transistor.
+recap: An LDR in a voltage divider can switch a transistor on in the dark.
+quiz:
+  q: In the dark, an LDR's resistance is…
+  options:
+  - High
+  - Low
+  - Zero
+  answer: 0
+  why: Dark makes the LDR resistance high, which changes the divider voltage.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: ldr
+      type: ldr
+    - id: r
+      type: resistor
+      params: &id002
+        ohms: 10000
+    - id: rb
+      type: resistor
+      params: &id003
+        ohms: 1000
+    - id: q
+      type: npn_2n2222
+    - id: rl
+      type: resistor
+      params: &id004
+        ohms: 470
+    - id: led
+      type: led
+      params: &id005
+        color: red
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - ldr
+  - r
+  - rb
+  - q
+  - rl
+  - led
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Wire BT1 (+ (positive)) to LDR1 (A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: ldr.a
+- id: w2
+  text: Wire LDR1 (B) to R1 (A)
+  when:
+    kind: connected
+    a: ldr.b
+    b: r.a
+- id: w3
+  text: Wire LDR1 (B) to R2 (A)
+  when:
+    kind: connected
+    a: ldr.b
+    b: rb.a
+- id: w4
+  text: Wire R1 (B) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: r.b
+    b: bat.minus
+- id: w5
+  text: Wire R2 (B) to Q1 (Base)
+  when:
+    kind: connected
+    a: rb.b
+    b: q.b
+- id: w6
+  text: Wire BT1 (+ (positive)) to R3 (A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: rl.a
+- id: w7
+  text: Wire R3 (B) to D1 (+ anode)
+  when:
+    kind: connected
+    a: rl.b
+    b: led.anode
+- id: w8
+  text: Wire D1 (− cathode) to Q1 (Collector)
+  when:
+    kind: connected
+    a: led.cathode
+    b: q.c
+- id: w9
+  text: Wire Q1 (Emitter) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: q.e
+    b: bat.minus
+- id: s1
+  text: Make it dark, then bright
+  when:
+    kind: saw
+    type: led
+    key: lit
+    values:
+    - true
+    - false
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Click the LDR, then drag the Light level slider to 0, then to 100.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: ldr
+      type: ldr
+    - id: r
+      type: resistor
+      params: *id002
+    - id: rb
+      type: resistor
+      params: *id003
+    - id: q
+      type: npn_2n2222
+    - id: rl
+      type: resistor
+      params: *id004
+    - id: led
+      type: led
+      params: *id005
+    wires:
+    - - bat.plus
+      - ldr.a
+    - - ldr.b
+      - r.a
+    - - ldr.b
+      - rb.a
+    - - r.b
+      - bat.minus
+    - - rb.b
+      - q.b
+    - - bat.plus
+      - rl.a
+    - - rl.b
+      - led.anode
+    - - led.cathode
+      - q.c
+    - - q.e
+      - bat.minus
+  script:
+  - at: 1.0
+    set:
+    - ldr
+    - light
+    - 0
+  - at: 3.0
+    set:
+    - ldr
+    - light
+    - 100
+  seconds: 5
+  stars: 2

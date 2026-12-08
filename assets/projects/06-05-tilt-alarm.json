@@ -1,0 +1,191 @@
+{
+ "id": "06-05-tilt-alarm",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sensors",
+ "chapter_no": 6,
+ "order": 5,
+ "level": 2,
+ "title": "Tilt alarm",
+ "summary": "Beep and flash if the box is tilted.",
+ "parts": [
+  "1× Tilt switch",
+  "1× Red LED",
+  "1× Resistor 330 Ω",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → BZ1 +",
+  "BZ1 − → Pi pin 14 (GND)"
+ ],
+ "lesson": "# Tilt alarm\n\n*Circuitville Starter Kit · Chapter 6: Sensors · Level 2/3*\n\n> Beep and flash if the box is tilted.\n\n## You will learn\n- A switch as a sensor\n- Several outputs from one event\n\n## What you need\n- 1× Tilt switch\n- 1× Red LED\n- 1× Resistor 330 Ω\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA tilt switch is a ball in a can that closes two contacts when tilted: electrically just a button. One input event can trigger several outputs. Note the `blink()` and `beep()` run in the background so `alarm()` returns immediately.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n2. SW1 Pin A → Pi pin 9 (GND)\n3. Pi pin 11 (GPIO17, BCM 17) → R1 B\n4. R1 A → D1 + anode\n5. D1 − cathode → Pi pin 9 (GND)\n6. Pi pin 13 (GPIO27, BCM 27) → BZ1 +\n7. BZ1 − → Pi pin 14 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import Button, LED, Buzzer\nfrom signal import pause\n\ntilt = Button(2)\nled = LED(17)\nbuzzer = Buzzer(27)\n\ndef alarm():\n    print(\"Tilted!\")\n    led.blink(0.1, 0.1)\n    buzzer.beep(0.1, 0.1)\n\ndef calm():\n    led.off()\n    buzzer.off()\n\ntilt.when_pressed = alarm       # the ball closes the switch\ntilt.when_released = calm\npause()\n```\n- `led.blink(0.1, 0.1)` — on 0.1 s, off 0.1 s, forever\n- `tilt.when_released = calm` — clean-up when upright again\n\n## Try this\n- Add an 'armed' switch.\n\n## Common mistakes\n- Switch bounce when shaken makes many events: this is normal.\n\n## Read more\n- `concepts/debouncing` (Docs tab)\n",
+ "stretch": [
+  "Add an 'armed' switch."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "tilt",
+    "type": "tilt_switch",
+    "params": {}
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "tilt.b"
+   ],
+   [
+    "tilt.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_14"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Button, LED, Buzzer\nfrom signal import pause\n\ntilt = Button(2)\nled = LED(17)\nbuzzer = Buzzer(27)\n\ndef alarm():\n    print(\"Tilted!\")\n    led.blink(0.1, 0.1)\n    buzzer.beep(0.1, 0.1)\n\ndef calm():\n    led.off()\n    buzzer.off()\n\ntilt.when_pressed = alarm       # the ball closes the switch\ntilt.when_released = calm\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Tilt switch, 1× Red LED, 1× Resistor 330 Ω, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "tilt_switch": 1,
+     "led": 1,
+     "resistor": 1,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "tilt_switch"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "ever_lit"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "tilt_switch",
+      "flag": "tilted"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.5,
+   "set": [
+    "tilt",
+    "tilted",
+    true
+   ]
+  },
+  {
+   "at": 4.0,
+   "set": [
+    "tilt",
+    "tilted",
+    false
+   ]
+  }
+ ],
+ "seconds": 7,
+ "concepts": [
+  "concepts/debouncing"
+ ]
+}

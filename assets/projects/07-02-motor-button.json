@@ -1,0 +1,190 @@
+{
+ "id": "07-02-motor-button",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Power and Motion",
+ "chapter_no": 7,
+ "order": 2,
+ "level": 3,
+ "title": "Drive a motor with a transistor",
+ "summary": "A button runs a DC motor through an NPN transistor with a flyback diode.",
+ "parts": [
+  "1× NPN transistor (2N2222)",
+  "1× Resistor 1 kΩ",
+  "1× DC motor",
+  "1× Diode (1N4007)",
+  "1× Push button"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → Q1 Base",
+  "Q1 Emitter → Pi pin 6 (GND)",
+  "Pi pin 2 (5V) → M1 Terminal A",
+  "M1 Terminal B → Q1 Collector",
+  "Q1 Collector → D1 + anode",
+  "D1 − cathode → Pi pin 4 (5V)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Drive a motor with a transistor\n\n*Circuitville Starter Kit · Chapter 7: Power and Motion · Level 3/3*\n\n> A button runs a DC motor through an NPN transistor with a flyback diode.\n\n## You will learn\n- Why a GPIO pin can't run a motor\n- The transistor as a switch\n- Base resistor and flyback diode\n\n## What you need\n- 1× NPN transistor (2N2222)\n- 1× Resistor 1 kΩ\n- 1× DC motor\n- 1× Diode (1N4007)\n- 1× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA pin supplies about 16 mA; a small motor wants 100–300 mA. So the pin controls a **transistor** (a switch worked by a small current; see Basic Electronics E5.1) and the transistor switches the motor's own supply (5 V). Roughly 2.6 mA through the 1 kΩ base resistor lets up to ~260 mA flow through the motor. A motor is a coil, and a coil resists sudden changes in current (Basic Electronics E4.4), so switching it off makes a high-voltage spike. The **flyback diode**, wired backwards across the motor, gives that spike somewhere harmless to go. Remove the diode in Circuitville and you get a back-EMF warning.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → Q1 Base\n3. Q1 Emitter → Pi pin 6 (GND)\n4. Pi pin 2 (5V) → M1 Terminal A\n5. M1 Terminal B → Q1 Collector\n6. Q1 Collector → D1 + anode\n7. D1 − cathode → Pi pin 4 (5V)\n8. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n9. SW1 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import DigitalOutputDevice, Button\nfrom signal import pause\n\nmotor = DigitalOutputDevice(17)      # drives the transistor's base\nbutton = Button(2)\n\nbutton.when_pressed = motor.on\nbutton.when_released = motor.off\npause()\n```\n- `DigitalOutputDevice(17)` — a pin driving something other than an LED\n\n## Try this\n- Remove the diode and run: read the warning.\n- Replace the 1 kΩ with 100 kΩ: why is the motor weak? (see the warning)\n\n## Common mistakes\n- Wiring the motor from the pin directly (overcurrent).\n- Forgetting to join the grounds.\n\n## Read more\n- `concepts/transistor-switch` (Docs tab)\n",
+ "stretch": [
+  "Remove the diode and run: read the warning.",
+  "Replace the 1 kΩ with 100 kΩ: why is the motor weak? (see the warning)"
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "q",
+    "type": "npn_2n2222",
+    "params": {}
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "m",
+    "type": "dc_motor",
+    "params": {}
+   },
+   {
+    "id": "d",
+    "type": "diode",
+    "params": {}
+   },
+   {
+    "id": "btn",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "rb.b"
+   ],
+   [
+    "rb.a",
+    "q.b"
+   ],
+   [
+    "q.e",
+    "c1.GND_6"
+   ],
+   [
+    "c1.5V_2",
+    "m.a"
+   ],
+   [
+    "m.b",
+    "q.c"
+   ],
+   [
+    "q.c",
+    "d.anode"
+   ],
+   [
+    "d.cathode",
+    "c1.5V_4"
+   ],
+   [
+    "c1.GPIO2",
+    "btn.b"
+   ],
+   [
+    "btn.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import DigitalOutputDevice, Button\nfrom signal import pause\n\nmotor = DigitalOutputDevice(17)      # drives the transistor's base\nbutton = Button(2)\n\nbutton.when_pressed = motor.on\nbutton.when_released = motor.off\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× NPN transistor (2N2222), 1× Resistor 1 kΩ, 1× DC motor, 1× Diode (1N4007), 1× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "npn_2n2222": 1,
+     "resistor": 1,
+     "dc_motor": 1,
+     "diode": 1,
+     "button": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "npn_2n2222"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "dc_motor",
+      "flag": "spinning"
+     },
+     {
+      "kind": "pin_input_changed",
+      "pin": 2
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "btn"
+  },
+  {
+   "at": 3.0,
+   "release": "btn"
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/transistor-switch"
+ ]
+}

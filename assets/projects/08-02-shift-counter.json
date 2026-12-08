@@ -1,0 +1,373 @@
+{
+ "id": "08-02-shift-counter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "More Outputs",
+ "chapter_no": 8,
+ "order": 2,
+ "level": 3,
+ "title": "Binary counter on a shift register",
+ "summary": "Count from 0 to 31 on eight LEDs using gpiozero.",
+ "parts": [
+  "1× 74HC595 shift register",
+  "8× Green LED",
+  "8× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → IC1 VCC",
+  "Pi pin 6 (GND) → IC1 GND",
+  "Pi pin 9 (GND) → IC1 OE (tie to GND)",
+  "Pi pin 17 (3V3) → IC1 MR (tie to 3V3)",
+  "Pi pin 11 (GPIO17, BCM 17) → IC1 DS (data)",
+  "Pi pin 13 (GPIO27, BCM 27) → IC1 SHCP (shift clock)",
+  "Pi pin 15 (GPIO22, BCM 22) → IC1 STCP (latch)",
+  "IC1 Q0 → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 14 (GND)",
+  "IC1 Q1 → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 14 (GND)",
+  "IC1 Q2 → R3 B",
+  "R3 A → D3 + anode",
+  "D3 − cathode → Pi pin 14 (GND)",
+  "IC1 Q3 → R4 B",
+  "R4 A → D4 + anode",
+  "D4 − cathode → Pi pin 14 (GND)",
+  "IC1 Q4 → R5 B",
+  "R5 A → D5 + anode",
+  "D5 − cathode → Pi pin 14 (GND)",
+  "IC1 Q5 → R6 B",
+  "R6 A → D6 + anode",
+  "D6 − cathode → Pi pin 14 (GND)",
+  "IC1 Q6 → R7 B",
+  "R7 A → D7 + anode",
+  "D7 − cathode → Pi pin 14 (GND)",
+  "IC1 Q7 → R8 B",
+  "R8 A → D8 + anode",
+  "D8 − cathode → Pi pin 14 (GND)"
+ ],
+ "lesson": "# Binary counter on a shift register\n\n*Circuitville Starter Kit · Chapter 8: More Outputs · Level 3/3*\n\n> Count from 0 to 31 on eight LEDs using gpiozero.\n\n## You will learn\n- The same shift register with another library\n- `OutputDevice.value`\n\n## What you need\n- 1× 74HC595 shift register\n- 8× Green LED\n- 8× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nIt is the same protocol as the previous project, but written with gpiozero's `OutputDevice`. The most significant bit (128) is sent first so it ends up on the *last* output (Q7); the number's lowest bit ends on Q0. Reading the LEDs from Q0 to Q7 you see the number in binary, least-significant bit first.\n\n## Wiring\n1. Pi pin 1 (3V3) → IC1 VCC\n2. Pi pin 6 (GND) → IC1 GND\n3. Pi pin 9 (GND) → IC1 OE (tie to GND)\n4. Pi pin 17 (3V3) → IC1 MR (tie to 3V3)\n5. Pi pin 11 (GPIO17, BCM 17) → IC1 DS (data)\n6. Pi pin 13 (GPIO27, BCM 27) → IC1 SHCP (shift clock)\n7. Pi pin 15 (GPIO22, BCM 22) → IC1 STCP (latch)\n8. IC1 Q0 → R1 B\n9. R1 A → D1 + anode\n10. D1 − cathode → Pi pin 14 (GND)\n11. IC1 Q1 → R2 B\n12. R2 A → D2 + anode\n13. D2 − cathode → Pi pin 14 (GND)\n14. IC1 Q2 → R3 B\n15. R3 A → D3 + anode\n16. D3 − cathode → Pi pin 14 (GND)\n17. IC1 Q3 → R4 B\n18. R4 A → D4 + anode\n19. D4 − cathode → Pi pin 14 (GND)\n20. IC1 Q4 → R5 B\n21. R5 A → D5 + anode\n22. D5 − cathode → Pi pin 14 (GND)\n23. IC1 Q5 → R6 B\n24. R6 A → D6 + anode\n25. D6 − cathode → Pi pin 14 (GND)\n26. IC1 Q6 → R7 B\n27. R7 A → D7 + anode\n28. D7 − cathode → Pi pin 14 (GND)\n29. IC1 Q7 → R8 B\n30. R8 A → D8 + anode\n31. D8 − cathode → Pi pin 14 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import OutputDevice\nfrom time import sleep\n\ndata = OutputDevice(17)\nclock = OutputDevice(27)\nlatch = OutputDevice(22)\n\ndef shift_out(byte):\n    for i in range(7, -1, -1):\n        data.value = (byte >> i) & 1\n        clock.on()\n        clock.off()\n    latch.on()\n    latch.off()\n\nfor n in range(32):\n    shift_out(n)\n    print(\"count\", n)\n    sleep(0.1)\n```\n- `data.value = bit` — set the pin to 0 or 1\n\n## Try this\n- Count all the way to 255 — it takes a while in the simulator!\n- Show the binary on a bar graph instead.\n\n## Common mistakes\n- Sending bits LSB-first by mistake: the pattern is mirrored.\n\n## Read more\n- `concepts/shift-register` (Docs tab)\n",
+ "stretch": [
+  "Count all the way to 255 — it takes a while in the simulator!",
+  "Show the binary on a bar graph instead."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "ic",
+    "type": "shift_register_74hc595",
+    "params": {}
+   },
+   {
+    "id": "l0",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r0",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l1",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l2",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l3",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r3",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l4",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r4",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l5",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r5",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l6",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r6",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l7",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r7",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "ic.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "ic.gnd"
+   ],
+   [
+    "c1.GND_9",
+    "ic.oe"
+   ],
+   [
+    "c1.3V3_17",
+    "ic.mr"
+   ],
+   [
+    "c1.GPIO17",
+    "ic.ser"
+   ],
+   [
+    "c1.GPIO27",
+    "ic.srclk"
+   ],
+   [
+    "c1.GPIO22",
+    "ic.rclk"
+   ],
+   [
+    "ic.q0",
+    "r0.b"
+   ],
+   [
+    "r0.a",
+    "l0.anode"
+   ],
+   [
+    "l0.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q1",
+    "r1.b"
+   ],
+   [
+    "r1.a",
+    "l1.anode"
+   ],
+   [
+    "l1.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q2",
+    "r2.b"
+   ],
+   [
+    "r2.a",
+    "l2.anode"
+   ],
+   [
+    "l2.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q3",
+    "r3.b"
+   ],
+   [
+    "r3.a",
+    "l3.anode"
+   ],
+   [
+    "l3.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q4",
+    "r4.b"
+   ],
+   [
+    "r4.a",
+    "l4.anode"
+   ],
+   [
+    "l4.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q5",
+    "r5.b"
+   ],
+   [
+    "r5.a",
+    "l5.anode"
+   ],
+   [
+    "l5.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q6",
+    "r6.b"
+   ],
+   [
+    "r6.a",
+    "l6.anode"
+   ],
+   [
+    "l6.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q7",
+    "r7.b"
+   ],
+   [
+    "r7.a",
+    "l7.anode"
+   ],
+   [
+    "l7.cathode",
+    "c1.GND_14"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import OutputDevice\nfrom time import sleep\n\ndata = OutputDevice(17)\nclock = OutputDevice(27)\nlatch = OutputDevice(22)\n\ndef shift_out(byte):\n    for i in range(7, -1, -1):\n        data.value = (byte >> i) & 1\n        clock.on()\n        clock.off()\n    latch.on()\n    latch.off()\n\nfor n in range(32):\n    shift_out(n)\n    print(\"count\", n)\n    sleep(0.1)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× 74HC595 shift register, 8× Green LED, 8× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "shift_register_74hc595": 1,
+     "led": 8,
+     "resistor": 8
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "shift_register_74hc595"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "shift_register_74hc595",
+      "key": "value",
+      "high": 31
+     },
+     {
+      "kind": "console_contains",
+      "text": "count 31"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 14,
+ "concepts": [
+  "concepts/shift-register"
+ ]
+}

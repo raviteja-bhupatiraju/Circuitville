@@ -1,0 +1,2 @@
+# The camera module
+The Pi camera connects through the **CSI** ribbon connector and is used with the `picamera2` library: `configure`, `start`, then `capture_file` or `capture_array`. In Circuitville the camera sees a test picture (colour bars, gradient, checkerboard or noise) and files are saved to your project folder. Without a camera part, `Picamera2()` fails with "No camera found", like a real Pi with nothing attached.

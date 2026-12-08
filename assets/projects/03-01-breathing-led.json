@@ -1,0 +1,125 @@
+{
+ "id": "03-01-breathing-led",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Brightness and Colour",
+ "chapter_no": 3,
+ "order": 1,
+ "level": 2,
+ "title": "A breathing LED",
+ "summary": "Fade an LED smoothly up and down with PWM.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# A breathing LED\n\n*Circuitville Starter Kit · Chapter 3: Brightness and Colour · Level 2/3*\n\n> Fade an LED smoothly up and down with PWM.\n\n## You will learn\n- PWM: switching fast to fake in-between brightness\n- Duty cycle\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA pin can only be on or off. If you switch it on and off hundreds of times a second and change *how long* it stays on each time (the **duty cycle**), your eye sees a dimmer or brighter light. 25 % duty = quarter brightness. `PWMLED` does this for you; `pulse()` slowly raises and lowers the duty cycle.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import PWMLED\nfrom signal import pause\n\nled = PWMLED(17)\nled.pulse(fade_in_time=1.5, fade_out_time=1.5)    # smooth up and down forever\n\npause()\n```\n- `PWMLED(17)` — an LED whose brightness is a number from 0 to 1\n- `led.pulse(...)` — fade in, fade out, repeat\n\n## Try this\n- Open the Probe tab and watch the PWM percentage change.\n- Set `led.value = 0.2` for a night-light.\n\n## Common mistakes\n- Using `LED` instead of `PWMLED`: it only knows on/off.\n\n## Read more\n- `concepts/pwm` (Docs tab)\n",
+ "stretch": [
+  "Open the Probe tab and watch the PWM percentage change.",
+  "Set `led.value = 0.2` for a night-light."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import PWMLED\nfrom signal import pause\n\nled = PWMLED(17)\nled.pulse(fade_in_time=1.5, fade_out_time=1.5)    # smooth up and down forever\n\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pwm_seen",
+      "pin": 17
+     },
+     {
+      "kind": "ever_lit"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 8,
+ "concepts": [
+  "concepts/pwm"
+ ]
+}

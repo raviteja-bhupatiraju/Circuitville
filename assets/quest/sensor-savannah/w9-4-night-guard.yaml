@@ -1,0 +1,243 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w9-4-night-guard
+world: sensor-savannah
+order: 4
+title: 'BOSS: Night guard'
+type: boss
+teaches:
+- sensor
+- i2c
+- logic
+story: Combine a light sensor, a motion sensor and an alarm.
+briefing: Wire the guard. It beeps only when it is **dark AND** it sees movement.
+tutorial:
+- title: Two conditions
+  text: The guard uses an **LDR** (through an ADC chip) and a **PIR**. The buzzer sounds only if both
+    say yes.
+- title: I²C
+  text: The ADC talks to the Pi over **two wires** (SDA and SCL). That is called **I²C**.
+recap: 'Combine sensors with AND: the alarm sounds only if both conditions are true.'
+quiz:
+  q: '"Dark AND movement" is true when…'
+  options:
+  - Both are true
+  - Either one is true
+  - Neither is true
+  answer: 0
+  why: AND needs both conditions at once.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: pir
+      type: pir
+    - id: adc
+      type: pcf8591
+    - id: ldr
+      type: ldr
+    - id: rd
+      type: resistor
+      params: &id001
+        ohms: 10000
+    - id: bz
+      type: buzzer_active
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - pir
+  - adc
+  - ldr
+  - rd
+  - bz
+  palette:
+    allow: []
+  code: |
+    import smbus2
+    from gpiozero import MotionSensor, Buzzer
+    from time import sleep
+
+    bus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)
+    pir = MotionSensor(4)
+    buzzer = Buzzer(17)
+
+    while True:
+        dark = bus.read_byte_data(0x48, 0x41) < 60       # the LDR divider on channel 1
+        if dark and pir.motion_detected:                   # both conditions: `and`
+            print("Intruder in the dark!")
+            buzzer.beep(0.1, 0.1, n=5, background=False)
+        sleep(0.2)
+goals:
+- id: w1
+  text: Wire a 3V3 pin to SN1 (VCC)
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: pir.vcc
+- id: w2
+  text: Wire a GND pin to SN1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_9
+    b: pir.gnd
+- id: w3
+  text: Wire SN1 (OUT) to GPIO4
+  when:
+    kind: connected
+    a: pir.out
+    b: c1.GPIO4
+- id: w4
+  text: Wire GPIO2 to U1 (SDA)
+  when:
+    kind: connected
+    a: c1.GPIO2
+    b: adc.sda
+- id: w5
+  text: Wire GPIO3 to U1 (SCL)
+  when:
+    kind: connected
+    a: c1.GPIO3
+    b: adc.scl
+- id: w6
+  text: Wire a 3V3 pin to U1 (VCC)
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: adc.vcc
+- id: w7
+  text: Wire a GND pin to U1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_6
+    b: adc.gnd
+- id: w8
+  text: Wire a 3V3 pin to LDR1 (A)
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: ldr.a
+- id: w9
+  text: Wire LDR1 (B) to U1 (AIN1)
+  when:
+    kind: connected
+    a: ldr.b
+    b: adc.ain1
+- id: w10
+  text: Wire U1 (AIN1) to R1 (A)
+  when:
+    kind: connected
+    a: adc.ain1
+    b: rd.a
+- id: w11
+  text: Wire R1 (B) to a GND pin
+  when:
+    kind: connected
+    a: rd.b
+    b: c1.GND_9
+- id: w12
+  text: Wire GPIO17 to BZ1 (+)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: bz.plus
+- id: w13
+  text: Wire BZ1 (−) to a GND pin
+  when:
+    kind: connected
+    a: bz.minus
+    b: c1.GND_9
+- id: s1
+  text: The buzzer sounds only when it is dark and something moves
+  when:
+    kind: all
+    checks:
+    - kind: console_contains
+      text: Intruder in the dark!
+    - kind: comp_flag
+      type: buzzer_active
+      flag: sounding
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: The ADC needs SDA to GPIO2, SCL to GPIO3, power and ground. Wire the PIR and buzzer to the pins
+    in the code.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: pir
+      type: pir
+    - id: adc
+      type: pcf8591
+    - id: ldr
+      type: ldr
+    - id: rd
+      type: resistor
+      params: *id001
+    - id: bz
+      type: buzzer_active
+    wires:
+    - - c1.3V3_1
+      - pir.vcc
+    - - c1.GND_9
+      - pir.gnd
+    - - pir.out
+      - c1.GPIO4
+    - - c1.GPIO2
+      - adc.sda
+    - - c1.GPIO3
+      - adc.scl
+    - - c1.3V3_1
+      - adc.vcc
+    - - c1.GND_6
+      - adc.gnd
+    - - c1.3V3_1
+      - ldr.a
+    - - ldr.b
+      - adc.ain1
+    - - adc.ain1
+      - rd.a
+    - - rd.b
+      - c1.GND_9
+    - - c1.GPIO17
+      - bz.plus
+    - - bz.minus
+      - c1.GND_9
+  script:
+  - at: 0.5
+    set:
+    - ldr
+    - light
+    - 5
+  - at: 1.5
+    set:
+    - pir
+    - motion
+    - true
+  - at: 4.0
+    set:
+    - pir
+    - motion
+    - false
+  seconds: 10
+  stars: 2
+  code: |
+    import smbus2
+    from gpiozero import MotionSensor, Buzzer
+    from time import sleep
+
+    bus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)
+    pir = MotionSensor(4)
+    buzzer = Buzzer(17)
+
+    while True:
+        dark = bus.read_byte_data(0x48, 0x41) < 60       # the LDR divider on channel 1
+        if dark and pir.motion_detected:                   # both conditions: `and`
+            print("Intruder in the dark!")
+            buzzer.beep(0.1, 0.1, n=5, background=False)
+        sleep(0.2)

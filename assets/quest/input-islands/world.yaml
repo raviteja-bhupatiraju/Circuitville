@@ -1,0 +1,9 @@
+# Circuitville Quest world.
+id: input-islands
+order: 7
+title: Input Islands
+tagline: Buttons and events
+color: '#fb7185'
+icon: ☛
+requires_stars: 40
+story: Now the Pi listens! Buttons, switches and what to do when someone presses them.

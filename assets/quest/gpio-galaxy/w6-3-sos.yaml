@@ -1,0 +1,141 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w6-3-sos
+world: gpio-galaxy
+order: 3
+title: SOS in Morse code
+type: remix
+teaches:
+- code
+- functions
+- loops
+story: 'Functions: name a job once, use it many times.'
+briefing: 'Run the program and fix it so it blinks the full **SOS**: three short, three long, three short.'
+tutorial:
+- title: Functions
+  text: A **function** is a named list of instructions. `flash(0.2)` runs the flash instructions with
+    a delay of 0.2 seconds.
+- title: Loops
+  text: '`for _ in range(3):` repeats the lines under it 3 times.'
+recap: A function names a job; a loop repeats it.
+quiz:
+  q: '`for _ in range(3):` repeats the lines below it…'
+  options:
+  - 3 times
+  - Forever
+  - Once
+  answer: 0
+  why: range(3) counts three times.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    wires: &id003
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+  pi: true
+  locked:
+  - c1
+  - led
+  - led_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+    DOT = 0.2     # seconds
+
+    def flash(length):
+        led.on()
+        sleep(length)
+        led.off()
+        sleep(DOT)              # gap between flashes
+
+    def letter_s():
+        for _ in range(3):
+            flash(DOT)
+
+    def letter_o():
+        for _ in range(3):
+            flash(DOT * 3)
+
+    while True:
+        letter_s()
+        letter_o()
+        letter_s()
+        print("SOS")
+        sleep(DOT * 7)          # long pause between words
+goals:
+- id: s1
+  text: The LED flashes the SOS pattern
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 17
+      count: 12
+    - kind: console_contains
+      text: SOS
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Look for the function that makes the long flashes. Is it called?
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    wires: *id003
+  script: []
+  seconds: 12
+  stars: 2
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+    DOT = 0.2     # seconds
+
+    def flash(length):
+        led.on()
+        sleep(length)
+        led.off()
+        sleep(DOT)              # gap between flashes
+
+    def letter_s():
+        for _ in range(3):
+            flash(DOT)
+
+    def letter_o():
+        for _ in range(3):
+            flash(DOT * 3)
+
+    while True:
+        letter_s()
+        letter_o()
+        letter_s()
+        print("SOS")
+        sleep(DOT * 7)          # long pause between words

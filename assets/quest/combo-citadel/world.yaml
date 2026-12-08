@@ -1,0 +1,9 @@
+# Circuitville Quest world.
+id: combo-citadel
+order: 11
+title: Combo Citadel
+tagline: Real devices from everything you learned
+color: '#f472b6'
+icon: ♜
+requires_stars: 76
+story: At the top of the citadel, each device uses skills from several worlds at once.

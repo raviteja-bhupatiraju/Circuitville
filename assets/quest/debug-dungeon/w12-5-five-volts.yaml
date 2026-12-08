@@ -1,0 +1,111 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w12-5-five-volts
+world: debug-dungeon
+order: 5
+title: 'Danger: 5 volts!'
+type: debug
+teaches:
+- debugging
+- power
+story: A wire went to the wrong pin.
+briefing: The Problems list shows a big red error. **Find and fix the dangerous wire.**
+tutorial:
+- title: Power pins are different
+  text: The **5V** pin is always on. GPIO pins are the ones your program controls.
+recap: 'A GPIO pin and the 5 V pin are different: the 5 V pin stays on all the time.'
+quiz:
+  q: Does a program control the 5 V pin?
+  options:
+  - No, it is always on
+  - Yes, with LED()
+  answer: 0
+  why: The power pins cannot be switched by code.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: r1
+      type: resistor
+      params: &id001
+        ohms: 330
+    - id: d1
+      type: led
+      params: &id002
+        color: red
+    wires:
+    - - c1.5V_2
+      - r1.b
+    - - r1.a
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(0.5)
+        led.off()
+        sleep(0.5)
+  pi: true
+  palette:
+    allow: []
+goals:
+- id: blink
+  text: The LED blinks (8 changes)
+  when:
+    kind: pin_toggles
+    pin: 17
+    count: 8
+- id: lit
+  text: It lit up
+  when:
+    kind: ever_lit
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Look at where the resistor's far end is connected. Is it a GPIO pin?
+  cost: 0
+- text: It is on the 5V pin. Move it to GPIO17.
+  cost: 1
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: r1
+      type: resistor
+      params: *id001
+    - id: d1
+      type: led
+      params: *id002
+    wires:
+    - - c1.GPIO17
+      - r1.b
+    - - r1.a
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(0.5)
+        led.off()
+        sleep(0.5)
+  seconds: 6
+  stars: 2

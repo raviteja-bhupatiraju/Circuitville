@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuitville Field Guide</title>
+<meta name="description" content="A friendly, illustrated guide to Circuitville for middle-school learners: build a Night Owl intruder alarm in 14 missions.">
+<style>/* Latin subsets of Google Fonts, SIL Open Font License 1.1 (see OFL-*.txt) */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/AtkinsonHyperlegible-400i.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/AtkinsonHyperlegible-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/AtkinsonHyperlegible-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/Fredoka-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/Fredoka-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/Fredoka-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/JetBrainsMono-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/JetBrainsMono-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{
+  --bg:#fbf8f1; --paper:#ffffff; --ink:#1d2433; --ink2:#4a5468; --line:#e6e0d3;
+  --green:#12a374; --green-soft:#e2f6ee; --amber:#f2a516; --amber-soft:#fff3d6;
+  --blue:#2f6fe0; --blue-soft:#e6efff; --purple:#7a4fd6; --purple-soft:#f0e9ff;
+  --red:#d6453d; --red-soft:#ffe9e6; --teal:#0f8aa0; --teal-soft:#e0f5f8;
+  --code-bg:#121826; --code-ink:#e8ecf4; --shadow:0 6px 24px rgba(29,36,51,.10);
+  --mark:#ffb020; --mark-ink:#1d2433; --side:290px; --fs:18px;
+  --fh:"Fredoka","Atkinson Hyperlegible",system-ui,sans-serif;
+  --fb:"Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1420; --paper:#161d2c; --ink:#eef2fa; --ink2:#a9b3c7; --line:#273149;
+  --green-soft:#11312a; --amber-soft:#33280f; --blue-soft:#14254a; --purple-soft:#271c45; --red-soft:#3a1a19; --teal-soft:#0f2e35;
+  --shadow:0 6px 24px rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{
+  --bg:#0f1420; --paper:#161d2c; --ink:#eef2fa; --ink2:#a9b3c7; --line:#273149;
+  --green-soft:#11312a; --amber-soft:#33280f; --blue-soft:#14254a; --purple-soft:#271c45; --red-soft:#3a1a19; --teal-soft:#0f2e35;
+  --shadow:0 6px 24px rgba(0,0,0,.35);}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 var(--fb)}
+a{color:var(--blue)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.86em;background:var(--blue-soft);padding:.05em .35em;border-radius:5px}
+kbd{font-family:"JetBrains Mono",Consolas,monospace;font-size:.8em;background:var(--paper);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:.05em .45em;margin:0 .1em;white-space:nowrap}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.2;letter-spacing:.2px}
+h3{font-size:1.3rem;margin:2.2em 0 .6em;font-weight:600}
+h4{font-size:1.1rem;margin:1.6em 0 .5em;font-weight:600}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:99;background:var(--paper);padding:8px}
+
+/* top bar + sidebar */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:30;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--fh);font-size:1.15rem;display:flex;align-items:center;gap:8px;flex:1}
+.logo{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:700}
+.tools button,.menu-btn{font:600 .9rem var(--fb);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;min-width:40px;min-height:36px}
+.menu-btn{display:none}
+.side{position:fixed;top:56px;bottom:0;left:0;width:var(--side);overflow:auto;padding:16px 12px 40px;border-right:1px solid var(--line);background:var(--bg);z-index:20}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.25}
+.side li a:hover,.side li a.cur{background:var(--paper);box-shadow:var(--shadow)}
+.side .n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--paper);border:2px solid var(--line);font:700 .8rem var(--fh)}
+.side .t{flex:1}
+.side .ok{opacity:0;color:var(--green);font-weight:700}
+.side a.done .n{background:var(--green);border-color:var(--green);color:#fff}
+.side a.done .ok{opacity:1}
+.side .sep{height:1px;background:var(--line);margin:10px 6px}
+.prog{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.prog-l{display:flex;justify-content:space-between;font-size:.9rem}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--amber));transition:width .5s}
+.owl-pieces{display:flex;gap:4px;flex-wrap:wrap}
+.piece{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);border:2px dashed var(--line);font-size:16px}
+.piece span{filter:grayscale(1);opacity:.35}
+.piece.got{border:2px solid var(--amber);background:var(--amber-soft)}
+.piece.got span{filter:none;opacity:1}
+
+main{margin-left:var(--side);padding:56px 0 0}
+.mission,.hero,.end{max-width:1040px;margin:0 auto;padding:0 32px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding-top:48px;padding-bottom:40px}
+.kicker{font:700 .85rem var(--fh);text-transform:uppercase;letter-spacing:2px;color:var(--green)}
+.hero h1{font-size:2.6rem;margin:.3em 0}
+.hl{background:linear-gradient(transparent 60%,var(--amber-soft) 60%);color:var(--ink)}
+.hero p{color:var(--ink2);font-size:1.1rem}
+.cta{display:inline-block;margin-top:10px;background:var(--green);color:#fff;text-decoration:none;font:600 1.1rem var(--fh);padding:12px 22px;border-radius:14px;box-shadow:0 6px 0 #0b7a56}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #0b7a56}
+.hero-img img{width:100%;border-radius:18px;box-shadow:var(--shadow);border:6px solid var(--paper);transform:rotate(1.5deg)}
+
+/* mission */
+.mission{padding-top:40px;padding-bottom:40px;border-top:1px dashed var(--line)}
+.m-head{margin-bottom:12px}
+.m-num{display:inline-block;font:700 .85rem var(--fh);letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--green);padding:4px 12px;border-radius:999px}
+.m-head h2{font-size:2.1rem;margin:.35em 0 .2em}
+.m-meta{color:var(--ink2);font-size:.95rem}
+.learn{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:14px;padding:12px 18px}
+.learn ul{margin:.3em 0 0;padding-left:1.2em}
+.lead{font-size:1.2rem}
+
+/* figures with callouts */
+figure.shot{margin:22px 0 28px}
+figure.shot .frame{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);cursor:zoom-in;background:#0b0f18}
+figure.shot img{display:block;width:100%;height:auto}
+figure.medium{max-width:720px;margin-left:auto;margin-right:auto}
+figure.narrow{max-width:460px;margin-left:auto;margin-right:auto}
+figure.third,figure.quarter{margin:0}
+.mark{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--mark);color:var(--mark-ink);font:700 15px/30px var(--fh);text-align:center;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45);transition:transform .15s}
+.mark.inline{position:static;display:inline-block;transform:none;width:26px;height:26px;line-height:21px;font-size:13px;vertical-align:middle}
+.mark.big{transform:translate(-50%,-50%) scale(1.35);background:#fff;box-shadow:0 0 0 6px var(--mark),0 2px 10px rgba(0,0,0,.5)}
+.zoom{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:2px 8px;font-size:14px;opacity:0;transition:opacity .2s}
+.frame:hover .zoom,.frame:focus .zoom{opacity:1}
+figcaption{color:var(--ink2);font-size:.95rem;margin-top:10px;padding:0 4px}
+.legend{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px}
+.legend li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;line-height:1.35;padding:4px 6px;border-radius:8px;cursor:default}
+.legend li:hover,.legend li.hl{background:var(--amber-soft)}
+.legend .num{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mark);color:var(--mark-ink);font:700 12px var(--fh)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.wn{grid-template-columns:2fr 1fr;align-items:start}
+.pair figure.shot{margin:16px 0}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.acts .legend,.themes .legend{grid-template-columns:1fr}
+
+/* boxes */
+.box{border-radius:16px;padding:14px 18px;margin:22px 0;border:1px solid var(--line);background:var(--paper)}
+.box-h{font:600 1.08rem var(--fh);display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.box-b p:first-child{margin-top:.2em}.box-b p:last-child{margin-bottom:.2em}
+.box-b ul,.box-b ol{margin:.3em 0;padding-left:1.3em}
+.ic{font-size:1.4rem}
+.box.try{background:var(--green-soft);border-color:transparent;border-left:6px solid var(--green)}
+.box.predict{background:var(--purple-soft);border-color:transparent;border-left:6px solid var(--purple)}
+.box.idea{background:var(--amber-soft);border-color:transparent;border-left:6px solid var(--amber)}
+.box.uhoh{background:var(--red-soft);border-color:transparent;border-left:6px solid var(--red)}
+.box.tip{background:var(--blue-soft);border-color:transparent;border-left:6px solid var(--blue)}
+.box.story{background:var(--paper);border:2px dashed var(--amber)}
+.box.real{background:var(--teal-soft);border-color:transparent;border-left:6px solid var(--teal)}
+.box.brain{background:var(--purple-soft);border-color:transparent;border-left:6px solid var(--purple)}
+.legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box.mini{margin:0;font-size:.93rem}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);font:700 14px/28px var(--fh);text-align:center}
+
+/* plan */
+.owl-plan{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0}
+.plan-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center;min-width:110px;box-shadow:var(--shadow)}
+.plan-item span{font-size:1.8rem;display:block}.plan-item small{display:block;color:var(--ink2);font-size:.78rem}
+.plan-item.big{border:3px solid var(--amber)}
+.plan-arrow{font:700 1.5rem var(--fh);color:var(--ink2)}
+
+/* tables */
+table.moves{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;font-size:.95rem}
+.moves th{text-align:left;background:var(--bg);font-family:var(--fh);font-weight:600}
+.moves th,.moves td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.moves tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.85rem;color:#fff}
+.pill.ok{background:var(--green)}.pill.warn{background:var(--amber);color:#1d2433}.pill.err{background:var(--red)}
+
+/* code */
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:14px;overflow:auto;margin:18px 0;box-shadow:var(--shadow)}
+.code table{border-collapse:collapse;width:100%}
+.code td{padding:3px 12px;vertical-align:top}
+.code .ln{color:#5d6a85;text-align:right;user-select:none;width:1%;font:400 .82rem/1.75 "JetBrains Mono",monospace}
+.code .src{white-space:pre;width:1%}
+.code .src code{background:none;padding:0;color:inherit;font-size:.86rem;line-height:1.75}
+.code .note{font-size:.86rem;color:#c9d2e3;line-height:1.5;min-width:240px;border-left:1px solid #26304a}
+.code .note code{background:#24304a;color:#e8ecf4}
+.code tr.has:hover{background:#1c2538}
+.kw{color:#c792ea}.st{color:#c3e88d}.nu{color:#f78c6c}.cm{color:#6b7a99;font-style:italic}
+
+/* quiz */
+.quiz{background:var(--paper);border:2px solid var(--blue);border-radius:16px;padding:14px 18px;margin:26px 0}
+.quiz-h{font:700 .8rem var(--fh);text-transform:uppercase;letter-spacing:1.5px;color:var(--blue)}
+.quiz .q{font-weight:700;margin:.4em 0 .6em}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:inherit;font-size:.98rem;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.why{margin:.8em 0 .2em;padding:8px 12px;border-radius:10px;background:var(--green-soft)}
+.why.try-again{background:var(--amber-soft)}
+
+/* flowchart */
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;text-align:center;font-size:.95rem}
+.fq{display:inline-block;background:var(--blue-soft);border:2px solid var(--blue);border-radius:12px;padding:8px 14px;margin:4px}
+.fq.small{margin-top:10px}
+.fsplit{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:10px}
+.fsplit .fsplit{grid-template-columns:1fr 1fr}
+.fb{border-top:3px solid var(--line);padding-top:6px}
+.fb>span{display:inline-block;font:700 .8rem var(--fh);text-transform:uppercase;padding:1px 8px;border-radius:6px;margin-bottom:6px}
+.fb.no>span{background:var(--line)}.fb.yes>span{background:var(--green);color:#fff}
+.fa{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin:4px}
+.fa.green{background:var(--green-soft);border-color:var(--green)}
+.fa.red{background:var(--red-soft);border-color:var(--red);font-weight:700}
+
+/* footers */
+.m-foot{margin-top:30px}
+.earned{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,var(--amber-soft),var(--green-soft));border-radius:18px;padding:14px 18px}
+.sticker{font-size:2.2rem;width:64px;height:64px;display:grid;place-items:center;background:var(--paper);border-radius:50%;border:3px solid var(--amber);box-shadow:var(--shadow);flex:none}
+.foot-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.done-btn{font:600 1rem var(--fh);background:var(--paper);color:var(--ink);border:2px solid var(--green);border-radius:12px;padding:10px 16px;cursor:pointer}
+.done-btn .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;border:2px solid var(--green);color:transparent}
+.done-btn.on{background:var(--green);color:#fff}.done-btn.on .tick{background:#fff;color:var(--green)}
+.next{font:600 1rem var(--fh);text-decoration:none;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px}
+
+/* appendix */
+.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cheat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 18px 14px}
+.cheat h3{margin:.8em 0 .4em}
+.cheat pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:10px 12px;font:400 .8rem/1.55 "JetBrains Mono",monospace;overflow:auto}
+.keys td{padding:3px 6px;font-size:.88rem}
+.gloss{display:grid;grid-template-columns:minmax(160px,auto) 1fr;gap:8px 18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.gloss dt{font-weight:700}.gloss dd{margin:0;color:var(--ink2)}
+.small{font-size:.85rem;color:var(--ink2)}
+.end{color:var(--ink2);font-size:.85rem;padding-top:30px;padding-bottom:60px;text-align:center}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(5,8,15,.92);z-index:100;display:grid;place-items:center;padding:20px}
+.lightbox[hidden]{display:none}
+.lb-inner{position:relative;max-width:min(96vw,1920px);max-height:92vh}
+.lb-inner img{max-width:100%;max-height:92vh;display:block;border-radius:10px}
+.lb-close{position:fixed;top:14px;right:18px;font-size:22px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer}
+
+@media (max-width:1100px){.hero{grid-template-columns:1fr}.hero-img img{transform:none}}
+@media (max-width:900px){
+  :root{--fs:17px}
+  .menu-btn{display:inline-block}
+  .side{transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow)}
+  .side.open{transform:none}
+  main{margin-left:0}
+  .mission,.hero,.end{padding-left:16px;padding-right:16px}
+  .pair,.acts,.cheat-grid,.legend-grid{grid-template-columns:1fr}
+  .themes{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:1.9rem}.m-head h2{font-size:1.6rem}
+  .mark{width:24px;height:24px;font-size:12px;line-height:19px;border-width:2px}
+  .code .note{min-width:180px}
+  .gloss{grid-template-columns:1fr}
+}
+@media print{
+  .topbar,.side,.done-btn,.zoom,.lightbox{display:none!important}
+  main{margin:0;padding:0}
+  .mission{break-before:page;border:0}
+  .box,figure,.quiz,.code,.steps li{break-inside:avoid}
+  .why{display:block!important}
+  body{background:#fff;color:#000;font-size:12pt}
+}
+
+/* --- Raspberry Pi drawing, pin kinds, input/output chain, parts cards (Missions 2, 5, 6) --- */
+figure.drawing{margin:22px auto 26px;max-width:820px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 10px 10px}
+figure.drawing svg{display:block;width:100%;height:auto}
+figure.drawing figcaption{text-align:center}
+.drawing .lbl text{font:600 17px var(--fb);fill:var(--ink)}
+.drawing .lbl text.sm{font-weight:400;font-size:14px;fill:var(--ink2)}
+.drawing .lbl text.hot{fill:var(--amber);font-family:var(--fh);font-size:19px}
+:root[data-theme="light"] .drawing .lbl text.hot{fill:#b87400}
+.drawing .ld{stroke:var(--ink2);stroke-width:2;fill:none}
+.drawing .ld.hot{stroke:var(--amber);stroke-width:3}
+.drawing .chip{font:700 18px var(--fh);fill:#3d4450}
+.drawing .chip.light{fill:#cfd5de;font-size:15px}
+.drawing .inlbl{font:600 13px var(--fb);fill:#e9f6ef}
+.pin-kinds,.parts3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.pk,.part{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-top:6px solid var(--line)}
+.pk p,.part p{margin:.35em 0 0;font-size:.93rem;color:var(--ink2)}
+.pk-tag{display:inline-block;font:700 .78rem "JetBrains Mono",monospace;padding:2px 8px;border-radius:6px;margin-bottom:6px;color:#fff}
+.pk.power{border-top-color:#f08a24}.pk.power .pk-tag{background:linear-gradient(90deg,#f08a24,#e04848)}
+.pk.ground{border-top-color:#2b2f38}.pk.ground .pk-tag{background:#2b2f38}
+.pk.gpio{border-top-color:var(--green)}.pk.gpio .pk-tag{background:linear-gradient(90deg,var(--green),var(--purple))}
+.part{text-align:center}.part .pic{font-size:2rem;line-height:1.2}
+.chain{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin:18px 0;display:grid;gap:12px}
+.chain-row{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:8px}
+.chain-row .cbox{height:100%;display:block}
+.chain-h{font:700 .78rem var(--fh);letter-spacing:1.5px;padding:4px 10px;border-radius:8px;color:#fff;min-width:78px;text-align:center}
+.chain-h.out{background:var(--amber);color:#1d2433}.chain-h.in{background:var(--blue)}
+.cbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.92rem}
+.arr{color:var(--ink2);font-weight:700}
+table.decode td:first-child{white-space:nowrap;width:1%}
+table.decoder td:first-child{white-space:nowrap}
+table.decoder td:nth-child(3){color:var(--ink2);font-size:.9rem}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--purple)}
+@media (max-width:900px){.pin-kinds,.parts3{grid-template-columns:1fr}.chain-row{grid-template-columns:1fr;justify-items:start}.chain-row .arr{transform:rotate(90deg);margin-left:12px}}
+@media print{details{display:block}details>*{display:block}}
+@media print{
+  .quiz,.box,figure.shot,figure.drawing,.code,.flow,.chain,.cheat,.learn,.earned,table.moves tr{break-inside:avoid;page-break-inside:avoid}
+  .opts,.pair,.acts,.themes,.pin-kinds,.parts3,.cheat-grid,.legend-grid{display:block}
+  .opt{display:block;width:100%;margin:6px 0}
+  .pair figure.shot,.acts figure.shot,.themes figure.shot{margin:14px 0}
+  .themes figure.shot{display:inline-block;width:48%;vertical-align:top;margin-right:1%}
+  .pk,.part,.cheat{margin:10px 0}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  .code{overflow:visible}.code .note{min-width:0}
+}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<div class="topbar"><button class="menu-btn" aria-label="Open the list of missions" aria-expanded="false">☰</button>
+<div class="brand"><span class="logo">π</span> Circuitville <b>Field Guide</b></div>
+<div class="tools"><button data-act="smaller" aria-label="Smaller text">A−</button><button data-act="bigger" aria-label="Bigger text">A+</button><button data-act="theme" aria-label="Switch light or dark">◐</button></div></div>
+<nav class="side" aria-label="Missions"><div class="prog"><div class="prog-l"><b>Your progress</b><span class="prog-n">0 / 15</span></div><div class="bar"><i></i></div>
+<div class="owl-pieces" aria-label="Night Owl pieces collected"><div class="piece" data-mission="spark" title="Mission 2: First Spark: Build a Circuit"><span>💡</span></div><div class="piece" data-mission="scientist" title="Mission 3: Be a Scientist: Read the Live Values"><span>🔬</span></div><div class="piece" data-mission="detective" title="Mission 4: Detective Mode: Mistakes Are Clues"><span>🕵️</span></div><div class="piece" data-mission="pi" title="Mission 5: Meet the Raspberry Pi"><span>🧠</span></div><div class="piece" data-mission="code" title="Mission 6: Talk to the Pi: Your First Program"><span>🐍</span></div><div class="piece" data-mission="button" title="Mission 7: Listen for a Press"><span>🔘</span></div><div class="piece" data-mission="glow" title="Mission 8: Mood Lighting: Dim, Fade and Mix Colours"><span>🌈</span></div><div class="piece" data-mission="eyes" title="Mission 9: Give It Eyes: The Motion Sensor"><span>👀</span></div><div class="piece" data-mission="guardian" title="Mission 10: Final Mission: The Night Owl Guardian"><span>🦉</span></div><div class="piece" data-mission="ai" title="Mission 11: Your AI Co-Engineer"><span>🤖</span></div><div class="piece" data-mission="quest" title="Mission 12: Level Up with Quest"><span>🏆</span></div></div></div><ul><li><a href="#welcome" data-mission="welcome"><span class="n">0</span><span class="t">👋 Welcome, Engineer!</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#tour" data-mission="tour"><span class="n">1</span><span class="t">🧭 Your Command Center</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#spark" data-mission="spark"><span class="n">2</span><span class="t">⚡ First Spark: Build a Circuit</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#scientist" data-mission="scientist"><span class="n">3</span><span class="t">🔬 Be a Scientist: Read the Live Values</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#detective" data-mission="detective"><span class="n">4</span><span class="t">🕵️ Detective Mode: Mistakes Are Clues</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#pi" data-mission="pi"><span class="n">5</span><span class="t">🧠 Meet the Raspberry Pi</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#code" data-mission="code"><span class="n">6</span><span class="t">🐍 Talk to the Pi: Your First Program</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#button" data-mission="button"><span class="n">7</span><span class="t">🔘 Listen for a Press</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#glow" data-mission="glow"><span class="n">8</span><span class="t">🌈 Mood Lighting: Dim, Fade and Mix Colours</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#eyes" data-mission="eyes"><span class="n">9</span><span class="t">👀 Give It Eyes: The Motion Sensor</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#guardian" data-mission="guardian"><span class="n">10</span><span class="t">🦉 Final Mission: The Night Owl Guardian</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#ai" data-mission="ai"><span class="n">11</span><span class="t">🤖 Your AI Co-Engineer</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#quest" data-mission="quest"><span class="n">12</span><span class="t">🏆 Level Up with Quest</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#yours" data-mission="yours"><span class="n">13</span><span class="t">🎨 Make It Yours</span><span class="ok" aria-hidden="true">✓</span></a></li><li><a href="#share" data-mission="share"><span class="n">14</span><span class="t">💾 Save, Share and Show Off</span><span class="ok" aria-hidden="true">✓</span></a></li><li class="sep"></li><li><a href="#cheats"><span class="n">★</span><span class="t">Cheat sheet</span></a></li><li><a href="#uhoh"><span class="n">?</span><span class="t">Uh-oh! Help</span></a></li><li><a href="#glossary"><span class="n">A</span><span class="t">Word list</span></a></li><li><a href="#adults"><span class="n">i</span><span class="t">For teachers &amp; parents</span></a></li></ul></nav>
+<main id="main">
+<header class="hero">
+ <div class="hero-text"><div class="kicker">The Circuitville Field Guide</div>
+ <h1>Build a <span class="hl">Night Owl</span> intruder alarm, and learn electronics on the way.</h1>
+ <p>14 short missions · real circuits · real Python code · no parts to buy, nothing to break.</p>
+ <a class="cta" href="#welcome">Start Mission 0 →</a></div>
+ <div class="hero-img"><img src="img/hero.webp" alt="The finished Night Owl alarm running in Circuitville, with a flashing red light and a beeping buzzer"></div>
+</header>
+<section class="mission" id="welcome" data-mission="welcome">
+<header class="m-head"><div class="m-num">Mission 0</div><h2><span aria-hidden="true">👋</span> Welcome, Engineer!</h2>
+<div class="m-meta"><span>⏱ about 3 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>What Circuitville is</li><li>What you will build by the end</li><li>How to read this guide</li></ul></div></header>
+
+<p class="lead">Imagine you could build real electronics (lights, buzzers, motion sensors, a tiny computer that runs your code)
+without buying anything, without burning anything, and without anyone saying <i>"don't touch that"</i>. That is <b>Circuitville</b>.</p>
+
+<p>Circuitville is a <b>simulator</b>: a pretend-but-honest electronics lab inside your computer. The parts behave like real parts.
+The voltages are real numbers. If you wire a light backwards, it stays dark, just like in real life. The difference?
+Here, mistakes are free, and Circuitville tells you <i>why</i> something went wrong.</p>
+
+<aside class="box story"><div class="box-h"><span class="ic" aria-hidden="true">🦉</span>Meet Alex, and the case of the missing snacks</div><div class="box-b">
+<p>Alex has a problem. Every night, someone sneaks into Alex's room and steals snacks. (Alex suspects a little brother.
+The little brother denies everything.)</p>
+<p>Alex's plan: build a <b>Night Owl Guardian</b>, a gadget that watches the doorway in the dark. When it is switched on and
+something moves, a red light flashes and a buzzer beeps. Caught red-handed!</p>
+<p>In this guide you will build the Night Owl <b>one piece at a time</b>. Each mission teaches one idea and adds one piece. By
+Mission 10 you will put all the pieces together, and you will understand every wire and every line of code in it.</p></div></aside>
+
+<div class="owl-plan">
+  <div class="plan-item"><span>💡</span><b>A light</b><small>Missions 2 to 4</small></div>
+  <div class="plan-arrow">+</div>
+  <div class="plan-item"><span>🧠</span><b>A brain</b><small>Missions 5 and 6 (the Raspberry Pi)</small></div>
+  <div class="plan-arrow">+</div>
+  <div class="plan-item"><span>🔘</span><b>A switch</b><small>Mission 7</small></div>
+  <div class="plan-arrow">+</div>
+  <div class="plan-item"><span>👀</span><b>Eyes</b><small>Mission 9 (motion sensor)</small></div>
+  <div class="plan-arrow">=</div>
+  <div class="plan-item big"><span>🦉</span><b>Night Owl Guardian</b><small>Mission 10</small></div>
+</div>
+
+<aside class="box tip"><div class="box-h"><span class="ic" aria-hidden="true">🎯</span>What do I need to know before I start?</div><div class="box-b"><b>Nothing!</b> You don't need to know anything about electronics, the Raspberry Pi or programming. Every new word is explained the first time it appears, and the <a href="#glossary">Word list</a> at the end collects them all. If you can use a mouse, you're ready.</div></aside>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>And then: the magic trick</div><div class="box-b">After you have built the Night Owl yourself, Mission 11 shows you Circuitville's <b>AI Assistant</b>: type one sentence, and it builds the whole alarm, wires and code, in about 20 seconds. Because you built it first, you'll understand everything it does.</div></aside>
+<h3>Here is where we are going</h3>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The finished Night Owl Guardian, running in Circuitville. The switch is on, the sensor saw motion, the red light flashes and the buzzer says beep. The bottom panel shouts INTRUDER!."><img src="img/m7-alarm.webp" width="1650" height="1050" loading="lazy" alt="The finished Night Owl Guardian, running in Circuitville. The switch is on, the sensor saw motion, the red light flashes and the buzzer says beep. The bottom panel shouts INTRUDER!."><span class="mark" style="left:34.17%;top:19.81%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:36.56%;top:29.30%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:25.52%;top:41.25%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:26.88%;top:54.18%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:35.42%;top:63.18%" data-n="5" aria-hidden="true">5</span><span class="mark" style="left:5.00%;top:90.19%" data-n="6" aria-hidden="true">6</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The finished Night Owl Guardian, running in Circuitville. The switch is <b>on</b>, the sensor saw <b>motion</b>, the red light flashes and the buzzer says <b>beep</b>. The bottom panel shouts <code>INTRUDER!</code>.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The <b>eyes</b>: a motion sensor</span></li><li data-n="2"><span class="num">2</span><span>The <b>on/off switch</b> (armed!)</span></li><li data-n="3"><span class="num">3</span><span>Green light: <i>I am guarding</i></span></li><li data-n="4"><span class="num">4</span><span>Red light: <i>intruder!</i></span></li><li data-n="5"><span class="num">5</span><span>The <b>buzzer</b></span></li><li data-n="6"><span class="num">6</span><span>The program's messages</span></li></ol></figure>
+
+<h3>How to read this guide</h3>
+<p>You don't have to read everything at once. Each <b>mission</b> takes about 10 to 15 minutes. Do one, take a break, come back.
+Look for these boxes:</p>
+<div class="legend-grid">
+ <div class="box try mini"><div class="box-h"><span class="ic">🧪</span>Try it!</div><div class="box-b">Something to do with your own hands. Don't skip these: doing is how your brain remembers.</div></div>
+ <div class="box predict mini"><div class="box-h"><span class="ic">🔮</span>Predict first</div><div class="box-b">Make a guess <i>before</i> you look. Wrong guesses are great: they show you what to learn.</div></div>
+ <div class="box idea mini"><div class="box-h"><span class="ic">💡</span>Big idea</div><div class="box-b">The one thing from this page worth remembering.</div></div>
+ <div class="box uhoh mini"><div class="box-h"><span class="ic">🛟</span>Uh-oh?</div><div class="box-b">What to do when something doesn't work. Every engineer needs this box.</div></div>
+</div>
+<p>In the pictures, <span class="mark inline">1</span> <span class="mark inline">2</span> <span class="mark inline">3</span> numbered circles point at things.
+The list under the picture says what each number is. <b>Click any picture</b> to see it bigger.</p>
+<aside class="box tip"><div class="box-h"><span class="ic" aria-hidden="true">🎯</span>Keep Circuitville open next to this guide</div><div class="box-b">Put Circuitville on one half of your screen and this guide on the other half. On Windows: drag a window to the left edge of the screen until it snaps, then pick the other window for the right side. Lost this guide? In Circuitville, choose <b>Help → Field Guide</b> to open it again.</div></aside>
+
+<footer class="m-foot"><div class="foot-row"><button class="done-btn" data-mission="welcome"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#tour">Next: Mission 1 · 🧭 Your Command Center →</a></div></footer>
+</section><section class="mission" id="tour" data-mission="tour">
+<header class="m-head"><div class="m-num">Mission 1</div><h2><span aria-hidden="true">🧭</span> Your Command Center</h2>
+<div class="m-meta"><span>⏱ about 8 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>How to start Circuitville and make your player</li><li>The name and job of every part of the window</li><li>Where to look when you are lost</li></ul></div></header>
+
+<p class="lead">Pilots learn their cockpit before they fly. Let's learn yours.</p>
+<h3>Start Circuitville and say hi</h3>
+<p>Open Circuitville (double-click its icon). The very first time, Circuitville asks who you are. Type your name (or a nickname) and pick a
+colour. Your stars, trophies and streak are saved under this name, so if you share the computer with a sibling, each of you
+can have your own player.</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The first time you open Circuitville, it asks for your name."><img src="img/m0-welcome-c2.webp" width="1040" height="760" loading="lazy" alt="The first time you open Circuitville, it asks for your name."><span class="mark" style="left:71.63%;top:53.68%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:70.96%;top:66.05%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:42.31%;top:75.39%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The first time you open Circuitville, it asks for your name.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Type your name here</span></li><li data-n="2"><span class="num">2</span><span>Pick your colour</span></li><li data-n="3"><span class="num">3</span><span>Press <b>Start playing</b></span></li></ol></figure>
+<p>Then you see an empty workbench. It looks a bit like a cockpit, but every part has one simple job:</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Circuitville window, with a finished circuit loaded. Learn these names: the rest of the guide uses them."><img src="img/C1.webp" width="1920" height="1200" loading="lazy" alt="The Circuitville window, with a finished circuit loaded. Learn these names: the rest of the guide uses them."><span class="mark" style="left:3.12%;top:1.92%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:12.40%;top:7.08%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:18.59%;top:7.08%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:7.81%;top:46.67%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:36.46%;top:37.50%" data-n="5" aria-hidden="true">5</span><span class="mark" style="left:24.22%;top:13.92%" data-n="6" aria-hidden="true">6</span><span class="mark" style="left:84.90%;top:13.42%" data-n="7" aria-hidden="true">7</span><span class="mark" style="left:19.27%;top:79.08%" data-n="8" aria-hidden="true">8</span><span class="mark" style="left:94.27%;top:7.08%" data-n="9" aria-hidden="true">9</span><span class="mark" style="left:57.29%;top:98.58%" data-n="10" aria-hidden="true">10</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The Circuitville window, with a finished circuit loaded. Learn these names: the rest of the guide uses them.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span><b>Menu bar</b>: File, Edit, View, Simulation, Help. Everything lives somewhere in here.</span></li><li data-n="2"><span class="num">2</span><span><b>Projects</b>: 95 guided projects with step-by-step lessons.</span></li><li data-n="3"><span class="num">3</span><span><b>Quest</b>: the game! Levels, stars and trophies.</span></li><li data-n="4"><span class="num">4</span><span><b>Parts</b> list: every part you can use. Drag them onto the canvas.</span></li><li data-n="5"><span class="num">5</span><span><b>Canvas</b>: your workbench. Circuits are built here.</span></li><li data-n="6"><span class="num">6</span><span><b>Circuit / Breadboard</b>: two ways of looking at the same circuit.</span></li><li data-n="7"><span class="num">7</span><span><b>Side panel</b>: Inspector (details of a part), Lesson, Docs and the Assistant.</span></li><li data-n="8"><span class="num">8</span><span><b>Bottom panel</b>: your code (main.py), the Console, Problems, pins and the Scope.</span></li><li data-n="9"><span class="num">9</span><span><b>Problem light</b>: green means no problems found.</span></li><li data-n="10"><span class="num">10</span><span><b>Status bar</b>: is the simulation running? How many parts? How far zoomed in?</span></li></ol></figure>
+
+<aside class="box brain"><div class="box-h"><span class="ic" aria-hidden="true">🧠</span>Don't memorise this picture</div><div class="box-b">You don't need to remember all ten names now. Come back to this page whenever you are lost. After two or three missions, you will know them without trying.</div></aside>
+
+<h3>Moving around the canvas</h3>
+<table class="moves">
+<tr><th>To do this…</th><th>…do this</th></tr>
+<tr><td>Move the view (pan)</td><td>Drag the empty dark background</td></tr>
+<tr><td>Zoom in and out</td><td>Scroll the mouse wheel, or use the <kbd>−</kbd> and <kbd>+</kbd> buttons in the corner</td></tr>
+<tr><td>See the whole circuit</td><td>Press <kbd>F</kbd> (for "fit")</td></tr>
+<tr><td>Look at one part</td><td>Click it: its details appear in the <b>Inspector</b></td></tr>
+<tr><td>Undo a mistake</td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> (or the ↶ button). Undo is your best friend!</td></tr>
+</table>
+<div class="quiz" id="q-tour"><div class="quiz-h">Quick check</div><p class="q">You want to see the details of a resistor (like how many ohms it has). Where do you look?</p><div class="opts"><button class="opt" data-ok="0">The Console</button><button class="opt" data-ok="1">The Inspector, after clicking the resistor</button><button class="opt" data-ok="0">The Quest map</button></div><p class="why" hidden>Click any part on the canvas and the <b>Inspector</b> shows its live numbers and settings.</p></div>
+
+<footer class="m-foot"><div class="foot-row"><button class="done-btn" data-mission="tour"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#spark">Next: Mission 2 · ⚡ First Spark: Build a Circuit →</a></div></footer>
+</section><section class="mission" id="spark" data-mission="spark">
+<header class="m-head"><div class="m-num">Mission 2</div><h2><span aria-hidden="true">⚡</span> First Spark: Build a Circuit</h2>
+<div class="m-meta"><span>⏱ about 12 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>Placing parts and drawing wires</li><li>Why electricity needs a complete <b>loop</b></li><li>Why every LED needs a resistor</li></ul></div></header>
+
+<p class="lead">Time to build! You'll make the first piece of the Night Owl: <b>a light</b>.</p>
+<aside class="box story"><div class="box-h"><span class="ic" aria-hidden="true">🦉</span>Alex's first step</div><div class="box-b">Before Alex can catch a snack thief, Alex needs a warning light that works. Let's start with the simplest circuit in the world: a battery, a resistor and an LED.</div></aside>
+<p>Open the Quest: click <b>Quest</b> in the toolbar, choose the world <b>Spark Valley</b>, then level 1, <b>Light the LED</b>. Click <b>Play this level</b>.</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Level 1: Light the LED. The level card tells you exactly what to do."><img src="img/B0.webp" width="1920" height="1200" loading="lazy" alt="Level 1: Light the LED. The level card tells you exactly what to do."><span class="mark" style="left:28.39%;top:24.17%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:17.81%;top:35.83%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:17.81%;top:50.83%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:14.06%;top:37.50%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:30.73%;top:59.58%" data-n="5" aria-hidden="true">5</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Level 1: Light the LED. The level card tells you exactly what to do.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The level's <b>mission</b></span></li><li data-n="2"><span class="num">2</span><span><b>Goals</b>: they tick themselves when you reach them</span></li><li data-n="3"><span class="num">3</span><span><b>Bonus stars</b> for extra care</span></li><li data-n="4"><span class="num">4</span><span>Only the parts you need are in the list</span></li><li data-n="5"><span class="num">5</span><span>Stuck? The first <b>hint</b> is free</span></li></ol></figure>
+
+<h3>Meet your three parts</h3>
+<div class="parts3">
+ <div class="part"><div class="pic">🔋</div><b>Battery</b><p>Pushes electricity round the circuit. It has two ends: <b>+</b> (plus) and <b>−</b> (minus).</p></div>
+ <div class="part"><div class="pic">〰️</div><b>Resistor</b><p>Holds the electricity back, so not too much flows. It protects the LED.</p></div>
+ <div class="part"><div class="pic">💡</div><b>LED</b><p>A small, bright, long-lasting light. <b>LED</b> stands for <i>Light-Emitting Diode</i>. It only works one way round (more in Mission 4).</p></div>
+</div>
+<p>In Circuitville, parts are drawn as <b>symbols</b>: simple pictures that engineers all over the world use. You'll find these three in the <b>Parts</b> list on the left.</p>
+<h3>Step 1: Put the parts on the canvas</h3>
+<ol class="steps"><li>Find <b>Battery / DC supply</b> in the Parts list.</li><li><b>Press and hold</b> the mouse button on it, <b>drag</b> it onto the dark canvas, and let go.</li><li>Do the same with the <b>LED</b> and the <b>Resistor</b>.</li></ol>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Three parts, no wires yet. Circuitville already notices: the warning says the battery&#x27;s + is waiting for a wire."><img src="img/B2.webp" width="1920" height="1200" loading="lazy" alt="Three parts, no wires yet. Circuitville already notices: the warning says the battery&#x27;s + is waiting for a wire."><span class="mark" style="left:57.29%;top:25.00%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:52.24%;top:62.83%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:64.84%;top:62.83%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:84.38%;top:57.50%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:23.96%;top:87.50%" data-n="5" aria-hidden="true">5</span><span class="mark" style="left:94.79%;top:7.08%" data-n="6" aria-hidden="true">6</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Three parts, no wires yet. Circuitville already notices: the warning says the battery's <b>+</b> is <i>waiting for a wire</i>.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Battery (9 volts)</span></li><li data-n="2"><span class="num">2</span><span>LED</span></li><li data-n="3"><span class="num">3</span><span>Resistor (330 Ω)</span></li><li data-n="4"><span class="num">4</span><span>Click a part to change it. Here: the resistor's value</span></li><li data-n="5"><span class="num">5</span><span>Not an error, just a reminder: <i>this part still needs a wire</i></span></li><li data-n="6"><span class="num">6</span><span>The problem light turned yellow</span></li></ol></figure>
+
+<h3>Step 2: Draw the wires</h3>
+<p>Every part has little round <b>dots</b> at its ends. Those are its connection points (engineers call them <b>ports</b>).
+To make a wire: <b>press on one dot, drag to another dot, let go</b>.</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Drawing a wire: press on the battery&#x27;s + dot and drag towards the LED."><img src="img/B3-c6.webp" width="480" height="660" loading="lazy" alt="Drawing a wire: press on the battery&#x27;s + dot and drag towards the LED."><span class="mark" style="left:36.25%;top:15.76%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:19.79%;top:75.76%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Drawing a wire: press on the battery's <b>+</b> dot and drag towards the LED.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Start on the <b>+</b> dot of the battery</span></li><li data-n="2"><span class="num">2</span><span>Drag the wire to the LED's left dot, then let go</span></li></ol></figure>
+<ol class="steps"><li>Battery <b>+</b> (left dot) → LED left dot</li><li>LED right dot → resistor left dot</li><li>Resistor right dot → battery <b>−</b> (right dot)</li></ol>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: electricity needs a loop</div><div class="box-b"><p>Current flows <b>out</b> of the battery's <b>+</b>, through every part, and <b>back</b> into the <b>−</b>. Like a race track, it must be a complete circle. One gap anywhere and <i>nothing</i> flows. That's why a switch works: it simply makes a gap.</p></div></aside>
+
+<h3>Step 3: Celebrate!</h3>
+<p>When the loop is closed, the LED lights up and every goal ticks. Circuitville throws you a little party:</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Three stars! The card repeats the one thing to remember, and you earn XP."><img src="img/B5-c7.webp" width="800" height="720" loading="lazy" alt="Three stars! The card repeats the one thing to remember, and you earn XP."><span class="mark" style="left:16.25%;top:31.94%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:4.75%;top:57.64%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:4.50%;top:71.81%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:30.63%;top:84.03%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:55.50%;top:93.06%" data-n="5" aria-hidden="true">5</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Three stars! The card repeats the one thing to remember, and you earn XP.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Your stars</span></li><li data-n="2"><span class="num">2</span><span>Every goal you reached</span></li><li data-n="3"><span class="num">3</span><span>The lesson in one sentence</span></li><li data-n="4"><span class="num">4</span><span><b>Quick check</b>: one question, more XP</span></li><li data-n="5"><span class="num">5</span><span>On to the next level</span></li></ol></figure>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Quick check asks one question."><img src="img/B6-c8.webp" width="760" height="420" loading="lazy" alt="The Quick check asks one question."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The Quick check asks one question.</figcaption></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Pick an answer. If it&#x27;s wrong, no problem: try again!"><img src="img/B7-c9.webp" width="760" height="420" loading="lazy" alt="Pick an answer. If it&#x27;s wrong, no problem: try again!"><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Pick an answer. If it's wrong, no problem: try again!</figcaption></figure></div>
+<aside class="box brain"><div class="box-h"><span class="ic" aria-hidden="true">🧠</span>Why a quiz after you already won?</div><div class="box-b">Pulling an answer <i>out</i> of your memory makes it stick much better than reading it again. Scientists call this <b>retrieval practice</b>. It is the single best study trick there is, and it works for every school subject.</div></aside>
+<aside class="box uhoh"><div class="box-h"><span class="ic" aria-hidden="true">🛟</span>Uh-oh? The LED doesn't light</div><div class="box-b"><ul>
+<li><b>Look at the Problems tab</b> at the bottom. It always says what's wrong in plain words.</li>
+<li>Is every dot connected? A wire must end exactly on a dot. Zoom in (<kbd>+</kbd>) to check.</li>
+<li>Is the LED the right way round? An LED is a one-way street (Mission 4 has more).</li>
+<li>Made a mess? Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo, or click ↺ on the level card to start over.</li></ul></div></aside>
+<div class="quiz" id="q-loop"><div class="quiz-h">Quick check</div><p class="q">You built the circuit, but one wire ends a tiny bit away from the LED's dot. What happens?</p><div class="opts"><button class="opt" data-ok="0">The LED glows a bit dimmer</button><button class="opt" data-ok="1">Nothing: the loop is broken, so no current flows</button><button class="opt" data-ok="0">The battery overheats</button></div><p class="why" hidden>A wire that isn't connected is a gap in the loop. No complete loop, no current, no light.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">💡</div><div><b>Mission complete!</b><br>You built your first circuit. The Night Owl has its <b>light</b>!</div></div><div class="foot-row"><button class="done-btn" data-mission="spark"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#scientist">Next: Mission 3 · 🔬 Be a Scientist: Read the Live Values →</a></div></footer>
+</section><section class="mission" id="scientist" data-mission="scientist">
+<header class="m-head"><div class="m-num">Mission 3</div><h2><span aria-hidden="true">🔬</span> Be a Scientist: Read the Live Values</h2>
+<div class="m-meta"><span>⏱ about 12 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>Turning a switch on and off</li><li>Reading voltage (volts, V) and current (milliamps, mA)</li><li>Changing a part and seeing what happens</li></ul></div></header>
+
+<p class="lead">Circuitville doesn't just show <i>if</i> a light is on. It shows <i>how much</i> electricity flows, everywhere, all the time.
+That's a superpower real engineers would love to have.</p>
+<p>Open <b>Projects ▾</b> → <b>Basic Electronics</b> → <b>Your first circuit</b>. It's like your Quest circuit, plus a <b>switch</b>.</p>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Switch off: there&#x27;s a gap in the loop, so the LED is dark."><img src="img/m1-off-c10.webp" width="868" height="618" loading="lazy" alt="Switch off: there&#x27;s a gap in the loop, so the LED is dark."><span class="mark" style="left:70.05%;top:16.36%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:25.69%;top:68.09%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Switch <b>off</b>: there's a gap in the loop, so the LED is dark.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The switch is <b>off</b></span></li><li data-n="2"><span class="num">2</span><span>Dark LED</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Click the switch: on! The loop is closed and the LED glows."><img src="img/m1-on-c11.webp" width="868" height="618" loading="lazy" alt="Click the switch: on! The loop is closed and the LED glows."><span class="mark" style="left:70.05%;top:16.36%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:25.69%;top:68.09%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:19.75%;top:16.36%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Click the switch: <b>on</b>! The loop is closed and the LED glows.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Now <b>on</b></span></li><li data-n="2"><span class="num">2</span><span>Glowing LED</span></li><li data-n="3"><span class="num">3</span><span>Battery: 8.99 V and 14.8 mA</span></li></ol></figure></div>
+<aside class="box try"><div class="box-h"><span class="ic" aria-hidden="true">🧪</span>Try it!</div><div class="box-b">Click the switch symbol on the canvas a few times. Watch the moving dots on the wires: they show the current flowing, from <b>+</b> round to <b>−</b>. The bigger the current, the faster the dots.</div></aside>
+
+<h3>Hover to spy on a wire</h3>
+<p>Rest your mouse on any wire for a second. A little label pops up with the wire's <b>voltage</b> and <b>current</b>:</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Hovering over a wire: 8.99 V, and 14.75 mA flowing towards R1 (the resistor)."><img src="img/C2-c12.webp" width="1010" height="520" loading="lazy" alt="Hovering over a wire: 8.99 V, and 14.75 mA flowing towards R1 (the resistor)."><span class="mark" style="left:67.52%;top:51.92%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:67.92%;top:41.35%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Hovering over a wire: 8.99 V, and 14.75 mA flowing towards R1 (the resistor).</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Point at a wire…</span></li><li data-n="2"><span class="num">2</span><span>…and read its voltage and current</span></li></ol></figure>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: voltage and current</div><div class="box-b"><p><b>Voltage</b> (volts, <b>V</b>) is the <i>push</i>. <b>Current</b> (amps, <b>A</b>, or thousandths of an amp: <b>milliamps, mA</b>) is <i>how much flows</i>.</p><p>Think of a water slide: the height of the slide is the voltage, the amount of water rushing down is the current.</p></div></aside>
+
+<h3>The Inspector: a part's control panel</h3>
+<p>Click the <b>resistor</b>. The Inspector on the right shows its <b>live</b> numbers and lets you change it:</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Inspector for R1, the resistor."><img src="img/m1-insp-c13.webp" width="1366" height="688" loading="lazy" alt="The Inspector for R1, the resistor."><span class="mark" style="left:44.01%;top:67.72%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:68.29%;top:50.23%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:77.10%;top:90.20%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The Inspector for R1, the resistor.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The selected part has a green outline</span></li><li data-n="2"><span class="num">2</span><span><b>LIVE</b> numbers: current and voltage right now</span></li><li data-n="3"><span class="num">3</span><span><b>SETTINGS</b>: click another value to swap the resistor</span></li></ol></figure>
+<aside class="box predict"><div class="box-h"><span class="ic" aria-hidden="true">🔮</span>Predict first, then test</div><div class="box-b"><p>The resistor is 470 Ω (ohms, a measure of how hard it <i>resists</i> current). If you change it to <b>4.7 kΩ</b> (4700 Ω, ten times more), will the LED get brighter or dimmer? Will the current go up or down?</p><p>Write your guess down. <i>Then</i> click <b>4.7 kΩ</b> and look at the LED and the current. Were you right?</p></div></aside>
+
+<h3>Meters: measure like a pro</h3>
+<p>Real engineers measure with a <b>voltmeter</b> (volts) and an <b>ammeter</b> (current). Circuitville has both in the Parts list.
+Open the project <b>Measuring voltage</b>:</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Three voltmeters. Look at the numbers: 6.93 V + 2.06 V = 8.99 V, the same as the battery! The voltage is shared around the loop."><img src="img/m2-volts-c14.webp" width="868" height="670" loading="lazy" alt="Three voltmeters. Look at the numbers: 6.93 V + 2.06 V = 8.99 V, the same as the battery! The voltage is shared around the loop."><span class="mark" style="left:68.27%;top:21.05%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:22.33%;top:50.81%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:71.83%;top:78.52%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Three voltmeters. Look at the numbers: 6.93 V + 2.06 V = 8.99 V, the same as the battery! The voltage is <i>shared</i> around the loop.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Across the battery: 8.99 V</span></li><li data-n="2"><span class="num">2</span><span>Across the resistor: 6.93 V</span></li><li data-n="3"><span class="num">3</span><span>Across the LED: 2.06 V</span></li></ol></figure>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Measuring current: two ammeters in different places both read 14.75 mA. In a single loop, the current is the same everywhere."><img src="img/m2-amps-c15.webp" width="868" height="670" loading="lazy" alt="Measuring current: two ammeters in different places both read 14.75 mA. In a single loop, the current is the same everywhere."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Measuring current: two ammeters in different places both read 14.75 mA. In a single loop, the current is the same everywhere.</figcaption></figure>
+<div class="quiz" id="q-volts"><div class="quiz-h">Quick check</div><p class="q">A loop has a 9 V battery. The resistor takes 7 V. How much voltage is left for the LED?</p><div class="opts"><button class="opt" data-ok="0">9 V</button><button class="opt" data-ok="1">2 V</button><button class="opt" data-ok="0">16 V</button></div><p class="why" hidden>The voltages around a loop add up to the battery's voltage: 7 V + 2 V = 9 V.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🔬</div><div><b>Mission complete!</b><br>You can measure volts and milliamps. You think like an engineer now.</div></div><div class="foot-row"><button class="done-btn" data-mission="scientist"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#detective">Next: Mission 4 · 🕵️ Detective Mode: Mistakes Are Clues →</a></div></footer>
+</section><section class="mission" id="detective" data-mission="detective">
+<header class="m-head"><div class="m-num">Mission 4</div><h2><span aria-hidden="true">🕵️</span> Detective Mode: Mistakes Are Clues</h2>
+<div class="m-meta"><span>⏱ about 12 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>How Circuitville finds problems for you</li><li>The three most common circuit mistakes</li><li>Fixing things with one click, then understanding why</li></ul></div></header>
+
+<p class="lead">Every engineer in the world makes mistakes. Good engineers are just good at <b>finding</b> them. Let's train your detective skills.</p>
+<aside class="box brain"><div class="box-h"><span class="ic" aria-hidden="true">🧠</span>A secret about mistakes</div><div class="box-b">When you get something wrong and then figure out why, your brain learns it <i>more</i> strongly than if you had got it right the first time. So a broken circuit isn't a failure. It's a lesson about to happen.</div></aside>
+
+<h3>Case 1: The backwards LED</h3>
+<p>In the Quest, open <b>Spark Valley</b> → level 3, <b>Backwards!</b> The LED won't light. Why?</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Problems tab explains the mystery, and even offers to fix it."><img src="img/m2-backwards.webp" width="1650" height="1050" loading="lazy" alt="The Problems tab explains the mystery, and even offers to fix it."><span class="mark" style="left:58.54%;top:41.41%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.08%;top:86.10%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:2.08%;top:91.18%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:93.23%;top:7.86%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The Problems tab explains the mystery, and even offers to fix it.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The circuit: looks fine… but the LED is the wrong way round</span></li><li data-n="2"><span class="num">2</span><span>The explanation, in plain words</span></li><li data-n="3"><span class="num">3</span><span>One-click fix: <b>Flip the LED</b></span></li><li data-n="4"><span class="num">4</span><span>The problem light: 1 warning</span></li></ol></figure>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: an LED is a one-way street</div><div class="box-b">LED stands for <b>Light-Emitting Diode</b>. A diode only lets current go <b>one way</b>: in at the long leg (the <b>anode</b>, +) and out at the flat side (the <b>cathode</b>, −). In Circuitville's picture, the triangle points the way current flows.</div></aside>
+
+<h3>Case 2: The short circuit</h3>
+<p>Spark Valley → level 7, <b>Short circuit hunt</b>. Here the LED is dark <i>and</i> the battery is in danger:</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: A red error! A wire connects the battery&#x27;s + straight to its −, with nothing in between."><img src="img/m2-short.webp" width="1650" height="1050" loading="lazy" alt="A red error! A wire connects the battery&#x27;s + straight to its −, with nothing in between."><span class="mark" style="left:58.13%;top:41.58%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.08%;top:86.76%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:17.19%;top:93.14%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:93.23%;top:7.86%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>A red error! A wire connects the battery's + straight to its −, with nothing in between.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The sneaky wire</span></li><li data-n="2"><span class="num">2</span><span>Red means <b>error</b>: something would be damaged in real life</span></li><li data-n="3"><span class="num">3</span><span><b>Show me</b> highlights the culprit; <b>Learn why</b> explains it</span></li><li data-n="4"><span class="num">4</span><span>2 errors</span></li></ol></figure>
+<aside class="box real"><div class="box-h"><span class="ic" aria-hidden="true">🔧</span>Why this matters in real life</div><div class="box-b">A short circuit lets a huge current flow (here 18 000 mA!). A real battery would get very hot, and could even burst. That is why Circuitville marks it in red, and why you should never connect a battery's two ends with just a wire.</div></aside>
+
+<h3>Your detective toolkit</h3>
+<table class="moves">
+<tr><th>Colour</th><th>Means</th><th>What to do</th></tr>
+<tr><td><span class="pill ok">green ✓</span></td><td>No problems</td><td>Carry on!</td></tr>
+<tr><td><span class="pill warn">yellow ⚠</span></td><td>Warning: it won't work as you want, or a wire is missing</td><td>Read it, then fix it or ignore it on purpose</td></tr>
+<tr><td><span class="pill err">red ✖</span></td><td>Error: in real life, something would be damaged</td><td>Fix it before anything else</td></tr>
+</table>
+<p>You can also <b>right-click</b> any part or wire for a menu of things to do with it:</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Right-click a part: cut, copy, duplicate, mirror (flip) or delete it."><img src="img/C3-c18.webp" width="1010" height="720" loading="lazy" alt="Right-click a part: cut, copy, duplicate, mirror (flip) or delete it."><span class="mark" style="left:55.25%;top:55.56%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:76.24%;top:80.56%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Right-click a part: cut, copy, duplicate, mirror (flip) or delete it.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Right-click the part…</span></li><li data-n="2"><span class="num">2</span><span>…and pick an action</span></li></ol></figure>
+<aside class="box try"><div class="box-h"><span class="ic" aria-hidden="true">🧪</span>Try it: be the villain</div><div class="box-b">Open any working circuit and <b>break it on purpose</b>: delete the resistor, flip the LED, add a wire from + to −. Watch what Circuitville says each time. Then press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo. The Quest world <b>Debug Dungeon</b> has six broken circuits for you to fix, too.</div></aside>
+<div class="quiz" id="q-red"><div class="quiz-h">Quick check</div><p class="q">The problem light shows a red ✖. What should you do first?</p><div class="opts"><button class="opt" data-ok="0">Ignore it, red is just a colour</button><button class="opt" data-ok="1">Read the Problems tab and fix it: in real life, something would get damaged</button><button class="opt" data-ok="0">Restart the computer</button></div><p class="why" hidden>Red means <b>error</b>: something would be damaged in a real circuit. Read the Problems tab: it says what is wrong and often offers a fix.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🕵️</div><div><b>Mission complete!</b><br>Mistakes don't scare you any more. You read the clues and fix them.</div></div><div class="foot-row"><button class="done-btn" data-mission="detective"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#pi">Next: Mission 5 · 🧠 Meet the Raspberry Pi →</a></div></footer>
+</section><section class="mission" id="pi" data-mission="pi">
+<header class="m-head"><div class="m-num">Mission 5</div><h2><span aria-hidden="true">🧠</span> Meet the Raspberry Pi</h2>
+<div class="m-meta"><span>⏱ about 12 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>What a Raspberry Pi is, and why people love it</li><li>The three kinds of pins: power, ground and GPIO</li><li>How a GPIO pin can light an LED</li></ul></div></header>
+
+<p class="lead">So far your circuits only did one thing: light up. Now we add a <b>brain</b> that can decide <i>when</i> to light up. The brain is a small computer called a <b>Raspberry Pi</b>.</p>
+<aside class="box story"><div class="box-h"><span class="ic" aria-hidden="true">🦉</span>Why the Night Owl needs a brain</div><div class="box-b">A battery and a switch can turn a light on. But Alex wants the light to <i>flash</i> only when <i>somebody moves</i>, and only <i>when the guardian is switched on</i>. Decisions like that need a computer and a program.</div></aside>
+
+<h3>What is a Raspberry Pi?</h3>
+<p>A Raspberry Pi is a <b>real computer</b>, just a very small and cheap one. It was made by a charity in the UK to help young people
+learn about computers. Plug in a screen, a keyboard and a mouse, and you can browse the web, write programs or play games on it,
+like on any other computer.</p>
+<figure class="drawing"><svg viewBox="0 0 860 480" role="img" aria-label="Drawing of a Raspberry Pi board from above, with its parts labelled">
+<defs><pattern id="pcb" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7h14M7 0v14" stroke="#ffffff" stroke-opacity=".06"/></pattern></defs>
+<rect x="150" y="60" width="500" height="330" rx="20" fill="#1c8a52"/><rect x="150" y="60" width="500" height="330" rx="20" fill="url(#pcb)"/>
+<g fill="#e9d9a6" stroke="#0e5c35" stroke-width="2"><circle cx="172" cy="82" r="9"/><circle cx="628" cy="82" r="9"/><circle cx="172" cy="368" r="9"/><circle cx="628" cy="368" r="9"/></g>
+<rect x="196" y="70" width="410" height="42" rx="4" fill="#1b1b1b"/>
+<g fill="#f4c542"><rect x="204" y="76" width="10" height="10" rx="2"/><rect x="204" y="94" width="10" height="10" rx="2"/><rect x="224" y="76" width="10" height="10" rx="2"/><rect x="224" y="94" width="10" height="10" rx="2"/><rect x="244" y="76" width="10" height="10" rx="2"/><rect x="244" y="94" width="10" height="10" rx="2"/><rect x="264" y="76" width="10" height="10" rx="2"/><rect x="264" y="94" width="10" height="10" rx="2"/><rect x="284" y="76" width="10" height="10" rx="2"/><rect x="284" y="94" width="10" height="10" rx="2"/><rect x="304" y="76" width="10" height="10" rx="2"/><rect x="304" y="94" width="10" height="10" rx="2"/><rect x="324" y="76" width="10" height="10" rx="2"/><rect x="324" y="94" width="10" height="10" rx="2"/><rect x="344" y="76" width="10" height="10" rx="2"/><rect x="344" y="94" width="10" height="10" rx="2"/><rect x="364" y="76" width="10" height="10" rx="2"/><rect x="364" y="94" width="10" height="10" rx="2"/><rect x="384" y="76" width="10" height="10" rx="2"/><rect x="384" y="94" width="10" height="10" rx="2"/><rect x="404" y="76" width="10" height="10" rx="2"/><rect x="404" y="94" width="10" height="10" rx="2"/><rect x="424" y="76" width="10" height="10" rx="2"/><rect x="424" y="94" width="10" height="10" rx="2"/><rect x="444" y="76" width="10" height="10" rx="2"/><rect x="444" y="94" width="10" height="10" rx="2"/><rect x="464" y="76" width="10" height="10" rx="2"/><rect x="464" y="94" width="10" height="10" rx="2"/><rect x="484" y="76" width="10" height="10" rx="2"/><rect x="484" y="94" width="10" height="10" rx="2"/><rect x="504" y="76" width="10" height="10" rx="2"/><rect x="504" y="94" width="10" height="10" rx="2"/><rect x="524" y="76" width="10" height="10" rx="2"/><rect x="524" y="94" width="10" height="10" rx="2"/><rect x="544" y="76" width="10" height="10" rx="2"/><rect x="544" y="94" width="10" height="10" rx="2"/><rect x="564" y="76" width="10" height="10" rx="2"/><rect x="564" y="94" width="10" height="10" rx="2"/><rect x="584" y="76" width="10" height="10" rx="2"/><rect x="584" y="94" width="10" height="10" rx="2"/></g>
+<rect x="250" y="175" width="110" height="110" rx="6" fill="#b9bec7" stroke="#8a919c" stroke-width="3"/><text x="305" y="236" text-anchor="middle" class="chip">CPU</text>
+<rect x="385" y="185" width="70" height="90" rx="4" fill="#2a2a2a"/><text x="420" y="236" text-anchor="middle" class="chip light">RAM</text>
+<g fill="#c9ced6" stroke="#7b818b" stroke-width="2"><rect x="590" y="130" width="100" height="74" rx="4"/><rect x="590" y="214" width="100" height="74" rx="4"/><rect x="590" y="298" width="100" height="74" rx="4"/></g>
+<g fill="#c9ced6" stroke="#7b818b" stroke-width="2"><rect x="200" y="372" width="44" height="32" rx="6"/><rect x="275" y="374" width="38" height="26" rx="5"/><rect x="335" y="374" width="38" height="26" rx="5"/></g>
+<rect x="125" y="190" width="30" height="70" rx="5" fill="none" stroke="#e9d9a6" stroke-width="3" stroke-dasharray="7 5"/>
+<g class="lbl">
+<path d="M400 70 L400 34" class="ld hot"/><text x="400" y="24" text-anchor="middle" class="hot">40 metal pins: the GPIO header (the special part!)</text>
+<path d="M690 167 L722 167" class="ld"/><text x="728" y="162">USB ports</text><text x="728" y="181" class="sm">keyboard, mouse</text>
+<path d="M690 335 L722 335" class="ld"/><text x="728" y="330">Network</text><text x="728" y="349" class="sm">internet cable</text>
+<path d="M222 404 L222 432" class="ld"/><text x="222" y="452" text-anchor="middle">Power in</text>
+<path d="M324 400 L324 432" class="ld"/><text x="330" y="452" text-anchor="start">Screen (HDMI)</text>
+<path d="M125 225 L102 225" class="ld"/><text x="96" y="214" text-anchor="end">memory</text><text x="96" y="233" text-anchor="end">card</text><text x="96" y="252" text-anchor="end" class="sm">(underneath)</text>
+</g>
+<text x="305" y="306" text-anchor="middle" class="inlbl">the brain chip</text>
+</svg><figcaption>A Raspberry Pi seen from above (drawn simply). The real thing is about the size of a bank card: 8.5 × 5.6 cm.</figcaption></figure>
+<p>So what makes it special? Look at the top edge: <b>a row of 40 metal pins</b>. Your laptop doesn't have those. Wires from lights,
+buttons, motors and sensors connect to these pins, and that's how the Pi <b>talks to electronics</b>. People use Raspberry Pis to build
+robots, weather stations, plant-watering machines, game consoles and, yes, intruder alarms.</p>
+<aside class="box real"><div class="box-h"><span class="ic" aria-hidden="true">🔧</span>Real Pi or pretend Pi?</div><div class="box-b">In Circuitville, the Raspberry Pi is a pretend one, drawn on the screen. But it behaves like the real one, and the code you write here would also work on a real Pi.</div></aside>
+
+<h3>The pins in Circuitville</h3>
+<p>Open <b>Projects ▾</b> → <b>Starter Kit</b> → <b>Blink an LED</b> (or click the green <b>Blink an LED →</b> button on an empty canvas).
+The big green board is the Pi's row of 40 pins, drawn large so you can read the labels. Each coloured label is the <b>name</b> of one pin:</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Pi&#x27;s 40 pins, as Circuitville draws them. The colours tell you what kind of pin each one is."><img src="img/m3-wiring-c19.webp" width="687" height="516" loading="lazy" alt="The Pi&#x27;s 40 pins, as Circuitville draws them. The colours tell you what kind of pin each one is."><span class="mark" style="left:53.98%;top:15.17%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:95.76%;top:18.33%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:53.23%;top:28.99%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:53.23%;top:37.65%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:69.74%;top:38.65%" data-n="5" aria-hidden="true">5</span><span class="mark" style="left:33.96%;top:39.82%" data-n="6" aria-hidden="true">6</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The Pi's 40 pins, as Circuitville draws them. The colours tell you what kind of pin each one is.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span><b>3V3</b> (orange): power, always 3.3 volts</span></li><li data-n="2"><span class="num">2</span><span><b>5V</b> (red): power, always 5 volts</span></li><li data-n="3"><span class="num">3</span><span><b>GND</b> (black): ground, always 0 volts</span></li><li data-n="4"><span class="num">4</span><span><b>GPIO17</b>: a pin your code can switch</span></li><li data-n="5"><span class="num">5</span><span>Every pin also has a seat number (this one is 11). Code uses the name: 17.</span></li><li data-n="6"><span class="num">6</span><span>The LED and resistor are wired to GPIO17 and GND</span></li></ol></figure>
+<div class="pin-kinds">
+ <div class="pk power"><div class="pk-tag">3V3 · 5V</div><b>Power pins</b><p>Always on. Like the <b>+</b> end of a battery that never runs out.</p></div>
+ <div class="pk ground"><div class="pk-tag">GND</div><b>Ground pins</b><p>Always 0 volts. Like the <b>−</b> end of a battery: current comes <i>home</i> here.</p></div>
+ <div class="pk gpio"><div class="pk-tag">GPIO2 … GPIO27</div><b>GPIO pins</b><p>The clever ones. <b>Your code</b> decides what each one does.</p></div>
+</div>
+
+<h3>What does GPIO mean?</h3>
+<p>GPIO is short for <b>General Purpose Input / Output</b>. That's a mouthful, so let's take it one piece at a time:</p>
+<table class="moves decode">
+<tr><td><b>General Purpose</b></td><td>The pin has no fixed job. You choose its job in your program. Today it lights an LED; tomorrow it could read a button.</td></tr>
+<tr><td><b>Output</b></td><td>The pin <b>does</b> something: it switches itself on (3.3 volts) or off (0 volts). Use this for LEDs, buzzers and motors.</td></tr>
+<tr><td><b>Input</b></td><td>The pin <b>listens</b>: the Pi feels whether something is holding the pin at 3.3 volts or at 0 volts. Use this for buttons and sensors.</td></tr>
+</table>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: an output pin is a battery your code can switch on and off</div><div class="box-b"><p>Remember Mission 2? The battery pushed current round a loop: out of <b>+</b>, through the resistor and the LED, and back into <b>−</b>.</p>
+<p>A GPIO output pin does the same job as the battery's <b>+</b>, with one difference: <b>your code holds the switch</b>.</p>
+<ul><li>Code says <b>on</b> → the pin becomes 3.3 volts (engineers say <b>HIGH</b>) → current flows round the loop → the LED lights.</li>
+<li>Code says <b>off</b> → the pin becomes 0 volts (<b>LOW</b>) → no push, no current → the LED is dark.</li></ul>
+<p>And the GND pin? That's the battery's <b>−</b>: where the current comes home.</p></div></aside>
+<p>Here is that loop in the Blink project, while the LED is on. Follow the numbers with your finger:</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The loop: out of GPIO17, through the resistor and the LED, home to GND."><img src="img/m3-run-on-c20.webp" width="687" height="516" loading="lazy" alt="The loop: out of GPIO17, through the resistor and the LED, home to GND."><span class="mark" style="left:54.60%;top:35.15%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:33.96%;top:39.82%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:13.07%;top:35.32%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:54.60%;top:30.82%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The loop: out of GPIO17, through the resistor and the LED, home to GND.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Out of <b>GPIO17</b> (3.3 V, because the code said <i>on</i>)</span></li><li data-n="2"><span class="num">2</span><span>Through the <b>resistor</b></span></li><li data-n="3"><span class="num">3</span><span>Through the <b>LED</b>: it lights!</span></li><li data-n="4"><span class="num">4</span><span>Home to <b>GND</b> (0 V)</span></li></ol></figure>
+<p>Inputs work the other way round: something outside changes the pin, and the Pi notices.</p>
+<div class="chain" aria-label="Output and input, step by step">
+ <div class="chain-row"><span class="chain-h out">OUTPUT</span><span class="cbox">your code says <i>on</i></span><span class="arr">→</span><span class="cbox">GPIO17 switches to 3.3 V</span><span class="arr">→</span><span class="cbox">current flows round the loop</span><span class="arr">→</span><span class="cbox">💡 the LED lights</span></div>
+ <div class="chain-row"><span class="chain-h in">INPUT</span><span class="cbox">you press a button</span><span class="arr">→</span><span class="cbox">the button joins GPIO2 to GND (0 V)</span><span class="arr">→</span><span class="cbox">the Pi feels the change</span><span class="arr">→</span><span class="cbox">🔔 your code hears <i>pressed!</i></span></div>
+</div>
+<p>You'll use an output in the next mission and an input in Mission 7.</p>
+<aside class="box predict"><div class="box-h"><span class="ic" aria-hidden="true">🔮</span>Predict first</div><div class="box-b">Imagine the LED's wire went to a <b>3V3</b> pin instead of GPIO17. Could your code switch the LED off? Think about it, then check the pin cards above. <details><summary>Show the answer</summary>No! A power pin is <i>always</i> on. Only GPIO pins can be switched by code.</details></div></aside>
+<div class="quiz" id="q-gnd"><div class="quiz-h">Quick check</div><p class="q">Which pin is like the <b>−</b> end of a battery, where the current comes home?</p><div class="opts"><button class="opt" data-ok="0">3V3</button><button class="opt" data-ok="1">GND</button><button class="opt" data-ok="0">GPIO17</button></div><p class="why" hidden><b>GND</b> (ground) is always 0 volts: every loop ends there, just like the battery's − end.</p></div>
+<div class="quiz" id="q-gpio-word"><div class="quiz-h">Quick check</div><p class="q">A GPIO pin is set up as an <b>output</b>. What can it do?</p><div class="opts"><button class="opt" data-ok="1">Switch itself on (3.3 V) or off (0 V), when the code says so</button><button class="opt" data-ok="0">Measure the temperature</button><button class="opt" data-ok="0">Nothing: only power pins can light an LED</button></div><p class="why" hidden>An output pin switches between HIGH (3.3 V) and LOW (0 V) when your code tells it to.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🧠</div><div><b>Mission complete!</b><br>The Night Owl has a <b>brain</b>, and you know how it talks to electronics.</div></div><div class="foot-row"><button class="done-btn" data-mission="pi"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#code">Next: Mission 6 · 🐍 Talk to the Pi: Your First Program →</a></div></footer>
+</section><section class="mission" id="code" data-mission="code">
+<header class="m-head"><div class="m-num">Mission 6</div><h2><span aria-hidden="true">🐍</span> Talk to the Pi: Your First Program</h2>
+<div class="m-meta"><span>⏱ about 15 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>What a program is, and what Python is</li><li>How to read Python: a code decoder</li><li>Your first program: a blinking light</li></ul></div></header>
+
+<p class="lead">The Pi is ready. But a computer never does anything by itself: it needs <b>instructions</b>. Let's write some.</p>
+<h3>What is a program?</h3>
+<p>A <b>program</b> is a list of instructions for a computer, like a recipe. The computer follows them <b>in order, from top to bottom</b>,
+<b>exactly</b> as they are written, and very fast.</p>
+<aside class="box story"><div class="box-h"><span class="ic" aria-hidden="true">🦉</span>The sandwich robot</div><div class="box-b">Alex once tried to program a sandwich robot (a little brother in a cardboard box). Instruction 1: <i>Put the peanut butter on the bread.</i> The robot put the whole jar on the bread. Computers are like that: they do exactly what you say, not what you mean. That's why programs have to be precise.</div></aside>
+<h3>What is Python?</h3>
+<p>Computers don't understand English. Programmers write instructions in a <b>programming language</b>: a set of words and symbols that both
+people and computers can read. <b>Python</b> is one of the most popular programming languages in the world. Beginners like it because it
+reads almost like English, and professionals use it for websites, science and robots. (It's named after a comedy show, not the snake!)</p>
+<p>In Circuitville, your Python program lives in the <b>main.py</b> tab at the bottom of the window (<code>.py</code> means "a Python file").
+When you press <b>▶ Run</b>, Circuitville runs it on the pretend Pi.</p>
+
+<h3>Your code decoder</h3>
+<p>Python uses a few symbols that look strange at first. Here's what they mean. Come back to this table whenever code looks confusing:</p>
+<table class="moves decoder">
+<tr><th>You see</th><th>It means</th><th>Example</th></tr>
+<tr><td><code>#</code></td><td>A <b>comment</b>: a note for humans. Python ignores everything after <code>#</code> on that line.</td><td><code># wait one second</code></td></tr>
+<tr><td><code>from … import …</code></td><td>Take a ready-made tool out of a <b>library</b> (a toolbox someone else wrote for you).</td><td><code>from gpiozero import LED</code></td></tr>
+<tr><td><code>name = thing</code></td><td>Give a thing a <b>name</b>, so you can talk about it later. (Programmers call the name a <b>variable</b>.)</td><td><code>led = LED(17)</code> means "the LED on GPIO17; let's call it <i>led</i>"</td></tr>
+<tr><td><code>( )</code></td><td>Brackets after a word mean <b>do it now</b>. Anything inside gives extra details.</td><td><code>sleep(1)</code> means "wait, for 1 second"</td></tr>
+<tr><td><code>.</code></td><td>The dot means <b>belonging to</b>. Read it as <i>'s</i>.</td><td><code>led.on()</code> means "led's <i>on</i> action: do it now"</td></tr>
+<tr><td><code>while True:</code></td><td>Repeat the lines below it <b>forever</b>.</td><td>a light that blinks forever</td></tr>
+<tr><td>pushed-in lines</td><td>Lines pushed in by 4 spaces (<b>indented</b>) <b>belong to</b> the line with the <code>:</code> above them.</td><td>the four lines inside the loop</td></tr>
+</table>
+<aside class="box tip"><div class="box-h"><span class="ic" aria-hidden="true">🎯</span>Capitals and spelling matter</div><div class="box-b"><code>LED</code> and <code>led</code> are different names to Python, and <code>True</code> must start with a capital T. Computers are fussy readers (remember the sandwich robot).</div></aside>
+
+<h3>The blink program</h3>
+<p>Click the <b>main.py</b> tab at the bottom of Circuitville. Here's the program, with every line explained. Use the decoder to check each one:</p>
+<div class="code"><table><tr class="has"><td class="ln">1</td><td class="src"><code><span class="kw">from</span> gpiozero <span class="kw">import</span> LED</code></td><td class="note">Take the <b>LED</b> tool out of the <code>gpiozero</code> library (a toolbox for Pi pins).</td></tr><tr class="has"><td class="ln">2</td><td class="src"><code><span class="kw">from</span> time <span class="kw">import</span> sleep</code></td><td class="note">Take the <b>sleep</b> tool, which waits.</td></tr><tr class=""><td class="ln">3</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">4</td><td class="src"><code>led = LED(<span class="nu">17</span>)          <span class="cm"># an LED on GPIO pin 17</span></code></td><td class="note">There's an LED on <b>GPIO17</b>. Let's call it <code>led</code>. (The <code>#</code> part is a comment.)</td></tr><tr class=""><td class="ln">5</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">6</td><td class="src"><code><span class="kw">while</span> <span class="kw">True</span>:</code></td><td class="note">Repeat the pushed-in lines <b>forever</b>.</td></tr><tr class="has"><td class="ln">7</td><td class="src"><code>    led.on()           <span class="cm"># pin HIGH: 3.3 V, the LED lights</span></code></td><td class="note">GPIO17 goes HIGH (3.3 V): current flows, light on.</td></tr><tr class="has"><td class="ln">8</td><td class="src"><code>    sleep(<span class="nu">1</span>)           <span class="cm"># wait one second</span></code></td><td class="note">Wait 1 second.</td></tr><tr class="has"><td class="ln">9</td><td class="src"><code>    led.off()          <span class="cm"># pin LOW: 0 V, the LED goes dark</span></code></td><td class="note">GPIO17 goes LOW (0 V): light off.</td></tr><tr class="has"><td class="ln">10</td><td class="src"><code>    sleep(<span class="nu">1</span>)</code></td><td class="note">Wait 1 second, then back to line 7.</td></tr></table></div>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: code → pin → light</div><div class="box-b"><code>LED(17)</code> picks the pin. <code>led.on()</code> makes that pin HIGH, like switching the battery on. <code>led.off()</code> makes it LOW. Your code and your circuit meet at the GPIO pin.</div></aside>
+<aside class="box predict"><div class="box-h"><span class="ic" aria-hidden="true">🔮</span>Predict first</div><div class="box-b">Before you press Run: how long will the LED stay on each time? How long off? Will it ever stop by itself?</div></aside>
+
+<h3>Run it!</h3>
+<p>Click the green <b>▶ Run</b> button in the toolbar (or press <kbd>F5</kbd>).</p>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Line 8 is running (the ▸ arrow): the LED is on."><img src="img/m3-run-on.webp" width="1650" height="1050" loading="lazy" alt="Line 8 is running (the ▸ arrow): the LED is on."><span class="mark" style="left:25.42%;top:35.03%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:48.12%;top:34.54%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:4.69%;top:88.07%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:33.96%;top:7.86%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Line 8 is running (the ▸ arrow): the LED is <b>on</b>.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>LED on</span></li><li data-n="2"><span class="num">2</span><span>GPIO17 glows yellow: HIGH</span></li><li data-n="3"><span class="num">3</span><span>The line running <i>right now</i></span></li><li data-n="4"><span class="num">4</span><span><b>■ Stop</b> ends the program</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: One second later, line 10 is running: the LED is off."><img src="img/m3-run-off.webp" width="1650" height="1050" loading="lazy" alt="One second later, line 10 is running: the LED is off."><span class="mark" style="left:25.42%;top:35.03%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:4.69%;top:93.30%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>One second later, line 10 is running: the LED is <b>off</b>.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>LED off</span></li><li data-n="2"><span class="num">2</span><span>Now the program is on line 10</span></li></ol></figure></div>
+<p>Were you right? On for 1 second, off for 1 second, and it never stops by itself, because of <code>while True:</code>. Click <b>■ Stop</b> to end it.</p>
+<aside class="box try"><div class="box-h"><span class="ic" aria-hidden="true">🧪</span>Try it: be the boss of time</div><div class="box-b"><ol><li>Click <b>■ Stop</b>.</li><li>Change both <code>sleep(1)</code> to <code>sleep(0.2)</code>.</li><li>Run again. Faster! What about <code>sleep(0.05)</code>?</li><li>Challenge: make the light stay <b>on</b> for 0.1 seconds and <b>off</b> for 2 seconds, like a smoke alarm.</li></ol></div></aside>
+<p>The <b>GPIO pins</b> tab at the bottom shows the pins your program uses, live:</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: GPIO pins tab: pin 17 is an output, HIGH, 3.12 V, sending 3.6 mA through the LED."><img src="img/m3-pins-c23.webp" width="1650" height="292" loading="lazy" alt="GPIO pins tab: pin 17 is an output, HIGH, 3.12 V, sending 3.6 mA through the LED."><span class="mark" style="left:15.62%;top:63.00%" data-n="1" aria-hidden="true">1</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>GPIO pins tab: pin 17 is an output, HIGH, 3.12 V, sending 3.6 mA through the LED.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>GPIO17: output, HIGH, its voltage and current</span></li></ol></figure>
+<aside class="box uhoh"><div class="box-h"><span class="ic" aria-hidden="true">🛟</span>Uh-oh? My code shows an error</div><div class="box-b"><ul><li>Red text in the Console tells you the <b>line number</b>. Click it to jump there.</li>
+<li>Check spelling and capitals: <code>LED</code> is not <code>led</code>, <code>True</code> is not <code>true</code>.</li>
+<li>Every <code>(</code> needs a <code>)</code>. Every <code>while</code> line ends with <code>:</code>.</li>
+<li>Above the code, Circuitville says <b>✓ syntax OK</b> when the grammar of your code is fine.</li></ul></div></aside>
+<div class="quiz" id="q-dot"><div class="quiz-h">Quick check</div><p class="q">In <code>led.on()</code>, what does the dot <code>.</code> mean?</p><div class="opts"><button class="opt" data-ok="0">The end of a sentence</button><button class="opt" data-ok="1">Belonging to: the led&#x27;s on action</button><button class="opt" data-ok="0">A decimal point</button></div><p class="why" hidden>The dot means <i>belonging to</i>: <code>led.on()</code> is the led's <i>on</i> action, and the brackets mean <i>do it now</i>.</p></div>
+<div class="quiz" id="q-gpio"><div class="quiz-h">Quick check</div><p class="q">Your code says <code>led.on()</code>. What happens to GPIO pin 17?</p><div class="opts"><button class="opt" data-ok="1">It goes HIGH (3.3 V), so the LED lights</button><button class="opt" data-ok="0">It goes LOW (0 V)</button><button class="opt" data-ok="0">Nothing until you press the switch</button></div><p class="why" hidden><code>on()</code> makes the pin HIGH: 3.3 volts push current through the LED, just like a battery.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🐍</div><div><b>Mission complete!</b><br>You wrote your first <b>Python program</b>. The Night Owl's brain follows your instructions.</div></div><div class="foot-row"><button class="done-btn" data-mission="code"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#button">Next: Mission 7 · 🔘 Listen for a Press →</a></div></footer>
+</section><section class="mission" id="button" data-mission="button">
+<header class="m-head"><div class="m-num">Mission 7</div><h2><span aria-hidden="true">🔘</span> Listen for a Press</h2>
+<div class="m-meta"><span>⏱ about 12 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>Inputs vs outputs</li><li>Making things happen <i>when</i> a button is pressed</li><li>Counting presses</li></ul></div></header>
+
+<p class="lead">An LED is an <b>output</b>: the Pi tells it what to do. A button is an <b>input</b>: it tells the Pi something. Inputs let your gadget react to the world.</p>
+<p>Open the project <b>Hold a button to light an LED</b> and click <b>▶ Run</b>.</p>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Button not pressed: LED off."><img src="img/m4-up-c24.webp" width="868" height="670" loading="lazy" alt="Button not pressed: LED off."><span class="mark" style="left:36.78%;top:30.29%" data-n="1" aria-hidden="true">1</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Button not pressed: LED off.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Push button on GPIO2</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Press and hold the button on the canvas: the LED lights!"><img src="img/m4-down-c25.webp" width="868" height="670" loading="lazy" alt="Press and hold the button on the canvas: the LED lights!"><span class="mark" style="left:36.78%;top:30.29%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:15.60%;top:42.09%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Press and hold the button on the canvas: the LED lights!</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Held down</span></li><li data-n="2"><span class="num">2</span><span>LED on</span></li></ol></figure></div>
+<aside class="box try"><div class="box-h"><span class="ic" aria-hidden="true">🧪</span>Try it!</div><div class="box-b">While the program runs, <b>press and hold</b> the button on the canvas with your mouse. Let go. Press again. You are the user of your own gadget!</div></aside>
+<div class="code"><table><tr class="has"><td class="ln">1</td><td class="src"><code><span class="kw">from</span> gpiozero <span class="kw">import</span> LED, Button</code></td><td class="note">Now we borrow two tools: LED and Button.</td></tr><tr class="has"><td class="ln">2</td><td class="src"><code><span class="kw">from</span> signal <span class="kw">import</span> pause</code></td><td class="note"><b>pause</b> keeps the program alive, waiting.</td></tr><tr class=""><td class="ln">3</td><td class="src"><code></code></td><td class="note"></td></tr><tr class=""><td class="ln">4</td><td class="src"><code>led = LED(<span class="nu">17</span>)</code></td><td class="note"></td></tr><tr class="has"><td class="ln">5</td><td class="src"><code>button = Button(<span class="nu">2</span>)          <span class="cm"># wired between GPIO2 and GND</span></code></td><td class="note">The button is wired between GPIO2 and GND (ground, 0 V).</td></tr><tr class=""><td class="ln">6</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">7</td><td class="src"><code>button.when_pressed = led.on</code></td><td class="note"><b>When</b> pressed → turn the LED on. (No brackets: we're telling it <i>which</i> action to do later.)</td></tr><tr class="has"><td class="ln">8</td><td class="src"><code>button.when_released = led.off</code></td><td class="note"><b>When</b> released → turn it off.</td></tr><tr class=""><td class="ln">9</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">10</td><td class="src"><code>pause()                     <span class="cm"># keep the program running, waiting for events</span></code></td><td class="note">Wait forever for presses.</td></tr></table></div>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: events</div><div class="box-b">Lines 7 and 8 don't do anything straight away. They are <b>rules</b>: <i>"when this happens, do that"</i>. Programmers call this <b>event-driven</b> code. Your phone works the same way: <i>when</i> you tap an app, it opens.</div></aside>
+<h3>Swap the light for a buzzer</h3>
+<p>The project <b>Doorbell</b> is the same idea with a <b>buzzer</b>. Same pattern, different output: that's how engineers reuse ideas.</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Doorbell: press the button, the buzzer says beep."><img src="img/m4-doorbell.webp" width="1650" height="1050" loading="lazy" alt="Doorbell: press the button, the buzzer says beep."><span class="mark" style="left:30.10%;top:40.60%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:13.33%;top:88.23%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Doorbell: press the button, the buzzer says <b>beep</b>.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The buzzer, beeping</span></li><li data-n="2"><span class="num">2</span><span><code>button.when_pressed = buzzer.on</code></span></li></ol></figure>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The project Count the presses uses the Console to print a message on every press."><img src="img/m4-counter-c27.webp" width="1650" height="292" loading="lazy" alt="The project Count the presses uses the Console to print a message on every press."><span class="mark" style="left:7.08%;top:74.19%" data-n="1" aria-hidden="true">1</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The project <b>Count the presses</b> uses the Console to print a message on every press.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The program's messages, one per press</span></li></ol></figure>
+<div class="quiz" id="q-input"><div class="quiz-h">Quick check</div><p class="q">Which of these is an <b>input</b>?</p><div class="opts"><button class="opt" data-ok="0">An LED</button><button class="opt" data-ok="0">A buzzer</button><button class="opt" data-ok="1">A push button</button></div><p class="why" hidden>Inputs send information <i>to</i> the Pi (a button, a sensor). Outputs do what the Pi says (LEDs, buzzers, motors).</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🔘</div><div><b>Mission complete!</b><br>Your gadget can <b>listen</b>. The Night Owl will use a switch to turn guarding on and off.</div></div><div class="foot-row"><button class="done-btn" data-mission="button"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#glow">Next: Mission 8 · 🌈 Mood Lighting: Dim, Fade and Mix Colours →</a></div></footer>
+</section><section class="mission" id="glow" data-mission="glow">
+<header class="m-head"><div class="m-num">Mission 8</div><h2><span aria-hidden="true">🌈</span> Mood Lighting: Dim, Fade and Mix Colours</h2>
+<div class="m-meta"><span>⏱ about 10 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>How a pin that can only be on or off makes <i>half</i> brightness</li><li>Watching signals with the Scope</li><li>Mixing colours with an RGB LED</li></ul></div></header>
+
+<p class="lead">A GPIO pin is either on or off. So how can an LED be <i>half</i> bright? With a clever trick called <b>PWM</b>.</p>
+<p>Open <b>A breathing LED</b> and run it. The LED slowly glows brighter and dimmer, like it's breathing.</p>
+<div class="code"><table><tr class="has"><td class="ln">1</td><td class="src"><code><span class="kw">from</span> gpiozero <span class="kw">import</span> PWMLED</code></td><td class="note"><b>PWMLED</b>: an LED that can be dimmed.</td></tr><tr class=""><td class="ln">2</td><td class="src"><code><span class="kw">from</span> signal <span class="kw">import</span> pause</code></td><td class="note"></td></tr><tr class=""><td class="ln">3</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">4</td><td class="src"><code>led = PWMLED(<span class="nu">17</span>)</code></td><td class="note">Use pin 17.</td></tr><tr class="has"><td class="ln">5</td><td class="src"><code>led.pulse(fade_in_time=<span class="nu">1.5</span>, fade_out_time=<span class="nu">1.5</span>)    <span class="cm"># smooth up and down forever</span></code></td><td class="note">Fade in for 1.5 s, fade out for 1.5 s, forever.</td></tr><tr class=""><td class="ln">6</td><td class="src"><code></code></td><td class="note"></td></tr><tr class=""><td class="ln">7</td><td class="src"><code>pause()</code></td><td class="note"></td></tr></table></div>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Scope tab draws the LED&#x27;s current over time: up, down, up, down. That&#x27;s the breathing!"><img src="img/m5-breathe.webp" width="1650" height="1050" loading="lazy" alt="The Scope tab draws the LED&#x27;s current over time: up, down, up, down. That&#x27;s the breathing!"><span class="mark" style="left:62.08%;top:89.70%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:25.42%;top:35.03%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The <b>Scope</b> tab draws the LED's current over time: up, down, up, down. That's the breathing!</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The current through the LED, over the last 10 seconds</span></li><li data-n="2"><span class="num">2</span><span>The LED, half bright right now</span></li></ol></figure>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: PWM = blinking too fast to see</div><div class="box-b">PWM (<i>Pulse Width Modulation</i>) switches the pin on and off hundreds of times every second. Your eyes can't see the flicker; they see the <b>average</b>. On 20% of the time looks dim. On 80% of the time looks bright. Movies use the same trick: 24 still pictures every second look like motion.</div></aside>
+<h3>Mixing colours</h3>
+<p>An <b>RGB LED</b> has a red, a green and a blue light inside. Dim each one with PWM and you can mix any colour, just like the pixels on your screen. Try the projects <b>RGB LED colour mixer</b> and <b>Rainbow fade</b>.</p>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: RGB colour mixer: red 90%, green 0%, blue 80% makes purple-pink."><img src="img/m5-rgb-c29.webp" width="868" height="670" loading="lazy" alt="RGB colour mixer: red 90%, green 0%, blue 80% makes purple-pink."><span class="mark" style="left:14.61%;top:42.35%" data-n="1" aria-hidden="true">1</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>RGB colour mixer: red 90%, green 0%, blue 80% makes purple-pink.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The RGB LED and its mix</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Rainbow fade glides round the colour wheel."><img src="img/m5-rainbow-c30.webp" width="868" height="670" loading="lazy" alt="Rainbow fade glides round the colour wheel."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Rainbow fade glides round the colour wheel.</figcaption></figure></div>
+<aside class="box try"><div class="box-h"><span class="ic" aria-hidden="true">🧪</span>Try it: a night-light</div><div class="box-b">In <b>A breathing LED</b>, replace line 5 with <code>led.value = 0.2</code>. Run it. A soft, dim glow: perfect for the Night Owl, so it doesn't wake anybody up.</div></aside>
+<div class="quiz" id="q-pwm"><div class="quiz-h">Quick check</div><p class="q">With PWM, an LED is switched on 25% of the time, very fast. What do you see?</p><div class="opts"><button class="opt" data-ok="0">It blinks slowly</button><button class="opt" data-ok="1">A steady, dim light</button><button class="opt" data-ok="0">Full brightness</button></div><p class="why" hidden>It flickers too fast for your eyes, so you see the average: a dim, steady light.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🌈</div><div><b>Mission complete!</b><br>You can dim lights and mix colours. Nice glow!</div></div><div class="foot-row"><button class="done-btn" data-mission="glow"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#eyes">Next: Mission 9 · 👀 Give It Eyes: The Motion Sensor →</a></div></footer>
+</section><section class="mission" id="eyes" data-mission="eyes">
+<header class="m-head"><div class="m-num">Mission 9</div><h2><span aria-hidden="true">👀</span> Give It Eyes: The Motion Sensor</h2>
+<div class="m-meta"><span>⏱ about 10 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>What a PIR motion sensor is</li><li>Sensor modules: VCC, GND and OUT</li><li>Simulating motion in Circuitville</li></ul></div></header>
+
+<p class="lead">The Night Owl needs to <b>see</b> the snack thief. Real gadgets use a <b>PIR sensor</b>: it notices the warmth of a moving body.</p>
+<p>Open <b>Motion-activated light</b> and run it.</p>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: No motion: the sensor label says no motion, and the LED is off."><img src="img/m6-wait-c31.webp" width="868" height="670" loading="lazy" alt="No motion: the sensor label says no motion, and the LED is off."><span class="mark" style="left:33.42%;top:27.72%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:15.60%;top:45.17%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>No motion: the sensor label says <i>no motion</i>, and the LED is off.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The PIR sensor</span></li><li data-n="2"><span class="num">2</span><span>LED off</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Click the sensor to pretend someone walks past: motion! The LED turns on."><img src="img/m6-motion-c32.webp" width="868" height="670" loading="lazy" alt="Click the sensor to pretend someone walks past: motion! The LED turns on."><span class="mark" style="left:33.42%;top:27.72%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:15.60%;top:45.17%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Click the sensor to pretend someone walks past: <i>motion!</i> The LED turns on.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Clicked: <b>motion!</b></span></li><li data-n="2"><span class="num">2</span><span>LED on</span></li></ol></figure></div>
+<aside class="box try"><div class="box-h"><span class="ic" aria-hidden="true">🧪</span>Try it: be the snack thief</div><div class="box-b">Click the sensor on the canvas to switch <b>motion</b> on and off. In Circuitville, you are the person walking past!</div></aside>
+<div class="code"><table><tr class=""><td class="ln">1</td><td class="src"><code><span class="kw">from</span> gpiozero <span class="kw">import</span> MotionSensor, LED</code></td><td class="note"></td></tr><tr class=""><td class="ln">2</td><td class="src"><code><span class="kw">from</span> signal <span class="kw">import</span> pause</code></td><td class="note"></td></tr><tr class=""><td class="ln">3</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">4</td><td class="src"><code>pir = MotionSensor(<span class="nu">4</span>)</code></td><td class="note">The sensor's OUT wire goes to GPIO4.</td></tr><tr class=""><td class="ln">5</td><td class="src"><code>led = LED(<span class="nu">17</span>)</code></td><td class="note"></td></tr><tr class=""><td class="ln">6</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">7</td><td class="src"><code>pir.when_motion = led.on</code></td><td class="note">When it sees motion → light on.</td></tr><tr class="has"><td class="ln">8</td><td class="src"><code>pir.when_no_motion = led.off</code></td><td class="note">When motion stops → light off.</td></tr><tr class="has"><td class="ln">9</td><td class="src"><code>print(<span class="st">&quot;Waiting <span class="kw">for</span> motion...&quot;</span>)</code></td><td class="note"><b>print</b> writes a message in the Console.</td></tr><tr class=""><td class="ln">10</td><td class="src"><code>pause()</code></td><td class="note"></td></tr></table></div>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: sensor modules have 3 wires</div><div class="box-b"><b>VCC</b> (power in, from the Pi's 3.3 V pin), <b>GND</b> (ground, 0 V) and <b>OUT</b> (the answer: HIGH = <i>yes, motion!</i>). Most sensors you'll meet work like this, so once you know one, you know lots.</div></aside>
+<div class="quiz" id="q-pir"><div class="quiz-h">Quick check</div><p class="q">Look at the code. Which line will the Pi run when the thief walks <i>away</i>?</p><div class="opts"><button class="opt" data-ok="0">&lt;code&gt;pir.when_motion = led.on&lt;/code&gt;</button><button class="opt" data-ok="1">&lt;code&gt;pir.when_no_motion = led.off&lt;/code&gt;</button><button class="opt" data-ok="0">&lt;code&gt;print(&quot;Waiting for motion...&quot;)&lt;/code&gt;</button></div><p class="why" hidden><code>when_no_motion</code> is the rule for when movement stops.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">👀</div><div><b>Mission complete!</b><br>The Night Owl has <b>eyes</b>. Only one mission to go!</div></div><div class="foot-row"><button class="done-btn" data-mission="eyes"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#guardian">Next: Mission 10 · 🦉 Final Mission: The Night Owl Guardian →</a></div></footer>
+</section><section class="mission" id="guardian" data-mission="guardian">
+<header class="m-head"><div class="m-num">Mission 10</div><h2><span aria-hidden="true">🦉</span> Final Mission: The Night Owl Guardian</h2>
+<div class="m-meta"><span>⏱ about 20 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>Combining inputs to make decisions with <code>if</code></li><li>States: off, guarding, alarm</li><li>From the screen to a real breadboard</li></ul></div></header>
+
+<p class="lead">This is it. Every piece you have built comes together: <b>light</b> + <b>brain</b> + <b>switch</b> + <b>eyes</b> + a <b>buzzer</b>.</p>
+<aside class="box story"><div class="box-h"><span class="ic" aria-hidden="true">🦉</span>Operation Night Owl</div><div class="box-b">It's 10 pm. Alex flips the guardian's switch to <b>on</b> and pretends to sleep. The green light glows softly: <i>I'm watching</i>. At 10:47, the door creaks…</div></aside>
+<p>Open <b>Projects ▾</b> → <b>Starter Kit</b> → <b>Intruder alarm</b> and click <b>▶ Run</b>. Then play the story in three acts:</p>
+<div class="acts">
+<figure class="shot third"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Act 1: Off. The switch is off. Nothing happens, even if someone walks by."><img src="img/m7-disarmed-c33.webp" width="868" height="670" loading="lazy" alt="Act 1: Off. The switch is off. Nothing happens, even if someone walks by."><span class="mark" style="left:36.78%;top:30.55%" data-n="1" aria-hidden="true">1</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Act 1: Off.</b> The switch is off. Nothing happens, even if someone walks by.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Switch: off</span></li></ol></figure>
+<figure class="shot third"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Act 2: Guarding. Click the switch: on. The green light means armed."><img src="img/m7-armed-c34.webp" width="868" height="670" loading="lazy" alt="Act 2: Guarding. Click the switch: on. The green light means armed."><span class="mark" style="left:36.78%;top:30.55%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:15.79%;top:49.27%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Act 2: Guarding.</b> Click the switch: on. The green light means <i>armed</i>.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Switch: on</span></li><li data-n="2"><span class="num">2</span><span>Green: guarding</span></li></ol></figure>
+<figure class="shot third"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Act 3: Alarm! Click the sensor: motion! Red flashes, the buzzer beeps."><img src="img/m7-alarm-c35.webp" width="868" height="670" loading="lazy" alt="Act 3: Alarm! Click the sensor: motion! Red flashes, the buzzer beeps."><span class="mark" style="left:32.23%;top:15.67%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:18.37%;top:69.54%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:34.61%;top:83.65%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Act 3: Alarm!</b> Click the sensor: motion! Red flashes, the buzzer beeps.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Motion!</span></li><li data-n="2"><span class="num">2</span><span>Red flashing</span></li><li data-n="3"><span class="num">3</span><span>Beep!</span></li></ol></figure>
+</div>
+<h3>How the brain decides</h3>
+<p>Before reading the code, look at the decision as a picture. The program asks itself these questions <b>ten times every second</b>:</p>
+<div class="flow">
+  <div class="fq">Is the switch <b>on</b>?</div>
+  <div class="fsplit">
+    <div class="fb no"><span>no</span><div class="fa">Everything off<br><small>(not guarding)</small></div></div>
+    <div class="fb yes"><span>yes</span><div class="fa green">Green light on</div><div class="fq small">Does the sensor see <b>motion</b>?</div>
+      <div class="fsplit"><div class="fb no"><span>no</span><div class="fa">Red off, buzzer off</div></div><div class="fb yes"><span>yes</span><div class="fa red">🚨 INTRUDER!<br>Red flashes, buzzer beeps</div></div></div>
+    </div>
+  </div>
+</div>
+<p>Now the same thing in Python. Match each part of the picture to the code:</p>
+<div class="code"><table><tr class=""><td class="ln">1</td><td class="src"><code><span class="kw">from</span> gpiozero <span class="kw">import</span> MotionSensor, LED, Buzzer, Button</code></td><td class="note"></td></tr><tr class=""><td class="ln">2</td><td class="src"><code><span class="kw">from</span> time <span class="kw">import</span> sleep</code></td><td class="note"></td></tr><tr class=""><td class="ln">3</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">4</td><td class="src"><code>pir = MotionSensor(<span class="nu">4</span>)</code></td><td class="note">The PIR sensor: the <b>eyes</b>.</td></tr><tr class="has"><td class="ln">5</td><td class="src"><code>arm_switch = Button(<span class="nu">2</span>)           <span class="cm"># a switch: closed = armed</span></code></td><td class="note">The switch (it counts as a "button" that stays pressed).</td></tr><tr class="has"><td class="ln">6</td><td class="src"><code>status = LED(<span class="nu">17</span>)                 <span class="cm"># green: armed</span></code></td><td class="note">Green LED: <i>I'm guarding</i>.</td></tr><tr class="has"><td class="ln">7</td><td class="src"><code>alert = LED(<span class="nu">27</span>)                  <span class="cm"># red: intruder</span></code></td><td class="note">Red LED: <i>intruder!</i></td></tr><tr class="has"><td class="ln">8</td><td class="src"><code>siren = Buzzer(<span class="nu">22</span>)</code></td><td class="note">The buzzer.</td></tr><tr class=""><td class="ln">9</td><td class="src"><code></code></td><td class="note"></td></tr><tr class="has"><td class="ln">10</td><td class="src"><code>print(<span class="st">&quot;Disarmed&quot;</span>)</code></td><td class="note">Start by saying we are switched off.</td></tr><tr class="has"><td class="ln">11</td><td class="src"><code><span class="kw">while</span> <span class="kw">True</span>:</code></td><td class="note">Check again and again, forever.</td></tr><tr class="has"><td class="ln">12</td><td class="src"><code>    <span class="kw">if</span> arm_switch.is_pressed:</code></td><td class="note"><b>Question 1:</b> is the switch on?</td></tr><tr class="has"><td class="ln">13</td><td class="src"><code>        status.on()</code></td><td class="note">Yes → green on.</td></tr><tr class="has"><td class="ln">14</td><td class="src"><code>        <span class="kw">if</span> pir.motion_detected:</code></td><td class="note"><b>Question 2:</b> any motion?</td></tr><tr class="has"><td class="ln">15</td><td class="src"><code>            print(<span class="st">&quot;INTRUDER!&quot;</span>)</code></td><td class="note">Shout in the Console.</td></tr><tr class="has"><td class="ln">16</td><td class="src"><code>            alert.blink(<span class="nu">0.1</span>, <span class="nu">0.1</span>)</code></td><td class="note">Flash red: 0.1 s on, 0.1 s off.</td></tr><tr class="has"><td class="ln">17</td><td class="src"><code>            siren.beep(<span class="nu">0.2</span>, <span class="nu">0.2</span>)</code></td><td class="note">Beep: 0.2 s on, 0.2 s off.</td></tr><tr class="has"><td class="ln">18</td><td class="src"><code>        <span class="kw">else</span>:</code></td><td class="note">No motion →</td></tr><tr class="has"><td class="ln">19</td><td class="src"><code>            alert.off()</code></td><td class="note">…red off,</td></tr><tr class="has"><td class="ln">20</td><td class="src"><code>            siren.off()</code></td><td class="note">…buzzer off.</td></tr><tr class="has"><td class="ln">21</td><td class="src"><code>    <span class="kw">else</span>:</code></td><td class="note">Switch off →</td></tr><tr class="has"><td class="ln">22</td><td class="src"><code>        status.off()</code></td><td class="note">…everything off.</td></tr><tr class=""><td class="ln">23</td><td class="src"><code>        alert.off()</code></td><td class="note"></td></tr><tr class=""><td class="ln">24</td><td class="src"><code>        siren.off()</code></td><td class="note"></td></tr><tr class="has"><td class="ln">25</td><td class="src"><code>    sleep(<span class="nu">0.1</span>)</code></td><td class="note">Wait a tenth of a second, then ask again.</td></tr></table></div>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: <code>if</code> inside <code>if</code></div><div class="box-b">An <code>if</code> inside another <code>if</code> is called a <b>nested if</b>. It means <i>"only ask the second question if the first answer was yes"</i>. That's how the alarm ignores motion while it's switched off.</div></aside>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The whole guardian in action. Watch the Console fill up with INTRUDER!"><img src="img/m7-alarm.webp" width="1650" height="1050" loading="lazy" alt="The whole guardian in action. Watch the Console fill up with INTRUDER!"><span class="mark" style="left:5.00%;top:90.19%" data-n="1" aria-hidden="true">1</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The whole guardian in action. Watch the Console fill up with <code>INTRUDER!</code></figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The Console: proof for the family meeting</span></li></ol></figure>
+
+<h3>Build it for real</h3>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>What is a breadboard?</div><div class="box-b">A <b>breadboard</b> is a plastic board full of little holes, for building circuits <i>without</i> soldering. Under each short row of 5 holes there is a hidden metal strip, so two legs pushed into the same row are connected. The long lines along the edges carry power (<b>+</b>, red) and ground (<b>−</b>, blue). The name is old: the first hobby circuits were built on real wooden bread boards!</div></aside>
+<p>Got a real Raspberry Pi, a breadboard and some parts? Click the <b>Breadboard</b> tab. Circuitville draws the same circuit on a breadboard and writes a <b>Build guide</b>: a shopping list and numbered steps telling you exactly which hole each leg goes in.</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Breadboard view and its Build guide: a parts list and step-by-step instructions for building it on a real breadboard."><img src="img/D2-c37.webp" width="1014" height="780" loading="lazy" alt="The Breadboard view and its Build guide: a parts list and step-by-step instructions for building it on a real breadboard."><span class="mark" style="left:28.40%;top:41.03%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:55.62%;top:23.59%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:60.55%;top:24.36%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:60.55%;top:65.38%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The Breadboard view and its Build guide: a parts list and step-by-step instructions for building it on a real breadboard.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The breadboard: every leg in its hole, wires in colour</span></li><li data-n="2"><span class="num">2</span><span>The motion sensor, beside the board</span></li><li data-n="3"><span class="num">3</span><span>What you need</span></li><li data-n="4"><span class="num">4</span><span>Step-by-step instructions (tick them off as you go)</span></li></ol></figure>
+<aside class="box real"><div class="box-h"><span class="ic" aria-hidden="true">🔧</span>Safety for real hardware</div><div class="box-b">Ask an adult before connecting real hardware. Always unplug the Pi's power while you change wires. GPIO pins use <b>3.3 V</b>: never connect 5 V to a GPIO pin (Circuitville warns you about this one!).</div></aside>
+<aside class="box try"><div class="box-h"><span class="ic" aria-hidden="true">🧪</span>Level up challenges</div><div class="box-b"><ul><li>🥉 Make the red light flash faster during an alarm.</li>
+<li>🥈 Add an <b>entry delay</b>: wait 10 seconds before the buzzer starts, so Alex can switch it off when coming in.</li>
+<li>🥇 Open the project <b>Night guard</b>: it adds a <b>light sensor</b> so the alarm only works when it's <i>dark</i>. Can you see how it uses <code>and</code>?</li></ul></div></aside>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Bonus: Night guard only sounds when it is dark AND something moves."><img src="img/m7-nightguard-dark.webp" width="1650" height="1050" loading="lazy" alt="Bonus: Night guard only sounds when it is dark AND something moves."><span class="mark" style="left:23.85%;top:25.21%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:5.00%;top:90.19%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Bonus: <b>Night guard</b> only sounds when it is dark AND something moves.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Light sensor: only 5% light</span></li><li data-n="2"><span class="num">2</span><span>Intruder in the dark!</span></li></ol></figure>
+<div class="quiz" id="q-alarm"><div class="quiz-h">Quick check</div><p class="q">The switch is <b>off</b> and the snack thief walks in front of the sensor. What happens?</p><div class="opts"><button class="opt" data-ok="0">The alarm goes off</button><button class="opt" data-ok="1">Nothing: the program only checks for motion when the switch is on</button><button class="opt" data-ok="0">Only the green light turns on</button></div><p class="why" hidden>The motion question is <i>inside</i> the "switch on?" question. With the switch off, the program never even asks about motion.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🦉</div><div><b>Mission complete!</b><br>You built the <b>Night Owl Guardian</b>! The snacks are safe. You are officially an engineer.</div></div><div class="foot-row"><button class="done-btn" data-mission="guardian"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#ai">Next: Mission 11 · 🤖 Your AI Co-Engineer →</a></div></footer>
+</section><section class="mission" id="ai" data-mission="ai">
+<header class="m-head"><div class="m-num">Mission 11</div><h2><span aria-hidden="true">🤖</span> Your AI Co-Engineer</h2>
+<div class="m-meta"><span>⏱ about 15 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>How the Assistant builds a whole circuit from one sentence</li><li>Teach, Build and Auto: three ways to work with it</li><li>How to get a free API key (with a grown-up) and choose a model</li></ul></div></header>
+
+<p class="lead">In Mission 10 you built the Night Owl Guardian by hand: seven parts, thirteen wires and 25 lines of code. Now watch this.</p>
+<aside class="box story"><div class="box-h"><span class="ic" aria-hidden="true">🦉</span>One sentence</div><div class="box-b">Alex opens an empty Circuitville, clicks the <b>Assistant</b> tab and types: <i>“Build me an intruder alarm for my bedroom: a motion sensor, a switch to turn it on and off, a green LED that shows it is on, and a red LED and a buzzer that go off when someone moves while it is on. Write the Python code too, then run it.”</i> Then Alex presses <b>Send</b>.</div></aside>
+<div class="pair wn"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Twenty seconds later: every part is placed and wired to the Pi, and the program it wrote is already running."><img src="img/ai-2-c39.webp" width="2440" height="1220" loading="lazy" alt="Twenty seconds later: every part is placed and wired to the Pi, and the program it wrote is already running."><span class="mark" style="left:52.70%;top:23.11%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:50.82%;top:41.31%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:55.74%;top:61.31%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:55.90%;top:74.10%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:52.54%;top:87.21%" data-n="5" aria-hidden="true">5</span><span class="mark" style="left:26.23%;top:42.95%" data-n="6" aria-hidden="true">6</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Twenty seconds later: every part is placed and wired to the Pi, and the program it wrote is already running.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Motion sensor</span></li><li data-n="2"><span class="num">2</span><span>On/off switch</span></li><li data-n="3"><span class="num">3</span><span>Green LED (with its resistor)</span></li><li data-n="4"><span class="num">4</span><span>Red LED</span></li><li data-n="5"><span class="num">5</span><span>Buzzer</span></li><li data-n="6"><span class="num">6</span><span>The Raspberry Pi</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The chat: Alex&#x27;s request, then what the Assistant did."><img src="img/ai-2-c40.webp" width="900" height="1220" loading="lazy" alt="The chat: Alex&#x27;s request, then what the Assistant did."><span class="mark" style="left:2.67%;top:23.11%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.67%;top:43.28%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:2.67%;top:53.77%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The chat: Alex's request, then what the Assistant did.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Alex's request</span></li><li data-n="2"><span class="num">2</span><span><i>Done: adds the Pi, PIR sensor, on/off button, two LEDs with 330 Ω resistors and the buzzer, then wires them</i></span></li><li data-n="3"><span class="num">3</span><span>Next, it runs and tests it</span></li></ol></figure></div>
+<p>That's the same gadget you spent a whole mission on. But the Assistant didn't stop there. In <b>Auto</b> mode, it tests its own work like an engineer would:</p>
+<div class="pair wn"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Testing: it switches the alarm on, pretends to be the thief by triggering the sensor, and checks that the red LED and buzzer go off."><img src="img/ai-4-c41.webp" width="2440" height="1220" loading="lazy" alt="Testing: it switches the alarm on, pretends to be the thief by triggering the sensor, and checks that the red LED and buzzer go off."><span class="mark" style="left:55.74%;top:61.31%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:55.90%;top:74.10%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:52.54%;top:87.21%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Testing: it switches the alarm on, pretends to be the thief by triggering the sensor, and checks that the red LED and buzzer go off.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Green: armed</span></li><li data-n="2"><span class="num">2</span><span>Red: intruder!</span></li><li data-n="3"><span class="num">3</span><span>Beep!</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Finished: it explains how the code works, what it fixed, and gives ideas to try next."><img src="img/ai-6-c42.webp" width="900" height="1220" loading="lazy" alt="Finished: it explains how the code works, what it fixed, and gives ideas to try next."><span class="mark" style="left:2.67%;top:22.95%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.67%;top:39.34%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:2.67%;top:59.34%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Finished: it explains how the code works, what it fixed, and gives ideas to try next.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>How the code works</span></li><li data-n="2"><span class="num">2</span><span>What it fixed on the way</span></li><li data-n="3"><span class="num">3</span><span>Ideas to try next</span></li></ol></figure></div>
+<aside class="box brain"><div class="box-h"><span class="ic" aria-hidden="true">🧠</span>Did you spot the bug?</div><div class="box-b">The Assistant's first program used <code>button.when_pressed</code> and it didn't react the way it wanted. It noticed, switched to checking <code>button.is_pressed</code> in the loop, and tested again. Even an AI makes mistakes. Like any good engineer, it found and fixed its bug by <b>testing</b>. That's exactly what you learned in Mission 4.</div></aside>
+<aside class="box idea"><div class="box-h"><span class="ic" aria-hidden="true">💡</span>Big idea: you are the engineer, the Assistant is your helper</div><div class="box-b">The Assistant is fast, but <b>you</b> decide what to build and <b>you</b> check that it's right. Because you built the alarm yourself first, you can read every wire and every line it made. That's why the guide teaches the Assistant <i>after</i> the basics, not before.</div></aside>
+
+<h3>Three ways to work: Teach, Build and Auto</h3>
+<p>Choose a mode with the three buttons at the top of the Assistant tab:</p>
+<table class="moves">
+<tr><th>Mode</th><th>What happens</th><th>Best for</th></tr>
+<tr><td><b>Teach</b></td><td>The Assistant <b>suggests</b> changes and explains them. Nothing changes until you click <b>Accept</b>.</td><td>Learning. Read the plan, predict what will happen, then accept. <b>Start here.</b></td></tr>
+<tr><td><b>Build</b></td><td>Changes happen straight away. (You can still undo them with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.)</td><td>When you know what you want and just want it done.</td></tr>
+<tr><td><b>Auto</b></td><td>Builds, runs, reads the errors, fixes and tests, all by itself, until the job is done.</td><td>Bigger jobs, like the alarm above.</td></tr>
+</table>
+<div class="pair wn"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Teach mode: Alex asked for a button on the Blink circuit. Nothing has changed yet."><img src="img/teach-3-c43.webp" width="2440" height="1220" loading="lazy" alt="Teach mode: Alex asked for a button on the Blink circuit. Nothing has changed yet."><span class="mark" style="left:27.46%;top:37.54%" data-n="1" aria-hidden="true">1</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Teach</b> mode: Alex asked for a button on the Blink circuit. Nothing has changed yet.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Still just the LED and resistor</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The plan, explained, waiting for Alex to decide."><img src="img/teach-3-c44.webp" width="900" height="1220" loading="lazy" alt="The plan, explained, waiting for Alex to decide."><span class="mark" style="left:2.67%;top:11.64%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.67%;top:26.56%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:2.67%;top:81.97%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:42.22%;top:88.52%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The plan, explained, waiting for Alex to decide.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Teach mode is on</span></li><li data-n="2"><span class="num">2</span><span>Which pin, why no extra resistor, what the code does</span></li><li data-n="3"><span class="num">3</span><span>2 proposed changes</span></li><li data-n="4"><span class="num">4</span><span><b>Accept</b> or <b>Reject</b></span></li></ol></figure></div>
+<aside class="box try"><div class="box-h"><span class="ic" aria-hidden="true">🧪</span>Try it: ask like an engineer</div><div class="box-b"><p>The better your request, the better the result. Good requests say <b>what parts</b>, <b>what should happen</b>, and sometimes <b>which pins</b>:</p>
+<ul><li>😐 <i>“Make a light thing.”</i></li>
+<li>🙂 <i>“Add a button that turns on the LED.”</i></li>
+<li>🤩 <i>“Add a push button on GPIO2. While it's held down, the LED on GPIO17 should blink fast. Explain the code.”</i></li></ul>
+<p>You can also ask questions: <i>“Why is there a warning?”</i>, <i>“What does this line do?”</i>, <i>“Make the buzzer beep three times instead.”</i></p></div></aside>
+
+<h3>No key? The offline helper still answers</h3>
+<p>To <b>build</b> circuits, the Assistant needs an <b>API key</b> (see below). Without one, it still answers questions about your circuit, electronics ideas and parts, using Circuitville's own built-in knowledge. No internet needed.</p>
+<figure class="shot narrow"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: With no key, the Assistant shows its settings and still explains things: here, why an LED needs a resistor."><img src="img/off-0-c45.webp" width="900" height="1100" loading="lazy" alt="With no key, the Assistant shows its settings and still explains things: here, why an LED needs a resistor."><span class="mark" style="left:2.67%;top:24.36%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.67%;top:43.27%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:31.11%;top:54.18%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:2.67%;top:75.27%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>With no key, the Assistant shows its settings and still explains things: here, why an LED needs a resistor.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Settings: the provider (company) and model</span></li><li data-n="2"><span class="num">2</span><span>Paste the <b>API key</b> here</span></li><li data-n="3"><span class="num">3</span><span><b>Get a key</b> opens the provider's website</span></li><li data-n="4"><span class="num">4</span><span>An offline answer</span></li></ol></figure>
+
+<h3 id="api-key">How to get a free API key</h3>
+<p>The Assistant's thinking happens on an AI company's computers, not on yours. An <b>API key</b> is a long secret password that lets Circuitville use them.
+Most AI companies charge for this and need a payment card. <b>OpenRouter</b> is different: it is one website that gives you a single key for hundreds of AI models, and some of them are <b>free</b>. You don't need a card for the free ones.</p>
+<aside class="box real"><div class="box-h"><span class="ic" aria-hidden="true">🔧</span>Do this part with a grown-up</div><div class="box-b">Making an account on a website has age rules. Ask a parent, carer or teacher to make the account with you, or for you. Teachers: one free account can make a key for each computer in the class.</div></aside>
+<ol class="steps"><li>In Circuitville, open the <b>Assistant</b> tab and click the <b>⚙</b> gear. In the first box, choose <b>OpenRouter</b>.</li><li>Click <b>Get a key</b>. It opens <b>openrouter.ai</b>. Sign up with an email address (or a Google or GitHub account). No payment card is needed.</li><li>On the <b>Keys</b> page, click <b>Create API Key</b> and name it <i>Circuitville</i>. Copy the key: a long line of letters and numbers starting with <code>sk-or-</code>. You only see it once, so copy it straight away.</li><li>Back in Circuitville, paste the key into the <b>API key</b> box. On Windows, tick <b>Remember the key on this computer</b> so you don't have to paste it again. (Circuitville stores it encrypted, readable only by your Windows account.)</li><li>Leave the <b>Model</b> box empty. Circuitville then uses <code>openrouter/free</code>, which picks a free model for you. Or choose one from the list (below).</li><li>Ask for something! The tip at the top changes to <i>“Ask me to build or fix something”</i>.</li></ol>
+
+<h4>Choosing a model</h4>
+<p>A <b>model</b> is one particular AI “brain”. Different companies make different ones. You don't need to remember any names: as soon as you pick OpenRouter, Circuitville fetches the list of models. Click the <b>Model</b> box to open the list, and type any part of a name to search it.</p>
+<div class="pair wn"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The list of models. Circuitville only shows models that can build circuits (they must be able to use Circuitville&#x27;s tools)."><img src="img/or-1-c46.webp" width="480" height="550" loading="lazy" alt="The list of models. Circuitville only shows models that can build circuits (they must be able to use Circuitville&#x27;s tools)."><span class="mark" style="left:46.88%;top:20.91%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.71%;top:29.64%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:2.71%;top:38.18%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:2.71%;top:47.82%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:97.29%;top:47.82%" data-n="5" aria-hidden="true">5</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The list of models. Circuitville only shows models that can build circuits (they must be able to use Circuitville's tools).</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span><b>Free models only</b> is ticked, so everything listed costs nothing</span></li><li data-n="2"><span class="num">2</span><span>Empty box = <code>openrouter/free</code>. Click to open the list</span></li><li data-n="3"><span class="num">3</span><span>13 free models out of 470</span></li><li data-n="4"><span class="num">4</span><span>Click a name to choose it</span></li><li data-n="5"><span class="num">5</span><span>Every one is free</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Type part of a name to search: gem finds Google&#x27;s two free Gemma models."><img src="img/or-2-c47.webp" width="480" height="550" loading="lazy" alt="Type part of a name to search: gem finds Google&#x27;s two free Gemma models."><span class="mark" style="left:2.71%;top:29.64%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.71%;top:38.18%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:2.71%;top:51.64%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Type part of a name to search: <i>gem</i> finds Google's two free Gemma models.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Type to search</span></li><li data-n="2"><span class="num">2</span><span>2 matches</span></li><li data-n="3"><span class="num">3</span><span>Click one to use it</span></li></ol></figure></div>
+<aside class="box tip"><div class="box-h"><span class="ic" aria-hidden="true">🎯</span>Which free model should I pick?</div><div class="box-b"><p>Start with the empty box (<code>openrouter/free</code>). If it's slow or busy, try one of these. They are all free on OpenRouter and good at the step-by-step work Circuitville needs:</p>
+<ul>
+<li><b>google/gemma-4-31b-it</b>: Google's free model. Popular, so it's often busy.</li>
+<li><b>nvidia/nemotron-3-ultra</b>: big and careful, made by NVIDIA. It only works once a grown-up has changed one setting on OpenRouter (see <i>How much can I use the free models?</i> below).</li></ul>
+<p>Free models come and go. If a name disappears, press <b>↻</b> to refresh the list and pick another.</p></div></aside>
+
+<h4>What to expect from a free model</h4>
+<p>Free models are smaller than the paid ones that built the alarm at the top of this mission. They can still do real work. Here, Alex asked a free model to add a button to the Blink circuit, in <b>Build</b> mode:</p>
+<div class="pair wn"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: A free model at work. It added the button and wrote the right code, but its drawing is untidy."><img src="img/free-c48.webp" width="1036" height="840" loading="lazy" alt="A free model at work. It added the button and wrote the right code, but its drawing is untidy."><span class="mark" style="left:1.54%;top:34.88%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:63.80%;top:34.88%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:13.13%;top:48.81%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:69.88%;top:6.43%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>A free model at work. It added the button and wrote the right code, but its drawing is untidy.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>The wire goes to the new button, which was placed off to the left. Press <b>Tidy</b> to bring everything into view</span></li><li data-n="2"><span class="num">2</span><span>GPIO2, as asked</span></li><li data-n="3"><span class="num">3</span><span>The original LED, now controlled by the button</span></li><li data-n="4"><span class="num">4</span><span><b>Tidy</b> arranges the parts neatly</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: It made a mistake (an extra LED), noticed, and removed it."><img src="img/free-c49.webp" width="498" height="460" loading="lazy" alt="It made a mistake (an extra LED), noticed, and removed it."><span class="mark" style="left:2.61%;top:37.61%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:2.61%;top:73.91%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:2.61%;top:94.57%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>It made a mistake (an extra LED), noticed, and removed it.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>What it did</span></li><li data-n="2"><span class="num">2</span><span>It spotted its own mistake…</span></li><li data-n="3"><span class="num">3</span><span>…and undid it</span></li></ol></figure></div>
+<aside class="box brain"><div class="box-h"><span class="ic" aria-hidden="true">🧠</span>You are still the engineer</div><div class="box-b">Free models are a bit slower and a bit messier, and sometimes they get things wrong. That's fine: you know how to check a circuit now. Read the code, look at the wires, press <b>Run</b> and test it. Paid models make fewer mistakes, but every AI needs checking.</div></aside>
+<details class="more"><summary>How much can I use the free models?</summary>
+<p>Each step the Assistant takes is one <b>request</b>. A small change is a few requests; a big <b>Auto</b> job can be 20 or more. OpenRouter lets a free account make a limited number of free requests every day (about 50, at the time of writing). That's enough for an afternoon of building. If you run out, it starts again the next day.</p>
+<ul><li><i>“The AI service is busy or out of quota (429)”</i>: lots of people are using that free model, or you've used today's requests. Wait a minute, or choose a different free model.</li>
+<li><i>“No endpoints found matching your data policy”</i>: some free models only work when the account allows them. A grown-up can change this on OpenRouter's <b>Settings → Privacy</b> page. Or just pick another model.</li></ul></details>
+<aside class="box uhoh"><div class="box-h"><span class="ic" aria-hidden="true">🛟</span>Keep your key secret</div><div class="box-b"><ul><li>A key is like a password. Don't share it, post it, or put it in a screenshot.</li>
+<li>Circuitville never saves the key in your circuit files, so you can share your <code>.circuitville</code> files safely.</li>
+<li>If a key gets out, delete it on the provider's website and make a new one.</li>
+<li>Error message <i>“The provider rejected the API key”</i>? The key was copied wrongly or deleted. Paste it again.</li></ul></div></aside>
+<details class="more"><summary>Other AI companies, and AI that runs on your own computer</summary>
+<p>Pick another provider from the list in the Assistant's settings. Each one has a <b>Get a key</b> link, and its own list of models to choose from:</p>
+<ul><li><b>Anthropic (Claude)</b>, <b>OpenAI</b>, <b>Google (Gemini)</b> and <b>Mistral</b> work the same way: make an account, create a key, paste it in. They are usually paid (a few cents per request) and need an adult with a payment card. Google gives a small free allowance. The paid models are the best circuit builders.</li>
+<li><b>Ollama</b> and <b>LM Studio</b> run an AI <b>on your own computer</b>: free, private, and no key needed. You install the program and download a model first. They need a fast computer, and small models are less good at building circuits.</li>
+<li>Grown-ups who prefer not to type the key into Circuitville can set it as an environment variable instead (for OpenRouter: <code>OPENROUTER_API_KEY</code>).</li></ul></details>
+<div class="quiz" id="q-teach"><div class="quiz-h">Quick check</div><p class="q">You want to <b>learn</b> how the Assistant would add a buzzer, before anything changes. Which mode do you pick?</p><div class="opts"><button class="opt" data-ok="0">Auto</button><button class="opt" data-ok="0">Build</button><button class="opt" data-ok="1">Teach</button></div><p class="why" hidden>In <b>Teach</b> mode the Assistant explains its plan as a proposal, and nothing changes until you click <b>Accept</b>.</p></div>
+<div class="quiz" id="q-key"><div class="quiz-h">Quick check</div><p class="q">A friend asks for your API key so they can try the Assistant. What do you do?</p><div class="opts"><button class="opt" data-ok="0">Send it to them</button><button class="opt" data-ok="1">Keep it secret: it&#x27;s like a password</button><button class="opt" data-ok="0">Post it in the class chat so everyone can use it</button></div><p class="why" hidden>An API key is a secret. Anyone who has it can use up your free requests, or spend money if the account has any. Your friend can make their own free key.</p></div>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🤖</div><div><b>Mission complete!</b><br>You have an <b>AI co-engineer</b>, and you know how to check its work.</div></div><div class="foot-row"><button class="done-btn" data-mission="ai"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#quest">Next: Mission 12 · 🏆 Level Up with Quest →</a></div></footer>
+</section><section class="mission" id="quest" data-mission="quest">
+<header class="m-head"><div class="m-num">Mission 12</div><h2><span aria-hidden="true">🏆</span> Level Up with Quest</h2>
+<div class="m-meta"><span>⏱ about 8 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>How the Quest map works</li><li>Stars, XP, ranks and trophies</li><li>The daily streak and daily review (and why they help)</li></ul></div></header>
+
+<p class="lead">You've learned the basics. The <b>Quest</b> has 14 worlds and 74 levels to make you a real expert, one small step at a time.</p>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Quest map. Alex has a 5-day streak and is working through Spark Valley."><img src="img/B10.webp" width="1920" height="1200" loading="lazy" alt="The Quest map. Alex has a 5-day streak and is working through Spark Valley."><span class="mark" style="left:14.69%;top:24.33%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:26.04%;top:24.50%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:35.94%;top:24.33%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:48.96%;top:24.33%" data-n="4" aria-hidden="true">4</span><span class="mark" style="left:31.46%;top:47.33%" data-n="5" aria-hidden="true">5</span><span class="mark" style="left:68.75%;top:46.33%" data-n="6" aria-hidden="true">6</span><span class="mark" style="left:78.54%;top:58.50%" data-n="7" aria-hidden="true">7</span><span class="mark" style="left:76.04%;top:78.25%" data-n="8" aria-hidden="true">8</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The Quest map. Alex has a 5-day streak and is working through Spark Valley.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Your <b>streak</b>: days in a row you learned something</span></li><li data-n="2"><span class="num">2</span><span>XP: experience points</span></li><li data-n="3"><span class="num">3</span><span><b>Daily review</b>: quick questions from old levels</span></li><li data-n="4"><span class="num">4</span><span>Your trophy collection</span></li><li data-n="5"><span class="num">5</span><span>The <b>worlds</b>. Earn stars to unlock new ones</span></li><li data-n="6"><span class="num">6</span><span>Levels and the stars you earned</span></li><li data-n="7"><span class="num">7</span><span><b>Up next</b>: the next level to play</span></li><li data-n="8"><span class="num">8</span><span>Start it!</span></li></ol></figure>
+<h3>Four kinds of level</h3>
+<table class="moves">
+<tr><th>Type</th><th>You…</th></tr>
+<tr><td><b>Build</b></td><td>make a circuit that reaches the goals</td></tr>
+<tr><td><b>Predict</b></td><td>guess a number (like a current) <i>before</i> Circuitville shows you</td></tr>
+<tr><td><b>Fix</b></td><td>find and repair a broken circuit</td></tr>
+<tr><td><b>Remix</b></td><td>change some code to make it do something new</td></tr>
+</table>
+<p>Each level starts with a short lesson (two or three pages) that teaches just what you need:</p>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: A level&#x27;s mini-lesson. Use Next →, or Skip if you already know it."><img src="img/m8-level-tut-c51.webp" width="826" height="395" loading="lazy" alt="A level&#x27;s mini-lesson. Use Next →, or Skip if you already know it."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>A level's mini-lesson. Use <b>Next →</b>, or <b>Skip</b> if you already know it.</figcaption></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Then the level card shows your goals. They tick as you go."><img src="img/m8-level-c52.webp" width="868" height="601" loading="lazy" alt="Then the level card shows your goals. They tick as you go."><span class="mark" style="left:25.89%;top:49.45%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:20.94%;top:88.35%" data-n="2" aria-hidden="true">2</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Then the level card shows your goals. They tick as you go.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Goals</span></li><li data-n="2"><span class="num">2</span><span>Free first hint</span></li></ol></figure></div>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Two stars out of three: still a win! Replay later to get the third."><img src="img/m8-win-c53.webp" width="790" height="714" loading="lazy" alt="Two stars out of three: still a win! Replay later to get the third."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Two stars out of three: still a win! Replay later to get the third.</figcaption></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Every world ends with a BOSS level that mixes everything from that world."><img src="img/m8-torch-win-c54.webp" width="790" height="714" loading="lazy" alt="Every world ends with a BOSS level that mixes everything from that world."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Every world ends with a <b>BOSS</b> level that mixes everything from that world.</figcaption></figure></div>
+<h3>Trophies and your parts collection</h3>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: 36 trophies, each for something you really learned, not just for clicking."><img src="img/m8-trophies-c55.webp" width="996" height="816" loading="lazy" alt="36 trophies, each for something you really learned, not just for clicking."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>36 trophies, each for something you really learned, not just for clicking.</figcaption></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Every new part you use joins your collection. Can you find all 126?"><img src="img/m8-parts-c56.webp" width="996" height="816" loading="lazy" alt="Every new part you use joins your collection. Can you find all 126?"><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Every new part you use joins your collection. Can you find all 126?</figcaption></figure></div>
+<h3>Streaks and the daily review</h3>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The Daily review brings back questions from levels you finished days ago."><img src="img/m8-review-c57.webp" width="790" height="438" loading="lazy" alt="The Daily review brings back questions from levels you finished days ago."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The Daily review brings back questions from levels you finished days ago.</figcaption></figure>
+<aside class="box brain"><div class="box-h"><span class="ic" aria-hidden="true">🧠</span>Why come back tomorrow?</div><div class="box-b"><p>Your brain forgets things on a schedule, a bit like a leaking bucket. If you remember something again just as it's starting to fade, it sticks for much longer. That's why the daily review asks you old questions after 1, 3, 7, 14 and 30 days. Scientists call this <b>spaced repetition</b>.</p><p>Five minutes a day beats one hour once a week. And if you miss a day, a <b>streak freeze</b> keeps your streak safe. Nobody is perfect!</p></div></aside>
+
+<footer class="m-foot"><div class="earned"><div class="sticker" aria-hidden="true">🏆</div><div><b>Mission complete!</b><br>You know how to level up. See you in the Quest!</div></div><div class="foot-row"><button class="done-btn" data-mission="quest"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#yours">Next: Mission 13 · 🎨 Make It Yours →</a></div></footer>
+</section><section class="mission" id="yours" data-mission="yours">
+<header class="m-head"><div class="m-num">Mission 13</div><h2><span aria-hidden="true">🎨</span> Make It Yours</h2>
+<div class="m-meta"><span>⏱ about 6 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>Themes, text size and comfort settings</li><li>Moving panels around</li><li>Getting help: Docs and the Assistant</li></ul></div></header>
+
+<p class="lead">Circuitville should feel comfortable for <i>you</i>. Click the ⚙ gear in the toolbar to open <b>Settings</b>.</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Settings: make the text bigger, choose comfort options, and pick a theme."><img src="img/m9-settings-c58.webp" width="584" height="645" loading="lazy" alt="Settings: make the text bigger, choose comfort options, and pick a theme."><span class="mark" style="left:65.89%;top:25.12%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:86.05%;top:38.44%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:70.60%;top:82.41%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Settings: make the text bigger, choose comfort options, and pick a theme.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span><b>Text size</b>: bigger or smaller</span></li><li data-n="2"><span class="num">2</span><span>High contrast, colour-blind safe colours, less motion</span></li><li data-n="3"><span class="num">3</span><span><b>Themes</b></span></li></ol></figure>
+<div class="themes">
+<figure class="shot quarter"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Daylight"><img src="img/m9-theme-daylight.webp" width="1650" height="1050" loading="lazy" alt="Daylight"><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Daylight</figcaption></figure><figure class="shot quarter"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Blueprint"><img src="img/m9-theme-blueprint.webp" width="1650" height="1050" loading="lazy" alt="Blueprint"><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Blueprint</figcaption></figure><figure class="shot quarter"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Sunset"><img src="img/m9-theme-sunset.webp" width="1650" height="1050" loading="lazy" alt="Sunset"><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Sunset</figcaption></figure><figure class="shot quarter"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Terminal"><img src="img/m9-theme-terminal.webp" width="1650" height="1050" loading="lazy" alt="Terminal"><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Terminal</figcaption></figure>
+</div>
+<aside class="box tip"><div class="box-h"><span class="ic" aria-hidden="true">🎯</span>Colour-blind? Turn on colour-blind safe colours</div><div class="box-b">About 1 in 12 boys and 1 in 200 girls see red and green differently. This setting swaps them for blue and orange everywhere in Circuitville.</div></aside>
+<h3>Move the panels</h3>
+<p>Every panel (Parts, Inspector, Code, Console, Scope…) is a tab you can drag. Grab its tab and drop it on the left, right, bottom or middle, or pull it out into its own window. Circuitville remembers your layout.</p>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: While dragging a tab, Circuitville shows where it can go."><img src="img/m9-drag.webp" width="1650" height="1050" loading="lazy" alt="While dragging a tab, Circuitville shows where it can go."><span class="mark" style="left:49.90%;top:34.38%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:88.23%;top:49.11%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:49.90%;top:83.32%" data-n="3" aria-hidden="true">3</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>While dragging a tab, Circuitville shows where it can go.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span>Drop here: main area</span></li><li data-n="2"><span class="num">2</span><span>Right side</span></li><li data-n="3"><span class="num">3</span><span>Bottom</span></li></ol></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Panels can float in their own windows, like this Scope."><img src="img/m9-float.webp" width="1650" height="1050" loading="lazy" alt="Panels can float in their own windows, like this Scope."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Panels can float in their own windows, like this Scope.</figcaption></figure></div>
+<h3>Need help?</h3>
+<div class="pair"><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Docs: short, clear pages about every idea and every part."><img src="img/m9-docs-c65.webp" width="619" height="670" loading="lazy" alt="Docs: short, clear pages about every idea and every part."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Docs</b>: short, clear pages about every idea and every part.</figcaption></figure><figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Assistant: ask questions, or build whole circuits by chat (see Mission 11)."><img src="img/m9-assistant-c66.webp" width="636" height="842" loading="lazy" alt="Assistant: ask questions, or build whole circuits by chat (see Mission 11)."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Assistant</b>: ask questions, or build whole circuits by chat (see <a href="#ai">Mission 11</a>).</figcaption></figure></div>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Help → Keyboard shortcuts lists every shortcut."><img src="img/m9-keys-c67.webp" width="885" height="791" loading="lazy" alt="Help → Keyboard shortcuts lists every shortcut."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Help → Keyboard shortcuts lists every shortcut.</figcaption></figure>
+
+<footer class="m-foot"><div class="foot-row"><button class="done-btn" data-mission="yours"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button><a class="next" href="#share">Next: Mission 14 · 💾 Save, Share and Show Off →</a></div></footer>
+</section><section class="mission" id="share" data-mission="share">
+<header class="m-head"><div class="m-num">Mission 14</div><h2><span aria-hidden="true">💾</span> Save, Share and Show Off</h2>
+<div class="m-meta"><span>⏱ about 6 min</span></div>
+<div class="learn"><b>You will learn</b><ul><li>Saving and opening your circuits</li><li>Exporting pictures and printing</li><li>Where to find all 95 guided projects</li></ul></div></header>
+
+<p class="lead">You built something awesome. Don't lose it!</p>
+<figure class="shot medium"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: The File menu."><img src="img/C4-c68.webp" width="1000" height="850" loading="lazy" alt="The File menu."><span class="mark" style="left:38.00%;top:28.00%" data-n="1" aria-hidden="true">1</span><span class="mark" style="left:38.00%;top:46.82%" data-n="2" aria-hidden="true">2</span><span class="mark" style="left:38.00%;top:52.47%" data-n="3" aria-hidden="true">3</span><span class="mark" style="left:38.00%;top:60.12%" data-n="4" aria-hidden="true">4</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>The File menu.</figcaption><ol class="legend"><li data-n="1"><span class="num">1</span><span><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Your circuit becomes a <code>.circuitville</code> file</span></li><li data-n="2"><span class="num">2</span><span><b>Export</b>: a picture, the code, a drawing for a worksheet…</span></li><li data-n="3"><span class="num">3</span><span><b>Print schematic</b>: a clean diagram for your poster</span></li><li data-n="4"><span class="num">4</span><span>All the guided projects</span></li></ol></figure>
+<p>The title bar shows a <b>*</b> when you have unsaved changes, and Circuitville asks before closing if you forgot to save. It also autosaves in the background, so a crash doesn't lose your work.</p>
+<h3>The other menus at a glance</h3>
+<div class="themes">
+<figure class="shot quarter"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Edit: undo, copy, paste, tidy up the parts."><img src="img/C5-c69.webp" width="560" height="620" loading="lazy" alt="Edit: undo, copy, paste, tidy up the parts."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Edit</b>: undo, copy, paste, tidy up the parts.</figcaption></figure>
+<figure class="shot quarter"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: View: circuit or breadboard, zoom, focus, themes."><img src="img/C6-c70.webp" width="620" height="680" loading="lazy" alt="View: circuit or breadboard, zoom, focus, themes."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>View</b>: circuit or breadboard, zoom, focus, themes.</figcaption></figure>
+<figure class="shot quarter"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Simulation: run, stop, pause the clock, slow motion."><img src="img/C7-c71.webp" width="620" height="520" loading="lazy" alt="Simulation: run, stop, pause the clock, slow motion."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Simulation</b>: run, stop, pause the clock, slow motion.</figcaption></figure>
+<figure class="shot quarter"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Help: this Field Guide, getting started, ideas, shortcuts."><img src="img/C8-c72.webp" width="760" height="460" loading="lazy" alt="Help: this Field Guide, getting started, ideas, shortcuts."><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Help</b>: this Field Guide, getting started, ideas, shortcuts.</figcaption></figure>
+</div>
+<aside class="box tip"><div class="box-h"><span class="ic" aria-hidden="true">🎯</span>Slow motion!</div><div class="box-b">Something happens too fast to see? Use <b>Simulation → Speed</b> to slow time down, or <b>Pause the clock</b> (<kbd>Space</kbd>) and <b>Step</b> (<kbd>F10</kbd>) through it 10 milliseconds at a time.</div></aside>
+<h3>95 guided projects</h3>
+<figure class="shot wide"><div class="frame" tabindex="0" role="button" aria-label="Enlarge: Projects ▾ opens the list: Basic Electronics (no Raspberry Pi needed) and the Starter Kit. Search for anything: servo, buzzer, dice, thermometer…"><img src="img/m8-projects-c73.webp" width="1168" height="361" loading="lazy" alt="Projects ▾ opens the list: Basic Electronics (no Raspberry Pi needed) and the Starter Kit. Search for anything: servo, buzzer, dice, thermometer…"><span class="zoom" aria-hidden="true">⤢</span></div><figcaption><b>Projects ▾</b> opens the list: <i>Basic Electronics</i> (no Raspberry Pi needed) and the <i>Starter Kit</i>. Search for anything: <i>servo, buzzer, dice, thermometer…</i></figcaption></figure>
+<aside class="box story"><div class="box-h"><span class="ic" aria-hidden="true">🦉</span>What will you build next?</div><div class="box-b">Alex's little brother has started his own project: a <b>reaction timer game</b> to prove he's faster than Alex. (Search <i>reaction</i> in Projects.) Other favourites: a <b>dice</b>, a <b>parking sensor</b>, a <b>thermometer</b>, a <b>weather station</b> and <b>traffic lights</b>.</div></aside>
+
+<footer class="m-foot"><div class="foot-row"><button class="done-btn" data-mission="share"><span class="tick">✓</span> <span class="lbl">I did this mission</span></button></div></footer>
+</section>
+
+<section class="mission appendix" id="cheats"><header class="m-head"><div class="m-num">Cheat sheet</div><h2>★ The one-page cheat sheet</h2><p>Print this page and keep it next to your computer.</p></header>
+<div class="cheat-grid">
+<div class="cheat"><h3>The 6 moves</h3><ol>
+<li><b>Add a part</b>: drag it from the Parts list onto the canvas.</li>
+<li><b>Wire</b>: drag from one dot to another dot.</li>
+<li><b>Inspect</b>: click a part to see its live numbers.</li>
+<li><b>Run</b>: ▶ Run (<kbd>F5</kbd>) starts your code.</li>
+<li><b>Check</b>: read the Problems tab.</li>
+<li><b>Undo</b>: <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Always.</li></ol></div>
+<div class="cheat"><h3>The 5 big ideas</h3><ol>
+<li>Electricity needs a complete <b>loop</b>.</li>
+<li>Every LED needs a <b>resistor</b>, and must be the right way round.</li>
+<li><b>Voltage</b> is the push, <b>current</b> is the flow.</li>
+<li><b>GPIO</b> pins are switches your code controls.</li>
+<li><b>Inputs</b> tell, <b>outputs</b> do; <code>if</code> decides.</li></ol></div>
+<div class="cheat"><h3>Python you know now</h3>
+<pre>from gpiozero import LED, Button
+led = LED(17)
+led.on()      led.off()
+sleep(1)
+while True:
+    ...
+if switch.is_pressed:
+    ...
+else:
+    ...
+button.when_pressed = led.on
+print("Hello!")</pre></div>
+<div class="cheat"><h3>Keyboard shortcuts</h3><table class="keys"><tr><td><kbd>Ctrl</kbd><kbd>N</kbd></td><td>New circuit</td></tr><tr><td><kbd>Ctrl</kbd><kbd>O</kbd></td><td>Open</td></tr><tr><td><kbd>Ctrl</kbd><kbd>S</kbd></td><td>Save</td></tr><tr><td><kbd>Ctrl</kbd><kbd>Z</kbd></td><td>Undo</td></tr><tr><td><kbd>Ctrl</kbd><kbd>Y</kbd></td><td>Redo</td></tr><tr><td><kbd>Ctrl</kbd><kbd>C</kbd><kbd> / </kbd><kbd>Ctrl</kbd><kbd>V</kbd></td><td>Copy / paste parts</td></tr><tr><td><kbd>Ctrl</kbd><kbd>D</kbd></td><td>Duplicate</td></tr><tr><td><kbd>Del</kbd></td><td>Delete</td></tr><tr><td><kbd>F</kbd></td><td>Fit everything in view</td></tr><tr><td><kbd>F5</kbd></td><td>Run the program</td></tr><tr><td><kbd>Shift</kbd><kbd>F5</kbd></td><td>Stop</td></tr><tr><td><kbd>Space</kbd></td><td>Pause the clock</td></tr><tr><td><kbd>F10</kbd></td><td>Step 10 ms</td></tr><tr><td><kbd>Ctrl</kbd><kbd>P</kbd></td><td>Guided projects</td></tr><tr><td><kbd>Ctrl</kbd><kbd>F</kbd></td><td>Find in code</td></tr><tr><td><kbd>F1</kbd></td><td>Getting started</td></tr></table></div>
+</div></section>
+
+<section class="mission appendix" id="uhoh"><header class="m-head"><div class="m-num">Help</div><h2>🛟 Uh-oh! Something isn't working</h2><p>Don't panic. Every engineer has a list like this.</p></header>
+<table class="moves big"><tr><td><b>The LED doesn't light</b></td><td>Check the Problems tab. Then: is the loop complete? Is the LED the right way round? Is there a resistor? Is the program running?</td></tr><tr><td><b>I can't make a wire, the canvas moves instead</b></td><td>You started the drag on the background, not on a dot. Zoom in and start exactly on a part's round dot.</td></tr><tr><td><b>I moved a part by accident</b></td><td>Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo.</td></tr><tr><td><b>I can't find my circuit</b></td><td>Press <kbd>F</kbd> to fit everything in view.</td></tr><tr><td><b>The program says there's an error</b></td><td>Read the red line in the Console; click the line number. Check spelling, capitals, brackets and the colon at the end of <code>while</code> / <code>if</code> lines.</td></tr><tr><td><b>Nothing happens when I press Run</b></td><td>Is there a Raspberry Pi on the canvas? Circuits without a Pi don't need Run: they work straight away.</td></tr><tr><td><b>The program never stops</b></td><td>That's normal for <code>while True:</code> loops and <code>pause()</code>. Click <b>■ Stop</b>.</td></tr><tr><td><b>The text is too small</b></td><td>Settings (⚙) → Text size.</td></tr><tr><td><b>I lost a panel</b></td><td>View → Panels lets you bring any panel back.</td></tr></table>
+<aside class="box tip"><div class="box-h"><span class="ic" aria-hidden="true">🎯</span>The golden rule</div><div class="box-b">When something is wrong, <b>read the Problems tab first</b>. Circuitville checks your circuit all the time and explains every problem in plain words, usually with a <b>Show me</b> button and often a one-click fix.</div></aside>
+</section>
+
+<section class="mission appendix" id="glossary"><header class="m-head"><div class="m-num">Word list</div><h2>A Word list</h2></header><dl class="gloss"><dt>Anode / cathode</dt><dd>The + leg (long leg) and − side (flat edge) of an LED or diode.</dd><dt>API key</dt><dd>A secret password that lets Circuitville use an AI company's computers. Keep it private!</dd><dt>Breadboard</dt><dd>A board with holes for building circuits without soldering. Holes in the same short row are joined underneath.</dd><dt>Circuit</dt><dd>A complete loop that electricity can flow around.</dd><dt>Comment</dt><dd>A note in code for humans, after a <code>#</code>. The computer ignores it.</dd><dt>Console</dt><dd>The panel where your program's messages (from <code>print</code>) appear.</dd><dt>Current</dt><dd>How much electricity flows. Measured in amps (A) or milliamps (mA).</dd><dt>Diode</dt><dd>A part that lets current flow only one way.</dd><dt>Event</dt><dd>Something that happens (a press, a motion) that your code can react to.</dd><dt>GND (ground)</dt><dd>The 0-volt side of a circuit: where current returns.</dd><dt>GPIO</dt><dd>General Purpose Input/Output: Raspberry Pi pins your code controls. Outputs switch on/off; inputs listen.</dd><dt>HIGH / LOW</dt><dd>A pin at 3.3 V (on) or 0 V (off).</dd><dt>Indent</dt><dd>Pushing a line of code in by 4 spaces, to show it belongs to the line with the <code>:</code> above.</dd><dt>Input / output</dt><dd>Inputs tell the Pi things (buttons, sensors). Outputs do things (LEDs, buzzers).</dd><dt>LED</dt><dd>Light-Emitting Diode: a small light that only works one way round.</dd><dt>Library</dt><dd>A toolbox of ready-made code, like <code>gpiozero</code>. You take tools out with <code>import</code>.</dd><dt>Loop</dt><dd>Code that repeats. <code>while True:</code> repeats forever.</dd><dt>Ohm (Ω)</dt><dd>The unit of resistance. kΩ means ×1000.</dd><dt>PIR sensor</dt><dd>A sensor that notices the warmth of something moving.</dd><dt>Port</dt><dd>A connection dot on a part, where wires attach.</dd><dt>Program</dt><dd>A list of instructions a computer follows in order, exactly as written.</dd><dt>PWM</dt><dd>Switching a pin on/off very fast to make something look half-on (dimming).</dd><dt>Python</dt><dd>A popular programming language: a way of writing instructions that people and computers can both read.</dd><dt>Raspberry Pi</dt><dd>A small, cheap computer with 40 pins for connecting electronics.</dd><dt>Resistor</dt><dd>A part that limits how much current flows. Protects LEDs.</dd><dt>Short circuit</dt><dd>A path with almost no resistance between + and −. Dangerous in real life!</dd><dt>Simulator</dt><dd>A program that copies how something real behaves.</dd><dt>Variable</dt><dd>A name you give to a thing in your code, like <code>led</code> in <code>led = LED(17)</code>.</dd><dt>Voltage</dt><dd>The electrical push. Measured in volts (V).</dd></dl></section>
+
+<section class="mission appendix" id="adults"><header class="m-head"><div class="m-num">For grown-ups</div><h2>i For teachers &amp; parents</h2></header>
+<p><b>What this guide is.</b> A self-paced, story-driven path through Circuitville for learners aged about 11 to 14. Fourteen short missions (10 to 20 minutes each) build towards one meaningful project, an intruder alarm, so that every new idea has a purpose. Each mission states its goals up front, teaches with annotated screenshots of the real program, includes hands-on "Try it" tasks, a "Predict first" moment, troubleshooting, and a one-question check.</p>
+<p><b>The learning design, briefly.</b></p>
+<ul>
+<li><b>One idea at a time.</b> Each mission introduces one new concept and reuses the earlier ones (the button mission reuses the LED; the alarm reuses everything).</li>
+<li><b>Purpose before detail.</b> The story (protecting a snack stash) gives every concept a reason to exist; the finished gadget is shown on the first page.</li>
+<li><b>Prediction and retrieval.</b> "Predict first" boxes and Quick checks make learners commit to an answer before seeing it; Circuitville's own Quest does the same, and its daily review spaces questions over 1 to 30 days.</li>
+<li><b>Mistakes are normal.</b> Mission 4 is entirely about errors. Circuitville explains every problem in plain language and the guide frames debugging as detective work.</li>
+<li><b>Low reading load.</b> Short sentences, terms defined on first use, a word list, and callout numbers that match the legend under each picture.</li>
+<li><b>Accessibility.</b> A legible typeface, adjustable text size, light/dark modes, alt text on every picture, keyboard-reachable controls; Circuitville itself has colour-blind-safe colours, high contrast, reduced motion and text scaling.</li>
+</ul>
+<p><b>Classroom tips.</b> Pair learners ("driver" uses the mouse, "navigator" reads the guide; swap every mission). Ask pairs to predict out loud. Mission 10 makes a good showcase: each pair demos their alarm and one change they made. The Breadboard view's Build guide lets you move to real hardware with the same circuit.</p>
+<p><b>Progress.</b> The ✓ buttons at the end of each mission are stored only in this browser, on this computer. Circuitville's own stars, trophies and streak are stored per player in Circuitville.</p>
+<p class="small">Screenshots were taken from Circuitville 0.1.0 running on Linux, except the AI Assistant sessions in Mission 11, which were recorded with an earlier version. On Windows and macOS the window looks the same apart from the title bar.</p>
+</section>
+<footer class="end">Made for curious engineers. Circuitville is free and open source (Apache-2.0). Screenshots: Circuitville 0.1.0.</footer>
+</main>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged picture"><button class="lb-close" aria-label="Close">✕</button><div class="lb-inner"></div></div>
+<script>(function () {
+  var root = document.documentElement;
+  function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  // text size and theme
+  var fs = load("pg-fs", 18), theme = load("pg-theme", null);
+  function applyFs() { root.style.setProperty("--fs", fs + "px"); }
+  applyFs();
+  if (theme) root.setAttribute("data-theme", theme);
+  document.querySelectorAll(".tools button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var a = b.getAttribute("data-act");
+      if (a === "bigger") fs = Math.min(26, fs + 2);
+      if (a === "smaller") fs = Math.max(14, fs - 2);
+      if (a === "theme") {
+        var dark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        theme = dark ? "light" : "dark"; root.setAttribute("data-theme", theme); save("pg-theme", theme);
+      }
+      applyFs(); save("pg-fs", fs);
+    });
+  });
+
+  // mobile menu
+  var side = document.querySelector(".side"), mb = document.querySelector(".menu-btn");
+  mb.addEventListener("click", function () { var o = side.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+  side.addEventListener("click", function (e) { if (e.target.closest("a")) side.classList.remove("open"); });
+
+  // progress
+  var done = load("pg-done", {});
+  var total = document.querySelectorAll("section.mission[data-mission]:not(.appendix)").length;
+  function render() {
+    var n = 0;
+    document.querySelectorAll(".done-btn").forEach(function (b) {
+      var on = !!done[b.dataset.mission]; if (on) n++;
+      b.classList.toggle("on", on);
+      b.querySelector(".lbl").textContent = on ? "Mission done!" : "I did this mission";
+    });
+    document.querySelectorAll(".side a[data-mission]").forEach(function (a) { a.classList.toggle("done", !!done[a.dataset.mission]); });
+    document.querySelectorAll(".piece").forEach(function (p) { p.classList.toggle("got", !!done[p.dataset.mission]); });
+    document.querySelector(".prog-n").textContent = n + " / " + total;
+    document.querySelector(".bar i").style.width = (100 * n / total) + "%";
+  }
+  document.querySelectorAll(".done-btn").forEach(function (b) {
+    b.addEventListener("click", function () { done[b.dataset.mission] = !done[b.dataset.mission]; save("pg-done", done); render(); });
+  });
+  render();
+
+  // current section in the sidebar
+  var links = {};
+  document.querySelectorAll(".side a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          Object.values(links).forEach(function (a) { a.classList.remove("cur"); });
+          var a = links[e.target.id]; if (a) a.classList.add("cur");
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("section.mission").forEach(function (s) { io.observe(s); });
+  }
+
+  // legend <-> marker highlight
+  document.querySelectorAll("figure.shot").forEach(function (f) {
+    f.querySelectorAll(".legend li").forEach(function (li) {
+      var m = f.querySelector('.mark[data-n="' + li.dataset.n + '"]');
+      if (!m) return;
+      li.addEventListener("mouseenter", function () { m.classList.add("big"); });
+      li.addEventListener("mouseleave", function () { m.classList.remove("big"); });
+    });
+  });
+
+  // quizzes
+  document.querySelectorAll(".quiz").forEach(function (q) {
+    var why = q.querySelector(".why"), base = why.innerHTML;
+    q.querySelectorAll(".opt").forEach(function (o) {
+      o.addEventListener("click", function () {
+        if (o.dataset.ok === "1") {
+          q.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("wrong"); });
+          o.classList.add("right"); why.classList.remove("try-again"); why.innerHTML = "✅ Yes! " + base; why.hidden = false;
+        } else {
+          o.classList.remove("wrong"); void o.offsetWidth; o.classList.add("wrong");
+          why.classList.add("try-again"); why.innerHTML = "Not quite, and that's OK. Have another look and try again!"; why.hidden = false;
+        }
+      });
+    });
+  });
+
+  // lightbox
+  var lb = document.querySelector(".lightbox"), inner = lb.querySelector(".lb-inner"), last = null;
+  function open(frame) {
+    last = frame;
+    var img = frame.querySelector("img").cloneNode(); img.removeAttribute("loading");
+    inner.innerHTML = ""; inner.appendChild(img);
+    frame.querySelectorAll(".mark").forEach(function (m) { inner.appendChild(m.cloneNode(true)); });
+    lb.hidden = false; lb.querySelector(".lb-close").focus();
+  }
+  function close() { lb.hidden = true; inner.innerHTML = ""; if (last) last.focus(); }
+  document.querySelectorAll("figure.shot .frame").forEach(function (f) {
+    f.addEventListener("click", function () { open(f); });
+    f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(f); } });
+  });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest(".lb-close")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) close(); });
+})();
+</script>
+</body></html>

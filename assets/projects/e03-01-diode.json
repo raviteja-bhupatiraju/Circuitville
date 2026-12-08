@@ -1,0 +1,211 @@
+{
+ "id": "e03-01-diode",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E3.1",
+ "chapter": "Diodes and LEDs",
+ "chapter_no": 3,
+ "order": 1,
+ "level": 2,
+ "title": "The diode: a one-way valve",
+ "summary": "A diode lets current through in one direction only, and drops about 0.65 V while it does.",
+ "parts": [
+  "1× Battery 9 V",
+  "2× Diode (1N4007)",
+  "2× Resistor 1 kΩ",
+  "2× Ammeter",
+  "2× Voltmeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → D1 + anode",
+  "D1 − cathode → R1 A",
+  "R1 B → AM1 + (current in)",
+  "AM1 − (current out) → BT1 − (negative, 0 V)",
+  "VM1 + (red probe) → D1 + anode",
+  "VM1 − (black probe) → D1 − cathode",
+  "BT1 + (positive) → D2 − cathode",
+  "D2 + anode → R2 A",
+  "R2 B → AM2 + (current in)",
+  "AM2 − (current out) → BT1 − (negative, 0 V)",
+  "VM2 + (red probe) → D2 − cathode",
+  "VM2 − (black probe) → D2 + anode"
+ ],
+ "lesson": "# The diode: a one-way valve\n\n*Basic Electronics · Chapter 3: Diodes and LEDs · Level 2/3*\n\n> A diode lets current through in one direction only, and drops about 0.65 V while it does.\n\n## You will learn\n- What a diode does\n- Forward and reverse bias\n- The 0.65 V forward voltage drop\n\n## What you need\n- 1× Battery 9 V\n- 2× Diode (1N4007)\n- 2× Resistor 1 kΩ\n- 2× Ammeter\n- 2× Voltmeter\n\n## How it works\nA **diode** is a one-way valve for current. Its two legs are the **anode (+)** and the **cathode (−, the end with the stripe)**. Current can flow from anode to cathode but not back.\n\nHere are two identical branches. In the **top branch** the diode points the right way (**forward biased**): it conducts, with about **0.65 V** across it, and the current is `(9 − 0.65) ÷ 1 kΩ ≈ 8.3 mA`.\n\nIn the **bottom branch** the diode is turned round (**reverse biased**): no current flows at all, so there is no drop across the resistor and the **whole 9 V** appears across the diode.\n\nAn LED is a diode that also gives off light. Diodes are used to protect circuits from wrong-way voltages, and to stop current flowing backwards.\n\n## Wiring\n1. BT1 + (positive) → D1 + anode\n2. D1 − cathode → R1 A\n3. R1 B → AM1 + (current in)\n4. AM1 − (current out) → BT1 − (negative, 0 V)\n5. VM1 + (red probe) → D1 + anode\n6. VM1 − (black probe) → D1 − cathode\n7. BT1 + (positive) → D2 − cathode\n8. D2 + anode → R2 A\n9. R2 B → AM2 + (current in)\n10. AM2 − (current out) → BT1 − (negative, 0 V)\n11. VM2 + (red probe) → D2 − cathode\n12. VM2 − (black probe) → D2 + anode\n\n## Key ideas\n- Forward bias — anode more positive than cathode: conducts, drops about 0.65 V\n- Reverse bias — the opposite: blocks\n- Arrow — the diode symbol's triangle points in the direction current can flow\n\n## Try this\n- Compare the two ammeters: 8.3 mA and 0 mA.\n- Compare the two voltmeters: 0.65 V and 9 V.\n- Change the battery to 5 V. The forward drop barely changes: it is almost constant.\n- Put two diodes in series in the top branch. What is the total forward drop?\n\n## Common mistakes\n- Wiring a diode backwards and wondering why nothing flows.\n- Expecting a diode to drop the full battery voltage when forward biased: it only drops about 0.65 V, so a series resistor is needed.\n\n## Read more\n- `components/diode` (Docs tab)\n",
+ "stretch": [
+  "Put two diodes in series in the top branch. What is the total forward drop?",
+  "Compare the two ammeters: 8.3 mA and 0 mA.",
+  "Compare the two voltmeters: 0.65 V and 9 V.",
+  "Change the battery to 5 V. The forward drop barely changes: it is almost constant."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "da",
+    "type": "diode",
+    "params": {}
+   },
+   {
+    "id": "ra",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "aa",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "va",
+    "type": "voltmeter",
+    "params": {}
+   },
+   {
+    "id": "db",
+    "type": "diode",
+    "params": {}
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "ab",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "vb",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "da.anode"
+   ],
+   [
+    "da.cathode",
+    "ra.a"
+   ],
+   [
+    "ra.b",
+    "aa.in"
+   ],
+   [
+    "aa.out",
+    "bat.minus"
+   ],
+   [
+    "va.plus",
+    "da.anode"
+   ],
+   [
+    "va.minus",
+    "da.cathode"
+   ],
+   [
+    "bat.plus",
+    "db.cathode"
+   ],
+   [
+    "db.anode",
+    "rb.a"
+   ],
+   [
+    "rb.b",
+    "ab.in"
+   ],
+   [
+    "ab.out",
+    "bat.minus"
+   ],
+   [
+    "vb.plus",
+    "db.cathode"
+   ],
+   [
+    "vb.minus",
+    "db.anode"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 2× Diode (1N4007), 2× Resistor 1 kΩ, 2× Ammeter, 2× Voltmeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "diode": 2,
+     "resistor": 2,
+     "ammeter": 2,
+     "voltmeter": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Forward: current flows",
+   "text": "The top ammeter reads about **8 mA**.",
+   "check": {
+    "kind": "band",
+    "type": "ammeter",
+    "key": "ma",
+    "lo": 7.0,
+    "hi": 9.5
+   }
+  },
+  {
+   "title": "Forward: a small drop",
+   "text": "The top voltmeter reads about **0.65 V** across the diode.",
+   "check": {
+    "kind": "band",
+    "type": "voltmeter",
+    "key": "volts",
+    "lo": 0.5,
+    "hi": 0.9
+   }
+  },
+  {
+   "title": "Reverse: it blocks",
+   "text": "The bottom voltmeter reads about **9 V**: all the battery voltage appears across the blocking diode.",
+   "check": {
+    "kind": "band",
+    "type": "voltmeter",
+    "key": "volts",
+    "lo": 8.5,
+    "hi": 9.5
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 3,
+ "concepts": [
+  "components/diode"
+ ]
+}

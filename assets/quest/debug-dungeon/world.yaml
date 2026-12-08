@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: debug-dungeon
+order: 12
+title: Debug Dungeon
+tagline: Find the fault
+color: '#94a3b8'
+icon: ⚠
+requires_stars: 86
+story: 'Deep below, circuits are broken in every way you can imagine. Be a detective: read the symptoms,
+  find the cause, fix it.'

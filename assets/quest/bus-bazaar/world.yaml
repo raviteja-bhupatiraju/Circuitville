@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: bus-bazaar
+order: 10
+title: Chips and Displays
+tagline: Shift registers, displays and knobs
+color: '#2dd4bf'
+icon: ⇄
+requires_stars: 66
+story: Chips and displays help you do more with fewer pins. Meet shift registers, seven-segment digits
+  and rotary knobs.

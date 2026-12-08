@@ -1,0 +1,94 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w1-1-light-it
+world: spark-valley
+order: 1
+title: Light the LED
+type: build
+teaches:
+- led
+- resistor
+- circuit-loop
+story: The lamp has gone dark. Can you light it?
+briefing: Build a circuit that makes an **LED glow** with no errors. You need a battery, a resistor and
+  an LED.
+tutorial:
+- title: Current needs a loop
+  text: '**Electric current** flows out of the battery''s **+**, through the parts, and back to the **−**.
+    If the loop is broken, nothing happens.'
+- title: Why a resistor?
+  text: Once an LED starts to glow, it lets more and more current through. Without help, the LED **burns
+    out**. A **resistor** keeps the current at a safe level.
+- title: Build it
+  text: Put a battery, a resistor and an LED on the canvas. Wire them in one loop. The Problems list at
+    the bottom will tell you if something is wrong.
+recap: An LED needs a resistor in series, or too much current burns it out.
+quiz:
+  q: Why does the LED need a resistor?
+  options:
+  - To limit the current
+  - To make it a different colour
+  - To store charge
+  answer: 0
+  why: The resistor holds the current back so the LED is not damaged.
+start:
+  circuit: empty
+  pi: false
+  palette:
+    allow:
+    - battery
+    - resistor
+    - led
+goals:
+- id: parts
+  text: You used a battery and an LED
+  when:
+    kind: has_components
+    types:
+      battery: 1
+      led: 1
+- id: lit
+  text: The LED glows
+  when:
+    kind: lit_now
+    count: 1
+- id: safe
+  text: There are no errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings either
+  when:
+    kind: no_warnings
+- text: Use only 3 parts
+  when:
+    kind: parts_count
+    max: 3
+hints:
+- text: 'Wire it like a circle: battery + → resistor → LED → battery −.'
+  cost: 0
+- text: The LED has two ends. The current must go into the **anode** (+) end.
+  cost: 1
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  seconds: 2
+  stars: 3

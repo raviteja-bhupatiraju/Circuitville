@@ -1,0 +1,154 @@
+{
+ "id": "12-03-rotary-counter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Keypads, Dials, Pixels and Pictures",
+ "chapter_no": 12,
+ "order": 3,
+ "level": 2,
+ "title": "Rotary counter",
+ "summary": "Turn a knob with no end stops to count up and down; push it to reset.",
+ "parts": [
+  "1× Rotary encoder (KY-040)"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → ENC1 + (3V3)",
+  "Pi pin 9 (GND) → ENC1 GND",
+  "Pi pin 11 (GPIO17, BCM 17) → ENC1 CLK (A)",
+  "Pi pin 13 (GPIO27, BCM 27) → ENC1 DT (B)",
+  "Pi pin 15 (GPIO22, BCM 22) → ENC1 SW (button)"
+ ],
+ "lesson": "# Rotary counter\n\n*Circuitville Starter Kit · Chapter 12: Keypads, Dials, Pixels and Pictures · Level 2/3*\n\n> Turn a knob with no end stops to count up and down; push it to reset.\n\n## You will learn\n- Quadrature: two signals tell direction\n- Callbacks again: `when_rotated`\n- Lambda for tiny functions\n\n## What you need\n- 1× Rotary encoder (KY-040)\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nTurning the knob opens and closes two contacts, A and B, in a pattern. If A changes first you are turning one way; if B does, the other. gpiozero's `RotaryEncoder` watches both and keeps `steps`: it goes up one way and down the other. Select the encoder in Circuitville and use the ↻ ↺ ● buttons.\n\n## Wiring\n1. Pi pin 1 (3V3) → ENC1 + (3V3)\n2. Pi pin 9 (GND) → ENC1 GND\n3. Pi pin 11 (GPIO17, BCM 17) → ENC1 CLK (A)\n4. Pi pin 13 (GPIO27, BCM 27) → ENC1 DT (B)\n5. Pi pin 15 (GPIO22, BCM 22) → ENC1 SW (button)\n\n## The code, line by line\n```python\nfrom gpiozero import RotaryEncoder, Button\nfrom signal import pause\n\nencoder = RotaryEncoder(17, 27, max_steps=100)     # CLK and DT\npush = Button(22)\n\ndef show():\n    print(\"Count\", encoder.steps)\n\nencoder.when_rotated = show\npush.when_pressed = lambda: (setattr(encoder, \"steps\", 0), print(\"Reset\"))\nprint(\"Turn the knob\")\npause()\n```\n- `max_steps=100` — the count stays between -100 and 100\n- `encoder.steps` — the counted clicks\n\n## Try this\n- Print the direction as well.\n- Use `wrap=True` so the count loops.\n\n## Common mistakes\n- CLK and DT swapped (it counts backwards): swap the two pin numbers.\n- No power to the + pin.\n\n## Read more\n- `concepts/rotary-encoder` (Docs tab)\n",
+ "stretch": [
+  "Print the direction as well.",
+  "Use `wrap=True` so the count loops."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "enc",
+    "type": "rotary_encoder",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "enc.vcc"
+   ],
+   [
+    "c1.GND_9",
+    "enc.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "enc.clk"
+   ],
+   [
+    "c1.GPIO27",
+    "enc.dt"
+   ],
+   [
+    "c1.GPIO22",
+    "enc.sw"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import RotaryEncoder, Button\nfrom signal import pause\n\nencoder = RotaryEncoder(17, 27, max_steps=100)     # CLK and DT\npush = Button(22)\n\ndef show():\n    print(\"Count\", encoder.steps)\n\nencoder.when_rotated = show\npush.when_pressed = lambda: (setattr(encoder, \"steps\", 0), print(\"Reset\"))\nprint(\"Turn the knob\")\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Rotary encoder (KY-040). (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "rotary_encoder": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "rotary_encoder"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Count 3"
+     },
+     {
+      "kind": "console_contains",
+      "text": "Reset"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "action": [
+    "enc",
+    "cw"
+   ]
+  },
+  {
+   "at": 1.6,
+   "action": [
+    "enc",
+    "cw"
+   ]
+  },
+  {
+   "at": 2.2,
+   "action": [
+    "enc",
+    "cw"
+   ]
+  },
+  {
+   "at": 3.2,
+   "action": [
+    "enc",
+    "click"
+   ]
+  }
+ ],
+ "seconds": 6,
+ "concepts": [
+  "concepts/rotary-encoder"
+ ]
+}

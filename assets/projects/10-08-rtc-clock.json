@@ -1,0 +1,154 @@
+{
+ "id": "10-08-rtc-clock",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Analog and Buses",
+ "chapter_no": 10,
+ "order": 8,
+ "level": 3,
+ "title": "Real-time clock on the LCD",
+ "summary": "Read the time from a DS3231 clock chip and show it on the display.",
+ "parts": [
+  "1× DS3231 real-time clock",
+  "1× LCD 16×2 (I²C backpack)"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 3 (GPIO2, BCM 2) → U2 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U2 SCL",
+  "Pi pin 2 (5V) → U2 VCC",
+  "Pi pin 6 (GND) → U2 GND"
+ ],
+ "lesson": "# Real-time clock on the LCD\n\n*Circuitville Starter Kit · Chapter 10: Analog and Buses · Level 3/3*\n\n> Read the time from a DS3231 clock chip and show it on the display.\n\n## You will learn\n- Binary-coded decimal (BCD)\n- Bit shifting and masking\n- Reading registers in order\n\n## What you need\n- 1× DS3231 real-time clock\n- 1× LCD 16×2 (I²C backpack)\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe DS3231 keeps registers 0–6 for seconds, minutes, hours, weekday, date, month and year. Each is stored as **BCD**: the upper 4 bits are the tens digit and the lower 4 the ones, so `0x59` really means 59. `b >> 4` gives the tens, `b & 0x0F` the ones. Because the chip has a battery, it keeps the time while the Pi is off.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n2. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n3. Pi pin 1 (3V3) → U1 VCC\n4. Pi pin 6 (GND) → U1 GND\n5. Pi pin 3 (GPIO2, BCM 2) → U2 SDA\n6. Pi pin 5 (GPIO3, BCM 3) → U2 SCL\n7. Pi pin 2 (5V) → U2 VCC\n8. Pi pin 6 (GND) → U2 GND\n\n## The code, line by line\n```python\nimport smbus2\nfrom time import sleep\nfrom lcd import LCD1602\n\nbus = smbus2.SMBus(1)\nlcd = LCD1602(bus, 0x27)\n\ndef bcd(b):                                  # 0x59 means 59: one decimal digit per 4 bits\n    return (b >> 4) * 10 + (b & 0x0F)\n\nwhile True:\n    sec, minute, hour = (bcd(x) for x in bus.read_i2c_block_data(0x68, 0, 3))\n    text = f\"{hour:02d}:{minute:02d}:{sec:02d}\"\n    lcd.print(\"Clock (UTC)\", line=0)\n    lcd.print(text, line=1)\n    print(text)\n    sleep(1)\n```\n- `bcd(b)` — converts one BCD byte to a normal number\n- `read_i2c_block_data(0x68, 0, 3)` — start at register 0 and read 3 bytes\n\n## Try this\n- Add the date.\n- Set the time by writing the registers.\n\n## Common mistakes\n- Treating the register as a normal number: 0x59 would show as 89.\n\n## Read more\n- `concepts/i2c` (Docs tab)\n",
+ "stretch": [
+  "Add the date.",
+  "Set the time by writing the registers."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "rtc",
+    "type": "ds3231",
+    "params": {}
+   },
+   {
+    "id": "lcd",
+    "type": "lcd1602_i2c",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "rtc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "rtc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "rtc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "rtc.gnd"
+   ],
+   [
+    "c1.GPIO2",
+    "lcd.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "lcd.scl"
+   ],
+   [
+    "c1.5V_2",
+    "lcd.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "lcd.gnd"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nfrom time import sleep\nfrom lcd import LCD1602\n\nbus = smbus2.SMBus(1)\nlcd = LCD1602(bus, 0x27)\n\ndef bcd(b):                                  # 0x59 means 59: one decimal digit per 4 bits\n    return (b >> 4) * 10 + (b & 0x0F)\n\nwhile True:\n    sec, minute, hour = (bcd(x) for x in bus.read_i2c_block_data(0x68, 0, 3))\n    text = f\"{hour:02d}:{minute:02d}:{sec:02d}\"\n    lcd.print(\"Clock (UTC)\", line=0)\n    lcd.print(text, line=1)\n    print(text)\n    sleep(1)\n",
+  "lcd.py": "\"\"\"Minimal driver for a 16x2 LCD with a PCF8574 I2C backpack (HD44780 in 4-bit mode).\"\"\"\nimport time\n\nclass LCD1602:\n    BACKLIGHT, ENABLE, RS = 0x08, 0x04, 0x01\n\n    def __init__(self, bus, address=0x27):\n        self.bus, self.address = bus, address\n        for nibble in (0x3, 0x3, 0x3, 0x2):          # the magic wake-up sequence: 3,3,3 then 2 = \"switch to 4-bit mode\"\n            self._nibble(nibble, 0)\n        self._send(0x28, 0)                           # 4-bit, 2 lines, 5x8 font\n        self._send(0x0C, 0)                           # display on, cursor off\n        self._send(0x06, 0)                           # cursor moves right after each character\n        self.clear()\n\n    def _nibble(self, nibble, rs):\n        byte = (nibble << 4) | self.BACKLIGHT | rs\n        self.bus.write_byte(self.address, byte | self.ENABLE)    # E high ...\n        time.sleep(0.0005)\n        self.bus.write_byte(self.address, byte & ~self.ENABLE)   # ... E low: the display latches the nibble\n        time.sleep(0.0005)\n\n    def _send(self, byte, rs):\n        self._nibble(byte >> 4, rs)\n        self._nibble(byte & 0x0F, rs)\n\n    def clear(self):\n        self._send(0x01, 0)\n        time.sleep(0.002)\n\n    def print(self, text, line=0, col=0):\n        self._send(0x80 | (0x40 if line else 0x00) | col, 0)     # move the cursor\n        for ch in str(text)[:16 - col]:\n            self._send(ord(ch) if ord(ch) < 128 else 0xDF, self.RS)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× DS3231 real-time clock, 1× LCD 16×2 (I²C backpack). (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "ds3231": 1,
+     "lcd1602_i2c": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "ds3231"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "lcd1602_i2c"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "lcd1602_i2c",
+      "flag": "on"
+     },
+     {
+      "kind": "console_contains",
+      "text": ":"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 6,
+ "concepts": [
+  "concepts/i2c"
+ ]
+}

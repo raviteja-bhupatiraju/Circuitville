@@ -1,0 +1,115 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: b4-run
+world: boot-camp
+order: 4
+title: Run your first program
+type: build
+teaches:
+- run
+- code
+story: The Raspberry Pi follows instructions you write.
+briefing: Press **Run** and make the LED blink at least 4 times.
+tutorial:
+- title: The Pi
+  text: The green board is a **Raspberry Pi**. Its **GPIO pins** can switch things on and off. Here, pin
+    17 is wired to an LED.
+- title: The code box
+  text: 'Down below is the **code**. It is a short Python program. It says: turn the LED on, wait 1 second,
+    turn it off, wait 1 second, again and again.'
+- title: Run it
+  text: Press the green **Run** button. Look at the LED and at the **Console** tab. Press **Stop** when
+    you are done.
+recap: A program is a list of instructions the Pi follows from top to bottom.
+quiz:
+  q: What does the Run button do?
+  options:
+  - Starts the program
+  - Deletes the circuit
+  - Saves your name
+  answer: 0
+  why: Run starts your program. The Pi then follows each instruction in order.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: r1
+      type: resistor
+      params:
+        ohms: 330
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - c1.GPIO17
+      - r1.b
+    - - r1.a
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(1)
+        led.off()
+        sleep(1)
+  pi: true
+  locked:
+  - c1
+  - r1
+  - d1
+  palette:
+    allow: []
+goals:
+- id: blink
+  text: The LED blinked at least 4 times
+  when:
+    kind: pin_toggles
+    pin: 17
+    count: 8
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Press the green Run button at the top or in the code box.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: r1
+      type: resistor
+      params:
+        ohms: 330
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - c1.GPIO17
+      - r1.b
+    - - r1.a
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(1)
+        led.off()
+        sleep(1)
+  seconds: 10
+  stars: 2

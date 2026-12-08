@@ -1,0 +1,193 @@
+{
+ "id": "e04-03-rc-timing",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E4.3",
+ "chapter": "Capacitors and Inductors",
+ "chapter_no": 4,
+ "order": 3,
+ "level": 2,
+ "title": "The RC time constant",
+ "summary": "Two capacitors charging at different speeds show that τ = R × C sets the timing.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Toggle switch",
+  "1× Resistor 4.7 kΩ",
+  "2× Capacitor 100 µF",
+  "2× Voltmeter",
+  "1× Resistor 22 kΩ"
+ ],
+ "wiring": [
+  "BT1 + (positive) → SW1 Pin A",
+  "SW1 Pin B → R1 A",
+  "SW1 Pin B → R2 A",
+  "R1 B → C1 + (long leg)",
+  "C1 − (short leg) → BT1 − (negative, 0 V)",
+  "R2 B → C2 + (long leg)",
+  "C2 − (short leg) → BT1 − (negative, 0 V)",
+  "VM1 + (red probe) → C1 + (long leg)",
+  "VM1 − (black probe) → C1 − (short leg)",
+  "VM2 + (red probe) → C2 + (long leg)",
+  "VM2 − (black probe) → C2 − (short leg)"
+ ],
+ "lesson": "# The RC time constant\n\n*Basic Electronics · Chapter 4: Capacitors and Inductors · Level 2/3*\n\n> Two capacitors charging at different speeds show that τ = R × C sets the timing.\n\n## You will learn\n- How R and C set the charging time\n- Comparing two time constants side by side\n- Using τ to design a delay\n\n## What you need\n- 1× Battery 9 V\n- 1× Toggle switch\n- 1× Resistor 4.7 kΩ\n- 2× Capacitor 100 µF\n- 2× Voltmeter\n- 1× Resistor 22 kΩ\n\n## How it works\nBoth capacitors are 100 µF but they charge through different resistors. The top circuit has `τ1 = 4.7 kΩ × 100 µF = 0.47 s`; the bottom has `τ2 = 22 kΩ × 100 µF = 2.2 s`.\n\nClose the switch and watch the two voltmeters: the top capacitor is nearly full after about 1.5 s, while the bottom one needs about 7 s. They both end at 9 V, and their curves have exactly the same *shape*: only the time scale differs.\n\nThis is how timers are built: pick R and C so that τ matches the delay you want, and let something watch the capacitor voltage. You will do exactly that with a transistor in chapter 5.\n\n## Wiring\n1. BT1 + (positive) → SW1 Pin A\n2. SW1 Pin B → R1 A\n3. SW1 Pin B → R2 A\n4. R1 B → C1 + (long leg)\n5. C1 − (short leg) → BT1 − (negative, 0 V)\n6. R2 B → C2 + (long leg)\n7. C2 − (short leg) → BT1 − (negative, 0 V)\n8. VM1 + (red probe) → C1 + (long leg)\n9. VM1 − (black probe) → C1 − (short leg)\n10. VM2 + (red probe) → C2 + (long leg)\n11. VM2 − (black probe) → C2 − (short leg)\n\n## Key ideas\n- τ = R × C — bigger R or bigger C gives a longer delay\n- Same shape — all RC curves look alike, scaled in time\n- 5 τ — practically fully charged\n\n## Try this\n- Change C2 to 47 µF: it now charges at about the same speed as the top one.\n- Select both capacitors and press **Discharge**, then close the switch again.\n- Design the resistor for a 3-second time constant with 100 µF. (R = τ ÷ C = 30 kΩ.)\n- Which capacitor value makes the lower circuit match the upper one exactly?\n\n## Common mistakes\n- Mixing µF and F: 100 µF is 0.0001 F, so τ = 4700 × 0.0001 = 0.47 s.\n- Forgetting that the capacitor starts empty: Press Discharge before a second test.\n\n## Read more\n- `concepts/capacitors-and-rc` (Docs tab)\n",
+ "stretch": [
+  "Which capacitor value makes the lower circuit match the upper one exactly?",
+  "Change C2 to 47 µF: it now charges at about the same speed as the top one.",
+  "Select both capacitors and press **Discharge**, then close the switch again.",
+  "Design the resistor for a 3-second time constant with 100 µF. (R = τ ÷ C = 30 kΩ.)"
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "sw",
+    "type": "toggle_switch",
+    "params": {}
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 4700
+    }
+   },
+   {
+    "id": "c1",
+    "type": "capacitor",
+    "params": {
+     "uf": 100
+    }
+   },
+   {
+    "id": "v1",
+    "type": "voltmeter",
+    "params": {}
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 22000
+    }
+   },
+   {
+    "id": "c2",
+    "type": "capacitor",
+    "params": {
+     "uf": 100
+    }
+   },
+   {
+    "id": "v2",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "sw.a"
+   ],
+   [
+    "sw.b",
+    "r1.a"
+   ],
+   [
+    "sw.b",
+    "r2.a"
+   ],
+   [
+    "r1.b",
+    "c1.a"
+   ],
+   [
+    "c1.b",
+    "bat.minus"
+   ],
+   [
+    "r2.b",
+    "c2.a"
+   ],
+   [
+    "c2.b",
+    "bat.minus"
+   ],
+   [
+    "v1.plus",
+    "c1.a"
+   ],
+   [
+    "v1.minus",
+    "c1.b"
+   ],
+   [
+    "v2.plus",
+    "c2.a"
+   ],
+   [
+    "v2.minus",
+    "c2.b"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Toggle switch, 1× Resistor 4.7 kΩ, 2× Capacitor 100 µF, 2× Voltmeter, 1× Resistor 22 kΩ. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "toggle_switch": 1,
+     "resistor": 2,
+     "capacitor": 2,
+     "voltmeter": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Close the switch",
+   "text": "Click the switch and watch the two capacitors charge at different speeds. Wait until one passes **8.5 V**.",
+   "check": {
+    "kind": "reached",
+    "type": "voltmeter",
+    "key": "volts",
+    "high": 8.5
+   },
+   "hint": "Use 2× or 5× speed if it feels slow."
+  }
+ ],
+ "script": [
+  {
+   "at": 0.5,
+   "set": [
+    "sw",
+    "closed",
+    true
+   ]
+  }
+ ],
+ "seconds": 7,
+ "concepts": [
+  "concepts/capacitors-and-rc"
+ ]
+}

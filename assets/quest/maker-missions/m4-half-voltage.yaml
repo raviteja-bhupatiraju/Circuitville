@@ -1,0 +1,99 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: m4-half-voltage
+world: maker-missions
+order: 4
+title: Half the voltage
+type: build
+teaches:
+- voltage-divider
+- voltage
+story: Two resistors can cut a voltage in half.
+briefing: Use two resistors and a voltmeter to make **about 4.5 V** (half of 9 V). Read it on the voltmeter.
+tutorial:
+- title: Voltage divider
+  text: Two resistors in a row share the battery's voltage. The point between them has a voltage in between.
+- title: Equal halves
+  text: 'If both resistors are the same size, the middle point sits at half: 4.5 V. Put the voltmeter
+    between the middle and battery −.'
+recap: Two equal resistors in series split the voltage in half.
+quiz:
+  q: 'Two equal resistors in series on 10 V: the middle is at…'
+  options:
+  - 5 V
+  - 10 V
+  - 0 V
+  answer: 0
+  why: Equal resistors share the voltage equally.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    wires: []
+  pi: false
+  locked:
+  - bat
+  palette:
+    allow:
+    - resistor
+    - voltmeter
+goals:
+- id: parts
+  text: Two resistors and a voltmeter
+  when:
+    kind: has_components
+    types:
+      resistor: 2
+      voltmeter: 1
+- id: band
+  text: The voltmeter reads 4.3 to 4.7 V
+  when:
+    kind: band
+    type: voltmeter
+    key: volts
+    lo: 4.3
+    hi: 4.7
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Battery + → resistor 1 → resistor 2 → battery −. The voltmeter goes from the point between the
+    resistors to battery −.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 1000
+    - id: r2
+      type: resistor
+      params:
+        ohms: 1000
+    - id: vm
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - r2.a
+    - - r2.b
+      - bat.minus
+    - - vm.plus
+      - r1.b
+    - - vm.minus
+      - bat.minus
+  seconds: 2
+  stars: 2

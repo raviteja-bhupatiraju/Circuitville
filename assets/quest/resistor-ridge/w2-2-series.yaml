@@ -1,0 +1,109 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w2-2-series
+world: resistor-ridge
+order: 2
+title: Resistors in series
+type: build
+teaches:
+- series
+- resistor
+story: Two in a row.
+briefing: Use **two resistors in a row (series)** so the ammeter reads **4.5 to 5.5 mA** from the 5 V
+  battery.
+tutorial:
+- title: Series
+  text: 'In a **series** circuit, parts are connected one after another. Their resistances **add up**:
+    R total = R1 + R2.'
+- title: Your sum
+  text: 5 V and 5 mA need R total = 5 ÷ 0.005 = **1000 Ω**. For example 470 Ω + 560 Ω = 1030 Ω, and 5
+    V ÷ 1030 Ω is about 4.9 mA. Close enough!
+recap: 'In series, resistances add up: R total = R1 + R2.'
+quiz:
+  q: Two 500 Ω resistors in series make…
+  options:
+  - 1000 Ω
+  - 250 Ω
+  - 500 Ω
+  answer: 0
+  why: 'In series the resistances add: 500 + 500 = 1000.'
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 5
+    - id: am
+      type: ammeter
+    wires:
+    - - bat.plus
+      - am.in
+  pi: false
+  locked:
+  - bat
+  - am
+  palette:
+    allow:
+    - resistor
+goals:
+- id: two
+  text: Exactly two resistors
+  when:
+    kind: parts_count
+    type: resistor
+    min: 2
+    max: 2
+- id: band
+  text: The ammeter reads 4.5 to 5.5 mA
+  when:
+    kind: band
+    type: ammeter
+    key: ma
+    lo: 4.5
+    hi: 5.5
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+- text: Reads 4.8 to 5.2 mA
+  when:
+    kind: band
+    type: ammeter
+    key: ma
+    lo: 4.8
+    hi: 5.2
+hints:
+- text: 'Wire: ammeter out → R1 → R2 → battery −. Set R1 + R2 to about 1000 Ω.'
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 5
+    - id: am
+      type: ammeter
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: r2
+      type: resistor
+      params:
+        ohms: 530
+    wires:
+    - - bat.plus
+      - am.in
+    - - am.out
+      - r1.a
+    - - r1.b
+      - r2.a
+    - - r2.b
+      - bat.minus
+  seconds: 2
+  stars: 3

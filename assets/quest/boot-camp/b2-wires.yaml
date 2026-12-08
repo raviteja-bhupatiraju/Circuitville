@@ -1,0 +1,107 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: b2-wires
+world: boot-camp
+order: 2
+title: Connect the dots
+type: build
+teaches:
+- wires
+- circuit-loop
+story: Electricity needs a loop to flow around.
+briefing: 'Wire the three parts into one loop: battery **+** to the resistor, the resistor to the LED,
+  and the LED back to the battery **−**.'
+tutorial:
+- title: Ports
+  text: Every part has little dots called **ports**. Wires connect one port to another. The part with
+    colourful stripes is a **resistor**. It protects the LED. You will learn exactly how soon.
+- title: Make a wire
+  text: Press on a port, **drag** to another port, and let go. A wire appears.
+- title: Delete a wire
+  text: Right-click a wire to delete it. You can always **undo** with Ctrl+Z. The **Problems** list at
+    the bottom warns you about mistakes, so keep an eye on it.
+recap: A wire joins two ports, and current needs a complete loop to flow.
+quiz:
+  q: What does a wire connect?
+  options:
+  - Two ports
+  - Two colours
+  - Two screens
+  answer: 0
+  why: Wires join ports, the little dots on every part.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - r1
+  - d1
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Battery + is wired to the resistor
+  when:
+    kind: connected
+    a: bat.plus
+    b: r1.a
+- id: w2
+  text: The resistor is wired to the LED
+  when:
+    kind: connected
+    a: r1.b
+    b: d1.anode
+- id: w3
+  text: The LED goes back to battery −
+  when:
+    kind: connected
+    a: d1.cathode
+    b: bat.minus
+stars:
+- text: The LED glows
+  when:
+    kind: lit_now
+    count: 1
+- text: No problems or warnings
+  when:
+    kind: no_warnings
+hints:
+- text: The LED's anode (the side with the triangle's flat back) must face the resistor.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  seconds: 1
+  stars: 3

@@ -1,0 +1,103 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: m6-fast-charge
+world: maker-missions
+order: 6
+title: Charge it fast
+type: build
+teaches:
+- capacitor
+- rc-timing
+story: Big resistors slow a capacitor down. Small ones speed it up.
+briefing: Charge a capacitor from the 9 V battery through a resistor until the voltmeter across it **passes
+  8 V**, in **under 3 seconds** of simulated time.
+tutorial:
+- title: RC time
+  text: A capacitor charges through a resistor. The time is about **R × C**. A small R makes it fast.
+- title: Build it
+  text: Battery → resistor → capacitor → battery −, and a voltmeter across the capacitor. Try 1 kΩ and
+    100 µF.
+recap: Smaller R × C means a faster charge.
+quiz:
+  q: To charge a capacitor faster, use…
+  options:
+  - A smaller resistor
+  - A bigger resistor
+  answer: 0
+  why: The time is R × C, so a smaller R is quicker.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    wires: []
+  pi: false
+  locked:
+  - bat
+  palette:
+    allow:
+    - resistor
+    - capacitor
+    - voltmeter
+goals:
+- id: parts
+  text: A resistor, a capacitor and a voltmeter
+  when:
+    kind: has_components
+    types:
+      resistor: 1
+      capacitor: 1
+      voltmeter: 1
+- id: reach
+  text: The capacitor passes 8 V
+  when:
+    kind: reached
+    type: voltmeter
+    key: volts
+    high: 8.0
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: Under 3 seconds
+  when:
+    kind: time_under_s
+    s: 3
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Try R = 1000 Ω and C = 100 µF. Put the voltmeter across the capacitor.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 1000
+    - id: c1
+      type: capacitor
+      params:
+        uf: 100
+    - id: vm
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - c1.a
+    - - c1.b
+      - bat.minus
+    - - vm.plus
+      - c1.a
+    - - vm.minus
+      - c1.b
+  seconds: 3
+  stars: 3

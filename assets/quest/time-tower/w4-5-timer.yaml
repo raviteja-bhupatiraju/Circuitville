@@ -1,0 +1,227 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w4-5-timer
+world: time-tower
+order: 5
+title: 'BOSS: A light that stays on a while'
+type: boss
+teaches:
+- capacitor
+- transistor
+- timer
+story: Combine a capacitor with a transistor to build a timer.
+briefing: Wire the delay-off light. Press the button, let go, and the light stays on **for a few seconds**.
+tutorial:
+- title: What is a transistor?
+  text: A **transistor** is an electronic switch. A small current into its **base** lets a bigger current
+    flow. You will meet it properly in Switch City.
+- title: A timer from parts
+  text: The capacitor charges when you press the button. When you let go it drains slowly through the
+    transistor's base, so the light stays on for a while.
+- title: Watch the voltmeter
+  text: The light goes out when the capacitor's voltage falls too low.
+recap: A capacitor slowly draining into a transistor makes a timer.
+quiz:
+  q: What makes the light stay on after you let go?
+  options:
+  - The capacitor's stored charge
+  - The button staying pressed
+  - The battery getting bigger
+  answer: 0
+  why: The capacitor keeps feeding the transistor until it is empty.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: btn
+      type: button
+    - id: r1
+      type: resistor
+      params: &id002
+        ohms: 1000
+    - id: c
+      type: capacitor
+      params: &id003
+        uf: 220
+    - id: rb
+      type: resistor
+      params: &id004
+        ohms: 10000
+    - id: q
+      type: npn_2n2222
+    - id: rl
+      type: resistor
+      params: &id005
+        ohms: 470
+    - id: led
+      type: led
+      params: &id006
+        color: red
+    - id: vm
+      type: voltmeter
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - btn
+  - r1
+  - c
+  - rb
+  - q
+  - rl
+  - led
+  - vm
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Wire BT1 (+ (positive)) to SW1 (Pin A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: btn.a
+- id: w2
+  text: Wire SW1 (Pin B) to R1 (A)
+  when:
+    kind: connected
+    a: btn.b
+    b: r1.a
+- id: w3
+  text: Wire R1 (B) to C1 (+ (long leg))
+  when:
+    kind: connected
+    a: r1.b
+    b: c.a
+- id: w4
+  text: Wire C1 (− (short leg)) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: c.b
+    b: bat.minus
+- id: w5
+  text: Wire C1 (+ (long leg)) to R2 (A)
+  when:
+    kind: connected
+    a: c.a
+    b: rb.a
+- id: w6
+  text: Wire R2 (B) to Q1 (Base)
+  when:
+    kind: connected
+    a: rb.b
+    b: q.b
+- id: w7
+  text: Wire BT1 (+ (positive)) to R3 (A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: rl.a
+- id: w8
+  text: Wire R3 (B) to D1 (+ anode)
+  when:
+    kind: connected
+    a: rl.b
+    b: led.anode
+- id: w9
+  text: Wire D1 (− cathode) to Q1 (Collector)
+  when:
+    kind: connected
+    a: led.cathode
+    b: q.c
+- id: w10
+  text: Wire Q1 (Emitter) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: q.e
+    b: bat.minus
+- id: w11
+  text: Wire VM1 (+ (red probe)) to C1 (+ (long leg))
+  when:
+    kind: connected
+    a: vm.plus
+    b: c.a
+- id: w12
+  text: Wire VM1 (− (black probe)) to C1 (− (short leg))
+  when:
+    kind: connected
+    a: vm.minus
+    b: c.b
+- id: s1
+  text: 'Press the button: the light comes on'
+  when:
+    kind: ever_lit
+- id: s2
+  text: 'Let go: the capacitor keeps the light on for a while'
+  when:
+    kind: reached
+    type: voltmeter
+    key: volts
+    high: 8.0
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Hold the button for 1 second, let go, and watch the LED for 5 seconds.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: btn
+      type: button
+    - id: r1
+      type: resistor
+      params: *id002
+    - id: c
+      type: capacitor
+      params: *id003
+    - id: rb
+      type: resistor
+      params: *id004
+    - id: q
+      type: npn_2n2222
+    - id: rl
+      type: resistor
+      params: *id005
+    - id: led
+      type: led
+      params: *id006
+    - id: vm
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - btn.a
+    - - btn.b
+      - r1.a
+    - - r1.b
+      - c.a
+    - - c.b
+      - bat.minus
+    - - c.a
+      - rb.a
+    - - rb.b
+      - q.b
+    - - bat.plus
+      - rl.a
+    - - rl.b
+      - led.anode
+    - - led.cathode
+      - q.c
+    - - q.e
+      - bat.minus
+    - - vm.plus
+      - c.a
+    - - vm.minus
+      - c.b
+  script:
+  - at: 1.0
+    press: btn
+  - at: 2.0
+    release: btn
+  seconds: 9
+  stars: 2

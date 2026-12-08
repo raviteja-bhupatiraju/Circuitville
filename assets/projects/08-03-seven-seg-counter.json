@@ -1,0 +1,238 @@
+{
+ "id": "08-03-seven-seg-counter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "More Outputs",
+ "chapter_no": 8,
+ "order": 3,
+ "level": 3,
+ "title": "Seven-segment counter",
+ "summary": "Count 0–9 on a single seven-segment digit.",
+ "parts": [
+  "1× 7-segment display",
+  "7× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "DS1 COM → Pi pin 6 (GND)",
+  "DS1 DP → Pi pin 14 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → DS1 A",
+  "Pi pin 12 (GPIO18, BCM 18) → R2 B",
+  "R2 A → DS1 B",
+  "Pi pin 13 (GPIO27, BCM 27) → R3 B",
+  "R3 A → DS1 C",
+  "Pi pin 15 (GPIO22, BCM 22) → R4 B",
+  "R4 A → DS1 D",
+  "Pi pin 16 (GPIO23, BCM 23) → R5 B",
+  "R5 A → DS1 E",
+  "Pi pin 18 (GPIO24, BCM 24) → R6 B",
+  "R6 A → DS1 F",
+  "Pi pin 22 (GPIO25, BCM 25) → R7 B",
+  "R7 A → DS1 G"
+ ],
+ "lesson": "# Seven-segment counter\n\n*Circuitville Starter Kit · Chapter 8: More Outputs · Level 3/3*\n\n> Count 0–9 on a single seven-segment digit.\n\n## You will learn\n- Lookup tables (dictionaries)\n- Driving a seven-segment display directly\n- Strings as sets of letters\n\n## What you need\n- 1× 7-segment display\n- 7× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA seven-segment digit is seven LEDs labelled a–g. Every digit is just a choice of which ones to light — kept in a dictionary so `show(7)` is one line. Each segment needs its own 330 Ω resistor and the common pin goes to GND (common-cathode display). Direct drive uses 7 pins; the shift-register project shows how to cut that.\n\n## Wiring\n1. DS1 COM → Pi pin 6 (GND)\n2. DS1 DP → Pi pin 14 (GND)\n3. Pi pin 11 (GPIO17, BCM 17) → R1 B\n4. R1 A → DS1 A\n5. Pi pin 12 (GPIO18, BCM 18) → R2 B\n6. R2 A → DS1 B\n7. Pi pin 13 (GPIO27, BCM 27) → R3 B\n8. R3 A → DS1 C\n9. Pi pin 15 (GPIO22, BCM 22) → R4 B\n10. R4 A → DS1 D\n11. Pi pin 16 (GPIO23, BCM 23) → R5 B\n12. R5 A → DS1 E\n13. Pi pin 18 (GPIO24, BCM 24) → R6 B\n14. R6 A → DS1 F\n15. Pi pin 22 (GPIO25, BCM 25) → R7 B\n16. R7 A → DS1 G\n\n## The code, line by line\n```python\nfrom gpiozero import LEDBoard\nfrom time import sleep\n\ndisplay = LEDBoard(17, 18, 27, 22, 23, 24, 25)      # segments a b c d e f g\nDIGITS = {            # which segments (a..g) are on for each digit\n    0: \"abcdef\", 1: \"bc\", 2: \"abdeg\", 3: \"abcdg\", 4: \"bcfg\",\n    5: \"acdfg\", 6: \"acdefg\", 7: \"abc\", 8: \"abcdefg\", 9: \"abcdfg\",\n}\n\ndef show(n):\n    display.value = tuple(1 if s in DIGITS[n] else 0 for s in \"abcdefg\")\n\nwhile True:\n    for n in range(10):\n        show(n)\n        print(n)\n        sleep(0.5)\n```\n- `DIGITS[n]` — the string of segments for digit n\n- `1 if s in DIGITS[n] else 0` — is this segment on?\n\n## Try this\n- Count down.\n- Show letters like A, b, C (work out the segments).\n\n## Common mistakes\n- Wiring segments in the wrong order — digits look scrambled.\n- A common-anode display works backwards.\n",
+ "stretch": [
+  "Count down.",
+  "Show letters like A, b, C (work out the segments)."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "ds",
+    "type": "seven_seg",
+    "params": {}
+   },
+   {
+    "id": "ra",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rc",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rd",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "re",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rf",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rg",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "ds.com",
+    "c1.GND_6"
+   ],
+   [
+    "ds.dp",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO17",
+    "ra.b"
+   ],
+   [
+    "ra.a",
+    "ds.a"
+   ],
+   [
+    "c1.GPIO18",
+    "rb.b"
+   ],
+   [
+    "rb.a",
+    "ds.b"
+   ],
+   [
+    "c1.GPIO27",
+    "rc.b"
+   ],
+   [
+    "rc.a",
+    "ds.c"
+   ],
+   [
+    "c1.GPIO22",
+    "rd.b"
+   ],
+   [
+    "rd.a",
+    "ds.d"
+   ],
+   [
+    "c1.GPIO23",
+    "re.b"
+   ],
+   [
+    "re.a",
+    "ds.e"
+   ],
+   [
+    "c1.GPIO24",
+    "rf.b"
+   ],
+   [
+    "rf.a",
+    "ds.f"
+   ],
+   [
+    "c1.GPIO25",
+    "rg.b"
+   ],
+   [
+    "rg.a",
+    "ds.g"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LEDBoard\nfrom time import sleep\n\ndisplay = LEDBoard(17, 18, 27, 22, 23, 24, 25)      # segments a b c d e f g\nDIGITS = {            # which segments (a..g) are on for each digit\n    0: \"abcdef\", 1: \"bc\", 2: \"abdeg\", 3: \"abcdg\", 4: \"bcfg\",\n    5: \"acdfg\", 6: \"acdefg\", 7: \"abc\", 8: \"abcdefg\", 9: \"abcdfg\",\n}\n\ndef show(n):\n    display.value = tuple(1 if s in DIGITS[n] else 0 for s in \"abcdefg\")\n\nwhile True:\n    for n in range(10):\n        show(n)\n        print(n)\n        sleep(0.5)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× 7-segment display, 7× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "seven_seg": 1,
+     "resistor": 7
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "seven_seg"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "saw",
+      "type": "seven_seg",
+      "key": "digit",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 12,
+ "concepts": []
+}

@@ -1,0 +1,158 @@
+{
+ "id": "02-01-button-led",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Buttons and Switches",
+ "chapter_no": 2,
+ "order": 1,
+ "level": 1,
+ "title": "Hold a button to light an LED",
+ "summary": "Read a push button on GPIO2 and light an LED while it is held.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω",
+  "1× Push button"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Hold a button to light an LED\n\n*Circuitville Starter Kit · Chapter 2: Buttons and Switches · Level 1/3*\n\n> Read a push button on GPIO2 and light an LED while it is held.\n\n## You will learn\n- Reading an input pin\n- Pull-up resistors and why the button goes to GND\n- Event-driven programming (`when_pressed`)\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- 1× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA button simply connects two points. If one side is on GPIO2 and the other on GND, pressing it pulls the pin to 0 V. But when the button is *not* pressed the pin would float. gpiozero turns on a **pull-up resistor** (the Pi has one built into every pin, about 50 kΩ to 3.3 V; GPIO2 also has a stronger 1.8 kΩ one on the board) so the pin reads HIGH normally and LOW while pressed. (A pull-up is a voltage divider with one very large resistor: a pressed button shorts the pin to 0 V, a released one lets the resistor pull it up. See Basic Electronics E2.4.) Instead of checking the button in a loop, we attach *events*: functions that run when something happens.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n5. SW1 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED, Button\nfrom signal import pause\n\nled = LED(17)\nbutton = Button(2)          # wired between GPIO2 and GND\n\nbutton.when_pressed = led.on\nbutton.when_released = led.off\n\npause()                     # keep the program running, waiting for events\n```\n- `Button(2)` — input with the pull-up turned on\n- `button.when_pressed = led.on` — when the button goes down, call `led.on`\n- `pause()` — keeps Python alive while it waits for events\n\n## Try this\n- Swap the two lines so the LED is on until you press.\n- Add a second LED that lights when released.\n- Make the LED stay on for 3 seconds after each press (`led.blink(on_time=3, n=1)`).\n- Use `button.is_pressed` in a `while` loop instead of events.\n\n## Common mistakes\n- Wiring the button to 3V3 instead of GND (without `pull_up=False`): the pin never changes.\n- Writing `led.on()` with brackets in `when_pressed = led.on()` — that calls it immediately instead of storing it.\n\n## Read more\n- `concepts/floating-input` (Docs tab)\n",
+ "stretch": [
+  "Make the LED stay on for 3 seconds after each press (`led.blink(on_time=3, n=1)`).",
+  "Use `button.is_pressed` in a `while` loop instead of events.",
+  "Swap the two lines so the LED is on until you press.",
+  "Add a second LED that lights when released."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "btn",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO2",
+    "btn.b"
+   ],
+   [
+    "btn.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED, Button\nfrom signal import pause\n\nled = LED(17)\nbutton = Button(2)          # wired between GPIO2 and GND\n\nbutton.when_pressed = led.on\nbutton.when_released = led.off\n\npause()                     # keep the program running, waiting for events\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω, 1× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 1,
+     "resistor": 1,
+     "button": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_input_changed",
+      "pin": 2
+     },
+     {
+      "kind": "ever_lit"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "btn"
+  },
+  {
+   "at": 2.0,
+   "release": "btn"
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/floating-input"
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "id": "10-11-parking-sensor",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Analog and Buses",
+ "chapter_no": 10,
+ "order": 11,
+ "level": 3,
+ "title": "Parking sensor",
+ "summary": "Beep faster as an obstacle gets closer.",
+ "parts": [
+  "1× Ultrasonic distance sensor (HC-SR04)",
+  "1× Resistor 1 kΩ",
+  "1× Resistor 2 kΩ",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → US1 VCC (5V)",
+  "Pi pin 6 (GND) → US1 GND",
+  "Pi pin 16 (GPIO23, BCM 23) → US1 TRIG",
+  "US1 ECHO → R1 A",
+  "R1 B → Pi pin 18 (GPIO24, BCM 24)",
+  "R1 B → R2 A",
+  "R2 B → Pi pin 14 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Parking sensor\n\n*Circuitville Starter Kit · Chapter 10: Analog and Buses · Level 3/3*\n\n> Beep faster as an obstacle gets closer.\n\n## You will learn\n- Mapping a distance to a time\n- Feedback loops\n\n## What you need\n- 1× Ultrasonic distance sensor (HC-SR04)\n- 1× Resistor 1 kΩ\n- 1× Resistor 2 kΩ\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe pause between beeps is `0.02 + distance/100 × 0.5` seconds: at 100 cm it's half a second, at 10 cm it's about 0.07 s. A simple rule linking a measurement to an output is the heart of many gadgets.\n\n## Wiring\n1. Pi pin 2 (5V) → US1 VCC (5V)\n2. Pi pin 6 (GND) → US1 GND\n3. Pi pin 16 (GPIO23, BCM 23) → US1 TRIG\n4. US1 ECHO → R1 A\n5. R1 B → Pi pin 18 (GPIO24, BCM 24)\n6. R1 B → R2 A\n7. R2 B → Pi pin 14 (GND)\n8. Pi pin 11 (GPIO17, BCM 17) → BZ1 +\n9. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import DistanceSensor, Buzzer\nfrom time import sleep\n\nsensor = DistanceSensor(echo=24, trigger=23, max_distance=2)\nbuzzer = Buzzer(17)\n\nwhile True:\n    cm = sensor.distance * 100\n    if cm > 100:\n        buzzer.off()\n        sleep(0.2)\n    else:\n        buzzer.on()\n        sleep(0.03)\n        buzzer.off()\n        sleep(0.02 + cm / 100 * 0.5)       # closer = shorter pause = faster beeps\n        print(f\"{cm:.0f} cm\")\n```\n- `sleep(0.02 + cm / 100 * 0.5)` — pause proportional to distance\n\n## Try this\n- Use a continuous tone below 10 cm.\n- Add LEDs that show the distance.\n\n## Common mistakes\n- Measuring too fast: the sensor needs ~60 ms between readings.\n\n## Read more\n- `concepts/ultrasonic` (Docs tab)\n",
+ "stretch": [
+  "Use a continuous tone below 10 cm.",
+  "Add LEDs that show the distance."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "us",
+    "type": "hcsr04",
+    "params": {}
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 2000
+    }
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "us.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "us.gnd"
+   ],
+   [
+    "c1.GPIO23",
+    "us.trig"
+   ],
+   [
+    "us.echo",
+    "r1.a"
+   ],
+   [
+    "r1.b",
+    "c1.GPIO24"
+   ],
+   [
+    "r1.b",
+    "r2.a"
+   ],
+   [
+    "r2.b",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO17",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import DistanceSensor, Buzzer\nfrom time import sleep\n\nsensor = DistanceSensor(echo=24, trigger=23, max_distance=2)\nbuzzer = Buzzer(17)\n\nwhile True:\n    cm = sensor.distance * 100\n    if cm > 100:\n        buzzer.off()\n        sleep(0.2)\n    else:\n        buzzer.on()\n        sleep(0.03)\n        buzzer.off()\n        sleep(0.02 + cm / 100 * 0.5)       # closer = shorter pause = faster beeps\n        print(f\"{cm:.0f} cm\")\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Ultrasonic distance sensor (HC-SR04), 1× Resistor 1 kΩ, 1× Resistor 2 kΩ, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "hcsr04": 1,
+     "resistor": 2,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO23",
+      "type": "hcsr04"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     },
+     {
+      "kind": "console_contains",
+      "text": "cm"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.5,
+   "set": [
+    "us",
+    "distance",
+    15
+   ]
+  }
+ ],
+ "seconds": 7,
+ "concepts": [
+  "concepts/ultrasonic"
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "id": "01-02-wigwag",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "First Light",
+ "chapter_no": 1,
+ "order": 2,
+ "level": 1,
+ "title": "Wig-wag: two LEDs take turns",
+ "summary": "Two LEDs flash alternately like a railway crossing.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω",
+  "1× Blue LED",
+  "1× Resistor 220 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Wig-wag: two LEDs take turns\n\n*Circuitville Starter Kit · Chapter 1: First Light · Level 1/3*\n\n> Two LEDs flash alternately like a railway crossing.\n\n## You will learn\n- Controlling two outputs\n- Order of statements = order of events\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- 1× Blue LED\n- 1× Resistor 220 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nEach LED has its own pin and its own resistor. The program is a list of instructions run top to bottom: red on + blue off, wait, red off + blue on, wait, repeat. Because the pins are independent you can combine them any way you like. (The blue LED has a smaller 220 Ω resistor: blue needs about 3 V of the Pi's 3.3 V, so it needs less resistance to glow as brightly as the red one.)\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 13 (GPIO27, BCM 27) → R2 B\n5. R2 A → D2 + anode\n6. D2 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED\nfrom time import sleep\n\nred = LED(17)\nblue = LED(27)\n\nwhile True:\n    red.on()\n    blue.off()\n    sleep(0.5)\n    red.off()\n    blue.on()\n    sleep(0.5)\n```\n- `red = LED(17)` — one object per LED\n- `red.on(); blue.off()` — two instructions that happen one after the other, so quickly they look simultaneous\n\n## Try this\n- Add a third LED to take turns in a 3-step pattern.\n- Make the blue LED stay on twice as long as red.\n- Use `led.toggle()` instead of on/off.\n- Add a speed variable `delay = 0.3` and use `sleep(delay)`.\n\n## Common mistakes\n- Giving both LEDs the same pin number — gpiozero stops with 'pin already in use'.\n- Sharing one resistor between two LEDs: they dim each other.\n\n## Read more\n- `concepts/current-limiting` (Docs tab)\n",
+ "stretch": [
+  "Use `led.toggle()` instead of on/off.",
+  "Add a speed variable `delay = 0.3` and use `sleep(delay)`.",
+  "Add a third LED to take turns in a 3-step pattern.",
+  "Make the blue LED stay on twice as long as red."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "red",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "red_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "blue",
+    "type": "led",
+    "params": {
+     "color": "blue"
+    }
+   },
+   {
+    "id": "blue_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 220
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "red_r.b"
+   ],
+   [
+    "red_r.a",
+    "red.anode"
+   ],
+   [
+    "red.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "blue_r.b"
+   ],
+   [
+    "blue_r.a",
+    "blue.anode"
+   ],
+   [
+    "blue.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED\nfrom time import sleep\n\nred = LED(17)\nblue = LED(27)\n\nwhile True:\n    red.on()\n    blue.off()\n    sleep(0.5)\n    red.off()\n    blue.on()\n    sleep(0.5)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω, 1× Blue LED, 1× Resistor 220 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 2,
+     "resistor": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 4
+     },
+     {
+      "kind": "pin_toggles",
+      "pin": 27,
+      "count": 4
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 8,
+ "concepts": [
+  "concepts/current-limiting"
+ ]
+}

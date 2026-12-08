@@ -1,0 +1,109 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w2-3-parallel
+world: resistor-ridge
+order: 3
+title: Resistors in parallel
+type: build
+teaches:
+- parallel
+- resistor
+story: Two paths are better than one.
+briefing: Wire **two 1000 Ω resistors side by side (parallel)** so the ammeter reads **9 to 11 mA**.
+tutorial:
+- title: Parallel
+  text: In a **parallel** circuit, current can take **two paths** at once. The total current gets **bigger**,
+    so the total resistance gets **smaller**.
+- title: Your sum
+  text: 'Two equal resistors in parallel give **half** the resistance: 1000 Ω ∥ 1000 Ω = 500 Ω. 5 V ÷
+    500 Ω = **10 mA**.'
+recap: In parallel, current has more paths, so the total resistance gets smaller.
+quiz:
+  q: Two equal resistors in parallel have…
+  options:
+  - Half the resistance
+  - Double the resistance
+  answer: 0
+  why: Two paths let twice the current through, like half the resistance.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 5
+    - id: am
+      type: ammeter
+    wires:
+    - - bat.plus
+      - am.in
+  pi: false
+  locked:
+  - bat
+  - am
+  palette:
+    allow:
+    - resistor
+goals:
+- id: two
+  text: Exactly two resistors
+  when:
+    kind: parts_count
+    type: resistor
+    min: 2
+    max: 2
+- id: band
+  text: The ammeter reads 9 to 11 mA
+  when:
+    kind: band
+    type: ammeter
+    key: ma
+    lo: 9
+    hi: 11
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+- text: Both resistors are 1000 Ω
+  when:
+    kind: band
+    type: ammeter
+    key: ma
+    lo: 9.7
+    hi: 10.3
+hints:
+- text: Connect ammeter out to BOTH resistors' A ends, and both B ends to battery −. Set both to 1000.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 5
+    - id: am
+      type: ammeter
+    - id: r1
+      type: resistor
+      params:
+        ohms: 1000
+    - id: r2
+      type: resistor
+      params:
+        ohms: 1000
+    wires:
+    - - bat.plus
+      - am.in
+    - - am.out
+      - r1.a
+    - - am.out
+      - r2.a
+    - - r1.b
+      - bat.minus
+    - - r2.b
+      - bat.minus
+  seconds: 2
+  stars: 3

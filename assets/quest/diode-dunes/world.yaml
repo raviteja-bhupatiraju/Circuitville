@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: diode-dunes
+order: 3
+title: Diode Dunes
+tagline: One-way streets for current
+color: '#f59e0b'
+icon: ▶
+requires_stars: 10
+story: Sand blows over the valley, but some paths only run one way. Meet the diode, the one-way street
+  of electronics.

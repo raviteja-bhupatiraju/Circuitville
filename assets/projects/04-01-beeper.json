@@ -1,0 +1,105 @@
+{
+ "id": "04-01-beeper",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sound",
+ "chapter_no": 4,
+ "order": 1,
+ "level": 1,
+ "title": "Make it beep",
+ "summary": "An active buzzer beeps when its pin goes HIGH.",
+ "parts": [
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Make it beep\n\n*Circuitville Starter Kit · Chapter 4: Sound · Level 1/3*\n\n> An active buzzer beeps when its pin goes HIGH.\n\n## You will learn\n- Active vs passive buzzers\n- Sound from a single pin\n\n## What you need\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nAn **active** buzzer has a tone generator inside: power it and it beeps at its own fixed pitch. That makes it as easy as an LED — but you can't change the note. (Passive buzzers, project 4.3, play whatever pitch you send.) Turn on the sound button in Circuitville's toolbar to hear it.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → BZ1 +\n2. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import Buzzer\nfrom time import sleep\n\nbuzzer = Buzzer(17)\n\nwhile True:\n    buzzer.on()\n    sleep(0.2)\n    buzzer.off()\n    sleep(0.8)\n```\n- `Buzzer(17)` — like `LED`, for an active buzzer\n- `buzzer.beep()` — is the same loop in one line\n\n## Try this\n- Make a long-short-short pattern.\n- Beep faster and faster.\n\n## Common mistakes\n- Using a passive buzzer here: you only hear clicks.\n",
+ "stretch": [
+  "Make a long-short-short pattern.",
+  "Beep faster and faster."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Buzzer\nfrom time import sleep\n\nbuzzer = Buzzer(17)\n\nwhile True:\n    buzzer.on()\n    sleep(0.2)\n    buzzer.off()\n    sleep(0.8)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 6,
+ "concepts": []
+}

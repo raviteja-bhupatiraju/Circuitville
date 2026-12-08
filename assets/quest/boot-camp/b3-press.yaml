@@ -1,0 +1,109 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: b3-press
+world: boot-camp
+order: 3
+title: Press the button
+type: build
+teaches:
+- switch
+- interaction
+story: Circuits you can touch!
+briefing: Make the LED turn on and off by **pressing the button** on the canvas.
+tutorial:
+- title: Touch parts
+  text: Some parts react when you click them. A **button** closes while you hold the mouse down on it.
+- title: Watch the LED
+  text: When the button is pressed, current can flow and the LED lights up. Let go, and it goes dark.
+recap: A button closes the loop only while you hold it down.
+quiz:
+  q: What happens to the LED when you let go of the button?
+  options:
+  - It goes dark
+  - It stays on
+  - It gets brighter
+  answer: 0
+  why: Letting go opens the loop, so no current can flow and the LED goes dark.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: sw
+      type: button
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - sw.a
+    - - sw.b
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  pi: false
+  locked:
+  - bat
+  - sw
+  - r1
+  - d1
+  palette:
+    allow: []
+goals:
+- id: saw
+  text: The LED lit up AND went dark again
+  when:
+    kind: saw
+    type: led
+    key: lit
+    values:
+    - true
+    - false
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Click and HOLD the button picture on the canvas. Then let go.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: sw
+      type: button
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - sw.a
+    - - sw.b
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  script:
+  - at: 0.3
+    press: sw
+  - at: 1.0
+    release: sw
+  seconds: 2
+  stars: 2

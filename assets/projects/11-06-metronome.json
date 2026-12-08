@@ -1,0 +1,196 @@
+{
+ "id": "11-06-metronome",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 6,
+ "level": 3,
+ "title": "Servo metronome",
+ "summary": "A servo arm swings with a tick on every beat; buttons change the tempo.",
+ "parts": [
+  "1× SG90 servo",
+  "1× Active buzzer",
+  "2× Push button"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → SV1 5V (red)",
+  "Pi pin 6 (GND) → SV1 GND (brown)",
+  "Pi pin 11 (GPIO17, BCM 17) → SV1 Signal (orange)",
+  "Pi pin 13 (GPIO27, BCM 27) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B",
+  "SW2 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Servo metronome\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> A servo arm swings with a tick on every beat; buttons change the tempo.\n\n## You will learn\n- Tempo: beats per minute to seconds\n- Global state changed by buttons\n\n## What you need\n- 1× SG90 servo\n- 1× Active buzzer\n- 2× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA beat lasts `60 ÷ BPM` seconds. The loop swings the arm to alternate sides and ticks the buzzer, then waits for the rest of the beat. The buttons change `bpm` while the loop is running.\n\n## Wiring\n1. Pi pin 2 (5V) → SV1 5V (red)\n2. Pi pin 6 (GND) → SV1 GND (brown)\n3. Pi pin 11 (GPIO17, BCM 17) → SV1 Signal (orange)\n4. Pi pin 13 (GPIO27, BCM 27) → BZ1 +\n5. BZ1 − → Pi pin 9 (GND)\n6. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n7. SW1 Pin A → Pi pin 9 (GND)\n8. Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B\n9. SW2 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import Servo, Buzzer, Button\nfrom time import sleep\n\nservo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\ntick = Buzzer(27)\nfaster, slower = Button(2), Button(3)\nbpm = 60\n\ndef change(step):\n    global bpm\n    bpm = max(30, min(180, bpm + step))\n    print(\"Tempo\", bpm, \"BPM\")\n\nfaster.when_pressed = lambda: change(+30)\nslower.when_pressed = lambda: change(-30)\n\nside = -1\nwhile True:\n    side = -side                              # swing to the other side on every beat\n    servo.value = side * 0.6\n    tick.on(); sleep(0.03); tick.off()\n    sleep(60 / bpm - 0.03)                    # time per beat = 60 seconds / beats per minute\n```\n- `60 / bpm` — seconds per beat\n- `side = -side` — flip between −1 and +1\n\n## Try this\n- Add a light that flashes on the first beat of 4.\n- Show BPM on the LCD.\n\n## Common mistakes\n- Waiting a fixed time after the tick: the tempo would drift.\n\n## Read more\n- `concepts/servo-pwm` (Docs tab)\n",
+ "stretch": [
+  "Add a light that flashes on the first beat of 4.",
+  "Show BPM on the LCD."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "sv",
+    "type": "sg90_servo",
+    "params": {}
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   },
+   {
+    "id": "faster",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "slower",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "sv.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "sv.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "sv.signal"
+   ],
+   [
+    "c1.GPIO27",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO2",
+    "faster.b"
+   ],
+   [
+    "faster.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO3",
+    "slower.b"
+   ],
+   [
+    "slower.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Servo, Buzzer, Button\nfrom time import sleep\n\nservo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\ntick = Buzzer(27)\nfaster, slower = Button(2), Button(3)\nbpm = 60\n\ndef change(step):\n    global bpm\n    bpm = max(30, min(180, bpm + step))\n    print(\"Tempo\", bpm, \"BPM\")\n\nfaster.when_pressed = lambda: change(+30)\nslower.when_pressed = lambda: change(-30)\n\nside = -1\nwhile True:\n    side = -side                              # swing to the other side on every beat\n    servo.value = side * 0.6\n    tick.on(); sleep(0.03); tick.off()\n    sleep(60 / bpm - 0.03)                    # time per beat = 60 seconds / beats per minute\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× SG90 servo, 1× Active buzzer, 2× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "sg90_servo": 1,
+     "buzzer_active": 1,
+     "button": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "sg90_servo"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO3",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     },
+     {
+      "kind": "console_contains",
+      "text": "Tempo 90"
+     },
+     {
+      "kind": "reached",
+      "type": "sg90_servo",
+      "key": "angle",
+      "low": 60,
+      "high": 120
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.5,
+   "press": "faster"
+  },
+  {
+   "at": 1.7,
+   "release": "faster"
+  }
+ ],
+ "seconds": 6,
+ "concepts": [
+  "concepts/servo-pwm"
+ ]
+}

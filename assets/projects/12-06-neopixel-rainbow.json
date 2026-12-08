@@ -1,0 +1,119 @@
+{
+ "id": "12-06-neopixel-rainbow",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Keypads, Dials, Pixels and Pictures",
+ "chapter_no": 12,
+ "order": 6,
+ "level": 3,
+ "title": "NeoPixel rainbow",
+ "summary": "Make the strip glow in rainbow colours that slowly rotate (Adafruit neopixel library).",
+ "parts": [
+  "1× WS2812 LED strip (NeoPixel)"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → NP1 5V",
+  "Pi pin 12 (GPIO18, BCM 18) → NP1 DIN (data)",
+  "Pi pin 14 (GND) → NP1 GND"
+ ],
+ "lesson": "# NeoPixel rainbow\n\n*Circuitville Starter Kit · Chapter 12: Keypads, Dials, Pixels and Pictures · Level 3/3*\n\n> Make the strip glow in rainbow colours that slowly rotate (Adafruit neopixel library).\n\n## You will learn\n- The other NeoPixel library: `board` and `neopixel`\n- Hue: colours around a wheel\n- Brightness as a multiplier\n\n## What you need\n- 1× WS2812 LED strip (NeoPixel)\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nTwo libraries drive WS2812 strips and Circuitville supports both. This one uses `board.D18` for the pin and lets you write `pixels[i] = (r, g, b)`. Colours are easier to think of as a position on a wheel (hue): `hsv_to_rgb` converts that to red/green/blue. `brightness=0.3` keeps the strip kind to your eyes and your power supply.\n\n## Wiring\n1. Pi pin 2 (5V) → NP1 5V\n2. Pi pin 12 (GPIO18, BCM 18) → NP1 DIN (data)\n3. Pi pin 14 (GND) → NP1 GND\n\n## The code, line by line\n```python\nimport board, neopixel\nfrom colorsys import hsv_to_rgb\nfrom time import sleep\n\nCOUNT = 8\npixels = neopixel.NeoPixel(board.D18, COUNT, brightness=0.3, auto_write=False)\n\ndef wheel(position):\n    r, g, b = hsv_to_rgb(position % 1.0, 1.0, 1.0)      # hue goes round a colour wheel\n    return int(r * 255), int(g * 255), int(b * 255)\n\noffset = 0.0\nwhile True:\n    for i in range(COUNT):\n        pixels[i] = wheel(i / COUNT + offset)\n    pixels.show()\n    offset += 0.05\n    print(\"Frame\", round(offset, 2))\n    sleep(0.1)\n```\n- `auto_write=False` — wait for `show()` instead of updating on each assignment\n- `offset` — moves the whole pattern a little each frame\n\n## Try this\n- Reverse the direction.\n- Make a button change the speed.\n\n## Common mistakes\n- Wrong pin: `board.D18` is GPIO18.\n\n## Read more\n- `concepts/neopixel` (Docs tab)\n",
+ "stretch": [
+  "Reverse the direction.",
+  "Make a button change the speed."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "strip",
+    "type": "ws2812_strip",
+    "params": {
+     "count": 8
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "strip.vcc"
+   ],
+   [
+    "c1.GPIO18",
+    "strip.din"
+   ],
+   [
+    "c1.GND_14",
+    "strip.gnd"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import board, neopixel\nfrom colorsys import hsv_to_rgb\nfrom time import sleep\n\nCOUNT = 8\npixels = neopixel.NeoPixel(board.D18, COUNT, brightness=0.3, auto_write=False)\n\ndef wheel(position):\n    r, g, b = hsv_to_rgb(position % 1.0, 1.0, 1.0)      # hue goes round a colour wheel\n    return int(r * 255), int(g * 255), int(b * 255)\n\noffset = 0.0\nwhile True:\n    for i in range(COUNT):\n        pixels[i] = wheel(i / COUNT + offset)\n    pixels.show()\n    offset += 0.05\n    print(\"Frame\", round(offset, 2))\n    sleep(0.1)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× WS2812 LED strip (NeoPixel). (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "ws2812_strip": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO18",
+      "type": "ws2812_strip"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Frame 0.2"
+     },
+     {
+      "kind": "reached",
+      "type": "ws2812_strip",
+      "key": "lit_count",
+      "high": 8
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 5,
+ "concepts": [
+  "concepts/neopixel"
+ ]
+}

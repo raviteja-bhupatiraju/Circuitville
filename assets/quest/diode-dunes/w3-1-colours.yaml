@@ -1,0 +1,112 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w3-1-colours
+world: diode-dunes
+order: 1
+title: Every colour needs a different push
+type: remix
+teaches:
+- led
+- voltage
+story: Blue LEDs are pickier than red ones.
+briefing: Change the LED to **blue** and look at the voltmeter. Blue LEDs need about **3 volts** to glow.
+tutorial:
+- title: Forward voltage
+  text: Every LED keeps a fixed amount of voltage for itself when it glows. We call it its **forward voltage**.
+    Red needs about 2 V. Blue needs about 3 V.
+- title: Change the colour
+  text: Click the LED. In the **Inspector** on the right, change **color** to blue. The voltmeter should
+    now read about 3 volts.
+recap: 'Different LED colours keep different voltages: red about 2 V, blue about 3 V.'
+quiz:
+  q: Which LED needs more voltage to glow?
+  options:
+  - Blue
+  - Red
+  - They are the same
+  answer: 0
+  why: Blue light needs more energy, so a blue LED keeps about 3 V while red keeps about 2 V.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: r1
+      type: resistor
+      params: &id002
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    - id: vm
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+    - - vm.plus
+      - d1.anode
+    - - vm.minus
+      - d1.cathode
+  pi: false
+  locked:
+  - bat
+  - r1
+  - d1
+  - vm
+  palette:
+    allow: []
+goals:
+- id: blue
+  text: The voltmeter reads 2.8 to 3.2 V
+  when:
+    kind: band
+    type: voltmeter
+    key: volts
+    lo: 2.8
+    hi: 3.2
+- id: lit
+  text: The LED glows
+  when:
+    kind: lit_now
+    count: 1
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Click the LED, then choose blue in the Inspector.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: r1
+      type: resistor
+      params: *id002
+    - id: d1
+      type: led
+      params:
+        color: blue
+    - id: vm
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+    - - vm.plus
+      - d1.anode
+    - - vm.minus
+      - d1.cathode
+  seconds: 2
+  stars: 2

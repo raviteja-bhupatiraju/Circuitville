@@ -1,0 +1,232 @@
+{
+ "id": "11-07-night-guard",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 7,
+ "level": 3,
+ "title": "Night guard",
+ "summary": "Sound an alarm only when it is dark AND something moves.",
+ "parts": [
+  "1× PIR motion sensor",
+  "1× PCF8591 ADC (4 channels)",
+  "1× Light sensor (LDR)",
+  "1× Resistor 10 kΩ",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → SN1 VCC",
+  "Pi pin 9 (GND) → SN1 GND",
+  "SN1 OUT → Pi pin 7 (GPIO4, BCM 4)",
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 1 (3V3) → LDR1 A",
+  "LDR1 B → U1 AIN1",
+  "U1 AIN1 → R1 A",
+  "R1 B → Pi pin 9 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Night guard\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> Sound an alarm only when it is dark AND something moves.\n\n## You will learn\n- Combining two conditions with `and`\n- Mixing a digital sensor and an analog one\n\n## What you need\n- 1× PIR motion sensor\n- 1× PCF8591 ADC (4 channels)\n- 1× Light sensor (LDR)\n- 1× Resistor 10 kΩ\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe PIR is digital (motion / no motion) and the LDR is analog (read through the ADC and compared with a threshold). `and` is true only when both are true: motion alone in daylight is ignored.\n\n## Wiring\n1. Pi pin 1 (3V3) → SN1 VCC\n2. Pi pin 9 (GND) → SN1 GND\n3. SN1 OUT → Pi pin 7 (GPIO4, BCM 4)\n4. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n5. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n6. Pi pin 1 (3V3) → U1 VCC\n7. Pi pin 6 (GND) → U1 GND\n8. Pi pin 1 (3V3) → LDR1 A\n9. LDR1 B → U1 AIN1\n10. U1 AIN1 → R1 A\n11. R1 B → Pi pin 9 (GND)\n12. Pi pin 11 (GPIO17, BCM 17) → BZ1 +\n13. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nimport smbus2\nfrom gpiozero import MotionSensor, Buzzer\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\npir = MotionSensor(4)\nbuzzer = Buzzer(17)\n\nwhile True:\n    dark = bus.read_byte_data(0x48, 0x41) < 60       # the LDR divider on channel 1\n    if dark and pir.motion_detected:                   # both conditions: `and`\n        print(\"Intruder in the dark!\")\n        buzzer.beep(0.1, 0.1, n=5, background=False)\n    sleep(0.2)\n```\n- `dark and pir.motion_detected` — both must be true\n\n## Try this\n- Add a green LED that shows 'armed' when dark.\n- Log each alarm to a file.\n\n## Common mistakes\n- Using `or` instead of `and`: the alarm would fire in daylight.\n\n## Read more\n- `concepts/digital-sensors` (Docs tab)\n- `concepts/analog-inputs` (Docs tab)\n",
+ "stretch": [
+  "Add a green LED that shows 'armed' when dark.",
+  "Log each alarm to a file."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "pir",
+    "type": "pir",
+    "params": {}
+   },
+   {
+    "id": "adc",
+    "type": "pcf8591",
+    "params": {}
+   },
+   {
+    "id": "ldr",
+    "type": "ldr",
+    "params": {}
+   },
+   {
+    "id": "rd",
+    "type": "resistor",
+    "params": {
+     "ohms": 10000
+    }
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "pir.vcc"
+   ],
+   [
+    "c1.GND_9",
+    "pir.gnd"
+   ],
+   [
+    "pir.out",
+    "c1.GPIO4"
+   ],
+   [
+    "c1.GPIO2",
+    "adc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "adc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "adc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "adc.gnd"
+   ],
+   [
+    "c1.3V3_1",
+    "ldr.a"
+   ],
+   [
+    "ldr.b",
+    "adc.ain1"
+   ],
+   [
+    "adc.ain1",
+    "rd.a"
+   ],
+   [
+    "rd.b",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO17",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nfrom gpiozero import MotionSensor, Buzzer\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\npir = MotionSensor(4)\nbuzzer = Buzzer(17)\n\nwhile True:\n    dark = bus.read_byte_data(0x48, 0x41) < 60       # the LDR divider on channel 1\n    if dark and pir.motion_detected:                   # both conditions: `and`\n        print(\"Intruder in the dark!\")\n        buzzer.beep(0.1, 0.1, n=5, background=False)\n    sleep(0.2)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× PIR motion sensor, 1× PCF8591 ADC (4 channels), 1× Light sensor (LDR), 1× Resistor 10 kΩ, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "pir": 1,
+     "pcf8591": 1,
+     "ldr": 1,
+     "resistor": 1,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO4",
+      "type": "pir"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "pcf8591"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Intruder in the dark!"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 0.5,
+   "set": [
+    "ldr",
+    "light",
+    5
+   ]
+  },
+  {
+   "at": 1.5,
+   "set": [
+    "pir",
+    "motion",
+    true
+   ]
+  },
+  {
+   "at": 4.0,
+   "set": [
+    "pir",
+    "motion",
+    false
+   ]
+  }
+ ],
+ "seconds": 8,
+ "concepts": [
+  "concepts/digital-sensors",
+  "concepts/analog-inputs"
+ ]
+}

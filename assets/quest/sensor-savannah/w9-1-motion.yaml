@@ -1,0 +1,165 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w9-1-motion
+world: sensor-savannah
+order: 1
+title: Light on when someone moves
+type: build
+teaches:
+- sensor
+- gpio
+story: A PIR sensor sees warm bodies move.
+briefing: Wire the motion sensor and an LED. **Run**, then click the sensor to "wave a hand".
+tutorial:
+- title: Digital sensors
+  text: Many sensors give a simple **on/off** answer on one pin. A **PIR** sensor outputs HIGH when it
+    sees a warm body move.
+- title: Power
+  text: Sensors need power (VCC), ground (GND) and the output pin (OUT).
+recap: A digital sensor tells the Pi yes or no on one pin.
+quiz:
+  q: A PIR sensor detects…
+  options:
+  - Movement of warm bodies
+  - Sound
+  - Colour
+  answer: 0
+  why: 'PIR stands for passive infrared: it sees heat that moves.'
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: pir
+      type: pir
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - pir
+  - led
+  - led_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import MotionSensor, LED
+    from signal import pause
+
+    pir = MotionSensor(4)
+    led = LED(17)
+
+    pir.when_motion = led.on
+    pir.when_no_motion = led.off
+    print("Waiting for motion...")
+    pause()
+goals:
+- id: w1
+  text: Wire a 3V3 pin to SN1 (VCC)
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: pir.vcc
+- id: w2
+  text: Wire a GND pin to SN1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_9
+    b: pir.gnd
+- id: w3
+  text: Wire SN1 (OUT) to GPIO4
+  when:
+    kind: connected
+    a: pir.out
+    b: c1.GPIO4
+- id: w4
+  text: Wire GPIO17 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: led_r.b
+- id: w5
+  text: Wire R1 (A) to D1 (+ anode)
+  when:
+    kind: connected
+    a: led_r.a
+    b: led.anode
+- id: w6
+  text: Wire D1 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: led.cathode
+    b: c1.GND_9
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: ever_lit
+    - kind: comp_flag
+      type: pir
+      flag: motion
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: VCC to 5 V (many real PIR modules need 5 V; this one also works on 3.3 V), GND to GND, OUT to
+    the GPIO pin used in the code.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: pir
+      type: pir
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    wires:
+    - - c1.3V3_1
+      - pir.vcc
+    - - c1.GND_9
+      - pir.gnd
+    - - pir.out
+      - c1.GPIO4
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+  script:
+  - at: 2.0
+    set:
+    - pir
+    - motion
+    - true
+  - at: 4.5
+    set:
+    - pir
+    - motion
+    - false
+  seconds: 8
+  stars: 2
+  code: |
+    from gpiozero import MotionSensor, LED
+    from signal import pause
+
+    pir = MotionSensor(4)
+    led = LED(17)
+
+    pir.when_motion = led.on
+    pir.when_no_motion = led.off
+    print("Waiting for motion...")
+    pause()

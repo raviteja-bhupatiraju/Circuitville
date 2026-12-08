@@ -1,0 +1,122 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w8-4-servo
+world: pwm-peaks
+order: 4
+title: Turn the arm
+type: boss
+teaches:
+- servo
+- pwm
+- gpio
+story: A servo turns to the angle you ask for.
+briefing: Wire the servo (power, ground, signal) and press **Run**. The arm sweeps back and forth.
+tutorial:
+- title: Servo
+  text: 'A **servo** turns to a position. It listens to a PWM signal: a short pulse = one end, a longer
+    pulse = the other.'
+- title: Three wires
+  text: Signal (orange), power 5 V (red) and ground (brown).
+recap: A servo's angle comes from the width of a repeating pulse.
+quiz:
+  q: A servo's position is set by…
+  options:
+  - Pulse width
+  - Pulse colour
+  - Battery size
+  answer: 0
+  why: A 1 ms pulse is one end and a 2 ms pulse is the other.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: sv
+      type: sg90_servo
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - sv
+  palette:
+    allow: []
+  code: |
+    from gpiozero import Servo
+    from time import sleep
+
+    # 0.5 ms .. 2.5 ms pulses = the SG90's full 180 degrees (gpiozero's default 1..2 ms is only ~90)
+    servo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)
+
+    while True:
+        servo.min()          # 0 degrees
+        sleep(1)
+        servo.mid()          # 90 degrees
+        sleep(1)
+        servo.max()          # 180 degrees
+        sleep(1)
+goals:
+- id: w1
+  text: Wire a 5V pin to SV1 (5V (red))
+  when:
+    kind: connected
+    a: c1.5V_2
+    b: sv.vcc
+- id: w2
+  text: Wire a GND pin to SV1 (GND (brown))
+  when:
+    kind: connected
+    a: c1.GND_6
+    b: sv.gnd
+- id: w3
+  text: Wire GPIO17 to SV1 (Signal (orange))
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: sv.signal
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: reached
+      type: sg90_servo
+      key: angle
+      low: 5
+      high: 175
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Signal goes to the GPIO pin the code uses. Power to 5V. Brown wire to GND.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: sv
+      type: sg90_servo
+    wires:
+    - - c1.5V_2
+      - sv.vcc
+    - - c1.GND_6
+      - sv.gnd
+    - - c1.GPIO17
+      - sv.signal
+  script: []
+  seconds: 10
+  stars: 2
+  code: |
+    from gpiozero import Servo
+    from time import sleep
+
+    # 0.5 ms .. 2.5 ms pulses = the SG90's full 180 degrees (gpiozero's default 1..2 ms is only ~90)
+    servo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)
+
+    while True:
+        servo.min()          # 0 degrees
+        sleep(1)
+        servo.mid()          # 90 degrees
+        sleep(1)
+        servo.max()          # 180 degrees
+        sleep(1)

@@ -1,0 +1,222 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w6-5-traffic
+world: gpio-galaxy
+order: 6
+title: 'BOSS: A traffic light'
+type: boss
+teaches:
+- gpio
+- led
+- code
+story: Three LEDs, three pins, one pattern.
+briefing: Wire the three LEDs (red, amber, green) with resistors and press **Run**. The pattern repeats
+  forever.
+tutorial:
+- title: Putting it together
+  text: You will wire three LEDs with resistors to three pins, then let the program run the traffic light
+    timing.
+- title: Colours
+  text: Red, then green, then amber, then red again.
+recap: Each LED needs its own pin and its own resistor.
+quiz:
+  q: Why does each LED need its own resistor?
+  options:
+  - To limit its own current
+  - To change the colour
+  - To share one pin
+  answer: 0
+  why: Each LED must be protected from too much current.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: red
+      type: led
+      params: &id001
+        color: red
+    - id: red_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: amber
+      type: led
+      params: &id003
+        color: yellow
+    - id: amber_r
+      type: resistor
+      params: &id004
+        ohms: 330
+    - id: green
+      type: led
+      params: &id005
+        color: green
+    - id: green_r
+      type: resistor
+      params: &id006
+        ohms: 330
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - red
+  - red_r
+  - amber
+  - amber_r
+  - green
+  - green_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    red, amber, green = LED(17), LED(27), LED(22)
+
+    while True:
+        red.on()
+        sleep(3)            # stop
+        red.off()
+        green.on()
+        sleep(3)            # go
+        green.off()
+        amber.on()
+        sleep(1)            # get ready
+        amber.off()
+goals:
+- id: w1
+  text: Wire GPIO17 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: red_r.b
+- id: w2
+  text: Wire R1 (A) to D1 (+ anode)
+  when:
+    kind: connected
+    a: red_r.a
+    b: red.anode
+- id: w3
+  text: Wire D1 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: red.cathode
+    b: c1.GND_9
+- id: w4
+  text: Wire GPIO27 to R2 (B)
+  when:
+    kind: connected
+    a: c1.GPIO27
+    b: amber_r.b
+- id: w5
+  text: Wire R2 (A) to D2 (+ anode)
+  when:
+    kind: connected
+    a: amber_r.a
+    b: amber.anode
+- id: w6
+  text: Wire D2 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: amber.cathode
+    b: c1.GND_9
+- id: w7
+  text: Wire GPIO22 to R3 (B)
+  when:
+    kind: connected
+    a: c1.GPIO22
+    b: green_r.b
+- id: w8
+  text: Wire R3 (A) to D3 (+ anode)
+  when:
+    kind: connected
+    a: green_r.a
+    b: green.anode
+- id: w9
+  text: Wire D3 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: green.cathode
+    b: c1.GND_9
+- id: s1
+  text: Red, amber and green all take their turn
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 17
+      count: 2
+    - kind: pin_toggles
+      pin: 22
+      count: 2
+    - kind: pin_toggles
+      pin: 27
+      count: 2
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Check the code for the pin numbers of red, amber and green.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: red
+      type: led
+      params: *id001
+    - id: red_r
+      type: resistor
+      params: *id002
+    - id: amber
+      type: led
+      params: *id003
+    - id: amber_r
+      type: resistor
+      params: *id004
+    - id: green
+      type: led
+      params: *id005
+    - id: green_r
+      type: resistor
+      params: *id006
+    wires:
+    - - c1.GPIO17
+      - red_r.b
+    - - red_r.a
+      - red.anode
+    - - red.cathode
+      - c1.GND_9
+    - - c1.GPIO27
+      - amber_r.b
+    - - amber_r.a
+      - amber.anode
+    - - amber.cathode
+      - c1.GND_9
+    - - c1.GPIO22
+      - green_r.b
+    - - green_r.a
+      - green.anode
+    - - green.cathode
+      - c1.GND_9
+  script: []
+  seconds: 12
+  stars: 2
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    red, amber, green = LED(17), LED(27), LED(22)
+
+    while True:
+        red.on()
+        sleep(3)            # stop
+        red.off()
+        green.on()
+        sleep(3)            # go
+        green.off()
+        amber.on()
+        sleep(1)            # get ready
+        amber.off()

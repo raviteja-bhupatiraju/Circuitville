@@ -1,0 +1,90 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: m3-bright-safe
+world: maker-missions
+order: 3
+title: As bright as is safe
+type: build
+teaches:
+- ohms-law
+- led
+- safety
+story: Brightness has a limit, and you must stay under it.
+briefing: 'Make one LED **bright**: **14 to 20 mA**. Never go over **25 mA**, or it can burn out.'
+tutorial:
+- title: The safe zone
+  text: A typical LED likes up to about 20 mA. Above that it gets hot and can burn out.
+- title: Aim high, stay under
+  text: Pick a resistor that gives 14-20 mA. 390 Ω gives about 18 mA.
+recap: Aim for most of an LED's rated current but never above it.
+quiz:
+  q: Which resistor gives the LED more current on 9 V?
+  options:
+  - 220 Ω
+  - 2200 Ω
+  answer: 0
+  why: A smaller resistor allows more current.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    wires: []
+  pi: false
+  locked:
+  - bat
+  palette:
+    allow:
+    - resistor
+    - led
+goals:
+- id: band
+  text: LED current between 14 and 20 mA
+  when:
+    kind: band
+    type: led
+    key: current_ma
+    lo: 14
+    hi: 20
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: Never above 25 mA
+  when:
+    kind: peak_below
+    type: led
+    key: current_ma
+    below: 25
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Try 390 Ω.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 390
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  seconds: 2
+  stars: 3

@@ -1,0 +1,197 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w5-1-transistor
+world: switch-city
+order: 1
+title: A tiny signal controls a big one
+type: build
+teaches:
+- transistor
+- current
+story: 'The transistor: a switch with no moving parts.'
+briefing: Wire it. Hold the button and watch the small **base current** control the bigger **LED current**.
+tutorial:
+- title: Transistor
+  text: A **transistor** is an electronic switch. A **small** current into its **base** lets a **bigger**
+    current flow from collector to emitter.
+- title: Two ammeters
+  text: One ammeter reads the tiny base current. The other reads the load current. The load current is
+    many times bigger.
+recap: A small base current can switch a much bigger collector current.
+quiz:
+  q: What does the base of a transistor control?
+  options:
+  - The bigger current through it
+  - The battery voltage
+  - The LED colour
+  answer: 0
+  why: A small current at the base opens the path for a larger current.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: btn
+      type: button
+    - id: rb
+      type: resistor
+      params: &id002
+        ohms: 10000
+    - id: ab
+      type: ammeter
+    - id: q
+      type: npn_2n2222
+    - id: rl
+      type: resistor
+      params: &id003
+        ohms: 470
+    - id: led
+      type: led
+      params: &id004
+        color: red
+    - id: ac
+      type: ammeter
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - btn
+  - rb
+  - ab
+  - q
+  - rl
+  - led
+  - ac
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Wire BT1 (+ (positive)) to SW1 (Pin A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: btn.a
+- id: w2
+  text: Wire SW1 (Pin B) to R1 (A)
+  when:
+    kind: connected
+    a: btn.b
+    b: rb.a
+- id: w3
+  text: Wire R1 (B) to AM1 (+ (current in))
+  when:
+    kind: connected
+    a: rb.b
+    b: ab.in
+- id: w4
+  text: Wire AM1 (− (current out)) to Q1 (Base)
+  when:
+    kind: connected
+    a: ab.out
+    b: q.b
+- id: w5
+  text: Wire BT1 (+ (positive)) to R2 (A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: rl.a
+- id: w6
+  text: Wire R2 (B) to D1 (+ anode)
+  when:
+    kind: connected
+    a: rl.b
+    b: led.anode
+- id: w7
+  text: Wire D1 (− cathode) to AM2 (+ (current in))
+  when:
+    kind: connected
+    a: led.cathode
+    b: ac.in
+- id: w8
+  text: Wire AM2 (− (current out)) to Q1 (Collector)
+  when:
+    kind: connected
+    a: ac.out
+    b: q.c
+- id: w9
+  text: Wire Q1 (Emitter) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: q.e
+    b: bat.minus
+- id: s1
+  text: 'Press the button: the LED lights'
+  when:
+    kind: ever_lit
+- id: s2
+  text: The small base current controls a bigger load current
+  when:
+    kind: all
+    checks:
+    - kind: band
+      type: ammeter
+      key: ma
+      lo: 0.5
+      hi: 1.1
+    - kind: band
+      type: ammeter
+      key: ma
+      lo: 12.0
+      hi: 17.0
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Hold the button on the canvas for 2 seconds.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: btn
+      type: button
+    - id: rb
+      type: resistor
+      params: *id002
+    - id: ab
+      type: ammeter
+    - id: q
+      type: npn_2n2222
+    - id: rl
+      type: resistor
+      params: *id003
+    - id: led
+      type: led
+      params: *id004
+    - id: ac
+      type: ammeter
+    wires:
+    - - bat.plus
+      - btn.a
+    - - btn.b
+      - rb.a
+    - - rb.b
+      - ab.in
+    - - ab.out
+      - q.b
+    - - bat.plus
+      - rl.a
+    - - rl.b
+      - led.anode
+    - - led.cathode
+      - ac.in
+    - - ac.out
+      - q.c
+    - - q.e
+      - bat.minus
+  script:
+  - at: 1.0
+    press: btn
+  - at: 4.0
+    release: btn
+  seconds: 5
+  stars: 2

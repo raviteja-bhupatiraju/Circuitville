@@ -1,0 +1,119 @@
+{
+ "id": "12-05-neopixel-chaser",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Keypads, Dials, Pixels and Pictures",
+ "chapter_no": 12,
+ "order": 5,
+ "level": 3,
+ "title": "NeoPixel chaser",
+ "summary": "Run a red dot down an 8-LED strip with rpi_ws281x.",
+ "parts": [
+  "1× WS2812 LED strip (NeoPixel)"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → NP1 5V",
+  "Pi pin 12 (GPIO18, BCM 18) → NP1 DIN (data)",
+  "Pi pin 14 (GND) → NP1 GND"
+ ],
+ "lesson": "# NeoPixel chaser\n\n*Circuitville Starter Kit · Chapter 12: Keypads, Dials, Pixels and Pictures · Level 3/3*\n\n> Run a red dot down an 8-LED strip with rpi_ws281x.\n\n## You will learn\n- Addressable LEDs: one wire, many colours\n- Colours as red/green/blue numbers\n- `show()` sends the whole frame\n\n## What you need\n- 1× WS2812 LED strip (NeoPixel)\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nEach pixel is a tiny RGB LED with its own chip. The Pi sends one long stream down a single data wire (DIN) and every chip keeps its own colour. You set pixels in memory with `setPixelColor`, then `show()` sends them all at once. The strip needs a real 5 V supply: 60 mA per LED at full white!\n\n## Wiring\n1. Pi pin 2 (5V) → NP1 5V\n2. Pi pin 12 (GPIO18, BCM 18) → NP1 DIN (data)\n3. Pi pin 14 (GND) → NP1 GND\n\n## The code, line by line\n```python\nfrom rpi_ws281x import PixelStrip, Color\nfrom time import sleep\n\nCOUNT = 8\nstrip = PixelStrip(COUNT, 18)       # 8 pixels, data on GPIO18\nstrip.begin()\n\nwhile True:\n    for i in range(COUNT):\n        for j in range(COUNT):\n            strip.setPixelColor(j, Color(255, 0, 0) if j == i else Color(0, 0, 0))\n        strip.show()                # nothing changes until show()!\n        print(\"Pixel\", i)\n        sleep(0.15)\n```\n- `Color(255, 0, 0)` — full red, no green, no blue\n- `strip.show()` — send the frame to the strip\n\n## Try this\n- Make the dot bounce back and forth.\n- Leave a fading tail behind it.\n\n## Common mistakes\n- Forgetting `show()`.\n- Powering the strip from 3V3 or without a shared ground.\n\n## Read more\n- `concepts/neopixel` (Docs tab)\n",
+ "stretch": [
+  "Make the dot bounce back and forth.",
+  "Leave a fading tail behind it."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "strip",
+    "type": "ws2812_strip",
+    "params": {
+     "count": 8
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "strip.vcc"
+   ],
+   [
+    "c1.GPIO18",
+    "strip.din"
+   ],
+   [
+    "c1.GND_14",
+    "strip.gnd"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from rpi_ws281x import PixelStrip, Color\nfrom time import sleep\n\nCOUNT = 8\nstrip = PixelStrip(COUNT, 18)       # 8 pixels, data on GPIO18\nstrip.begin()\n\nwhile True:\n    for i in range(COUNT):\n        for j in range(COUNT):\n            strip.setPixelColor(j, Color(255, 0, 0) if j == i else Color(0, 0, 0))\n        strip.show()                # nothing changes until show()!\n        print(\"Pixel\", i)\n        sleep(0.15)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× WS2812 LED strip (NeoPixel). (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "ws2812_strip": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO18",
+      "type": "ws2812_strip"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Pixel 7"
+     },
+     {
+      "kind": "reached",
+      "type": "ws2812_strip",
+      "key": "lit_count",
+      "high": 1
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 6,
+ "concepts": [
+  "concepts/neopixel"
+ ]
+}

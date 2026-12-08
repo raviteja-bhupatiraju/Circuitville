@@ -1,0 +1,134 @@
+{
+ "id": "e01-03-measuring-current",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E1.3",
+ "chapter": "Voltage, Current and Resistance",
+ "chapter_no": 1,
+ "order": 3,
+ "level": 1,
+ "title": "Measuring current",
+ "summary": "Put ammeters in the loop and discover that the current is the same everywhere in a series circuit.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Resistor 470 Ω",
+  "1× Red LED",
+  "2× Ammeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → AM1 + (current in)",
+  "AM1 − (current out) → R1 A",
+  "R1 B → D1 + anode",
+  "D1 − cathode → AM2 + (current in)",
+  "AM2 − (current out) → BT1 − (negative, 0 V)"
+ ],
+ "lesson": "# Measuring current\n\n*Basic Electronics · Chapter 1: Voltage, Current and Resistance · Level 1/3*\n\n> Put ammeters in the loop and discover that the current is the same everywhere in a series circuit.\n\n## You will learn\n- What current is, and how to measure it\n- How to connect an ammeter: in series, in the loop\n- Why the current is the same everywhere in a single loop\n\n## What you need\n- 1× Battery 9 V\n- 1× Resistor 470 Ω\n- 1× Red LED\n- 2× Ammeter\n\n## How it works\n**Current** is how much charge flows past a point each second, measured in **amperes (A)**. In small circuits we use **milliamps (mA)**: 1000 mA = 1 A.\n\nAn ammeter measures the flow *through* it, so you must **cut the loop and put the meter in the gap**: all the current passes through the meter. This is called connecting it **in series**.\n\nBoth ammeters read the same, about 15 mA. Charge can't pile up or disappear in a simple loop, so what flows in at one end flows out at the other. Current is **not** 'used up' by the LED: the *voltage* is.\n\n## Wiring\n1. BT1 + (positive) → AM1 + (current in)\n2. AM1 − (current out) → R1 A\n3. R1 B → D1 + anode\n4. D1 − cathode → AM2 + (current in)\n5. AM2 − (current out) → BT1 − (negative, 0 V)\n\n## Key ideas\n- Current — flow of charge, in amps (A) or milliamps (mA)\n- In series — an ammeter is part of the loop\n- Same everywhere — in a loop with no branches the current is the same at every point\n\n## Try this\n- Move an ammeter to a different place in the loop: the reading doesn't change.\n- Swap the resistor for 1 kΩ: the current falls to about 7 mA everywhere.\n- Raise the battery to 12 V and predict the new current before you look.\n- Add a third ammeter next to the LED: is it also 15 mA?\n\n## Common mistakes\n- Connecting an ammeter **across** a battery or a part. Its resistance is tiny, so that is a short circuit. Circuitville warns you.\n- Forgetting the ammeter breaks the loop: with the meter removed and nothing in its place, no current flows.\n\n## Read more\n- `concepts/using-meters` (Docs tab)\n- `concepts/short-circuit` (Docs tab)\n- `components/ammeter` (Docs tab)\n",
+ "stretch": [
+  "Add a third ammeter next to the LED: is it also 15 mA?",
+  "Move an ammeter to a different place in the loop: the reading doesn't change.",
+  "Swap the resistor for 1 kΩ: the current falls to about 7 mA everywhere.",
+  "Raise the battery to 12 V and predict the new current before you look."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "r",
+    "type": "resistor",
+    "params": {
+     "ohms": 470
+    }
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "a1",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "a2",
+    "type": "ammeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "a1.in"
+   ],
+   [
+    "a1.out",
+    "r.a"
+   ],
+   [
+    "r.b",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "a2.in"
+   ],
+   [
+    "a2.out",
+    "bat.minus"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Resistor 470 Ω, 1× Red LED, 2× Ammeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "resistor": 1,
+     "led": 1,
+     "ammeter": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Read the current",
+   "text": "Both ammeters should show about **15 mA**. Compare them: they agree.",
+   "check": {
+    "kind": "band",
+    "type": "ammeter",
+    "key": "ma",
+    "lo": 12.5,
+    "hi": 17.5
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 3,
+ "concepts": [
+  "concepts/using-meters",
+  "concepts/short-circuit",
+  "components/ammeter"
+ ]
+}

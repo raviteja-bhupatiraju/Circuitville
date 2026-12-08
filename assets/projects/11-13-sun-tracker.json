@@ -1,0 +1,248 @@
+{
+ "id": "11-13-sun-tracker",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 13,
+ "level": 3,
+ "title": "Sun tracker",
+ "summary": "Two light sensors steer a servo towards the brighter side.",
+ "parts": [
+  "1× PCF8591 ADC (4 channels)",
+  "2× Light sensor (LDR)",
+  "2× Resistor 10 kΩ",
+  "1× SG90 servo"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 1 (3V3) → LDR1 A",
+  "LDR1 B → U1 AIN1",
+  "U1 AIN1 → R1 A",
+  "R1 B → Pi pin 9 (GND)",
+  "Pi pin 1 (3V3) → LDR2 A",
+  "LDR2 B → U1 AIN2",
+  "U1 AIN2 → R2 A",
+  "R2 B → Pi pin 9 (GND)",
+  "Pi pin 4 (5V) → SV1 5V (red)",
+  "Pi pin 20 (GND) → SV1 GND (brown)",
+  "Pi pin 12 (GPIO18, BCM 18) → SV1 Signal (orange)"
+ ],
+ "lesson": "# Sun tracker\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> Two light sensors steer a servo towards the brighter side.\n\n## You will learn\n- Comparing two sensors\n- A dead band (+10) to stop jitter\n- Closed-loop control\n\n## What you need\n- 1× PCF8591 ADC (4 channels)\n- 2× Light sensor (LDR)\n- 2× Resistor 10 kΩ\n- 1× SG90 servo\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nTwo LDRs, one on each side, are read through the ADC. If the left one is clearly brighter the servo turns that way, a little at a time; the `+ 10` dead band stops it twitching when the two are nearly equal. Because the servo's movement changes what the sensors see, this is a *feedback loop*: the same idea as a satellite dish or a solar panel that follows the sun. Move the two **Light level** sliders.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n2. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n3. Pi pin 1 (3V3) → U1 VCC\n4. Pi pin 6 (GND) → U1 GND\n5. Pi pin 1 (3V3) → LDR1 A\n6. LDR1 B → U1 AIN1\n7. U1 AIN1 → R1 A\n8. R1 B → Pi pin 9 (GND)\n9. Pi pin 1 (3V3) → LDR2 A\n10. LDR2 B → U1 AIN2\n11. U1 AIN2 → R2 A\n12. R2 B → Pi pin 9 (GND)\n13. Pi pin 4 (5V) → SV1 5V (red)\n14. Pi pin 20 (GND) → SV1 GND (brown)\n15. Pi pin 12 (GPIO18, BCM 18) → SV1 Signal (orange)\n\n## The code, line by line\n```python\nimport smbus2\nfrom gpiozero import Servo\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nservo = Servo(18, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\nangle = 90                                          # start in the middle\n\nwhile True:\n    a = bus.read_byte_data(0x48, 0x41)              # left sensor  (channel 1)\n    b = bus.read_byte_data(0x48, 0x42)              # right sensor (channel 2)\n    if a > b + 10:\n        angle = min(180, angle + 5)                 # turn towards the brighter side\n    elif b > a + 10:\n        angle = max(0, angle - 5)\n    servo.value = angle / 90 - 1                    # 0..180 -> -1..+1\n    print(\"Angle\", angle)\n    sleep(0.1)\n```\n- `a > b + 10` — left is brighter by a clear margin\n\n## Try this\n- Use a stepper for a bigger panel.\n- Print which side is brighter.\n\n## Common mistakes\n- No dead band: the servo vibrates.\n\n## Read more\n- `concepts/analog-inputs` (Docs tab)\n- `concepts/servo-pwm` (Docs tab)\n",
+ "stretch": [
+  "Use a stepper for a bigger panel.",
+  "Print which side is brighter."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "adc",
+    "type": "pcf8591",
+    "params": {}
+   },
+   {
+    "id": "ldr",
+    "type": "ldr",
+    "params": {}
+   },
+   {
+    "id": "rd",
+    "type": "resistor",
+    "params": {
+     "ohms": 10000
+    }
+   },
+   {
+    "id": "ldr2",
+    "type": "ldr",
+    "params": {}
+   },
+   {
+    "id": "rd2",
+    "type": "resistor",
+    "params": {
+     "ohms": 10000
+    }
+   },
+   {
+    "id": "sv",
+    "type": "sg90_servo",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "adc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "adc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "adc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "adc.gnd"
+   ],
+   [
+    "c1.3V3_1",
+    "ldr.a"
+   ],
+   [
+    "ldr.b",
+    "adc.ain1"
+   ],
+   [
+    "adc.ain1",
+    "rd.a"
+   ],
+   [
+    "rd.b",
+    "c1.GND_9"
+   ],
+   [
+    "c1.3V3_1",
+    "ldr2.a"
+   ],
+   [
+    "ldr2.b",
+    "adc.ain2"
+   ],
+   [
+    "adc.ain2",
+    "rd2.a"
+   ],
+   [
+    "rd2.b",
+    "c1.GND_9"
+   ],
+   [
+    "c1.5V_4",
+    "sv.vcc"
+   ],
+   [
+    "c1.GND_20",
+    "sv.gnd"
+   ],
+   [
+    "c1.GPIO18",
+    "sv.signal"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nfrom gpiozero import Servo\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nservo = Servo(18, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\nangle = 90                                          # start in the middle\n\nwhile True:\n    a = bus.read_byte_data(0x48, 0x41)              # left sensor  (channel 1)\n    b = bus.read_byte_data(0x48, 0x42)              # right sensor (channel 2)\n    if a > b + 10:\n        angle = min(180, angle + 5)                 # turn towards the brighter side\n    elif b > a + 10:\n        angle = max(0, angle - 5)\n    servo.value = angle / 90 - 1                    # 0..180 -> -1..+1\n    print(\"Angle\", angle)\n    sleep(0.1)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× PCF8591 ADC (4 channels), 2× Light sensor (LDR), 2× Resistor 10 kΩ, 1× SG90 servo. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "pcf8591": 1,
+     "ldr": 2,
+     "resistor": 2,
+     "sg90_servo": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "pcf8591"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO18",
+      "type": "sg90_servo"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "sg90_servo",
+      "key": "angle",
+      "low": 20,
+      "high": 160
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 0.5,
+   "set": [
+    "ldr",
+    "light",
+    90
+   ]
+  },
+  {
+   "at": 0.5,
+   "set": [
+    "ldr2",
+    "light",
+    10
+   ]
+  },
+  {
+   "at": 4.0,
+   "set": [
+    "ldr",
+    "light",
+    10
+   ]
+  },
+  {
+   "at": 4.0,
+   "set": [
+    "ldr2",
+    "light",
+    90
+   ]
+  }
+ ],
+ "seconds": 12,
+ "concepts": [
+  "concepts/analog-inputs",
+  "concepts/servo-pwm"
+ ]
+}

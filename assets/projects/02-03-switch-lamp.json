@@ -1,0 +1,167 @@
+{
+ "id": "02-03-switch-lamp",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Buttons and Switches",
+ "chapter_no": 2,
+ "order": 3,
+ "level": 1,
+ "title": "Read a switch with RPi.GPIO",
+ "summary": "A latching switch keeps its position: poll its state with `if / else` and make the LED follow it.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω",
+  "1× Toggle switch"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Read a switch with RPi.GPIO\n\n*Circuitville Starter Kit · Chapter 2: Buttons and Switches · Level 1/3*\n\n> A latching switch keeps its position: poll its state with `if / else` and make the LED follow it.\n\n## You will learn\n- Switch vs button: a switch stays in the position you leave it\n- Polling: reading the *state* of an input in a loop\n- `if / else`\n- Reading a pin with `RPi.GPIO` (`GPIO.IN`, `PUD_UP`)\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- 1× Toggle switch\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA toggle switch connects its two pins and keeps them connected until you flip it back; electrically it is a button that stays down. The previous lessons *reacted to events*; here the program instead **asks** the pin what it is doing, again and again (this is called **polling**). Wired between GPIO2 and GND with the pull-up on, the pin reads HIGH when the switch is open and LOW when it is closed, so 'LOW' means 'on'. It is the same pull-up idea as in lesson 2.1, written the way older `RPi.GPIO` tutorials do it. Click the switch on the canvas to flip it.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n5. SW1 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nimport RPi.GPIO as GPIO\nimport time\n\nLED_PIN, SWITCH_PIN = 17, 2\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(LED_PIN, GPIO.OUT)\nGPIO.setup(SWITCH_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP)   # HIGH until the switch pulls it to GND\n\ntry:\n    while True:\n        if GPIO.input(SWITCH_PIN) == GPIO.LOW:      # LOW = switch closed\n            GPIO.output(LED_PIN, GPIO.HIGH)\n        else:\n            GPIO.output(LED_PIN, GPIO.LOW)\n        time.sleep(0.05)                            # look 20 times a second\nfinally:\n    GPIO.cleanup()\n```\n- `GPIO.setup(2, GPIO.IN, pull_up_down=GPIO.PUD_UP)` — an input with the pull-up resistor turned on\n- `GPIO.input(2) == GPIO.LOW` — True while the switch is closed\n- `if ... else` — run one block or the other, depending on the pin\n- `time.sleep(0.05)` — without a pause the loop would spin as fast as it can\n\n## Try this\n- Print the value of `GPIO.input(SWITCH_PIN)` every second.\n- Make the LED blink while the switch is on and stay off otherwise.\n- Write the same program with gpiozero: `if switch.is_pressed:`.\n\n## Common mistakes\n- Expecting it to spring back like a push button.\n- Reading the pin without `PUD_UP`: it floats and the LED flickers.\n\n## Read more\n- `concepts/floating-input` (Docs tab)\n",
+ "stretch": [
+  "Print the value of `GPIO.input(SWITCH_PIN)` every second.",
+  "Make the LED blink while the switch is on and stay off otherwise.",
+  "Write the same program with gpiozero: `if switch.is_pressed:`."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "sw",
+    "type": "toggle_switch",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO2",
+    "sw.b"
+   ],
+   [
+    "sw.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import RPi.GPIO as GPIO\nimport time\n\nLED_PIN, SWITCH_PIN = 17, 2\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(LED_PIN, GPIO.OUT)\nGPIO.setup(SWITCH_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP)   # HIGH until the switch pulls it to GND\n\ntry:\n    while True:\n        if GPIO.input(SWITCH_PIN) == GPIO.LOW:      # LOW = switch closed\n            GPIO.output(LED_PIN, GPIO.HIGH)\n        else:\n            GPIO.output(LED_PIN, GPIO.LOW)\n        time.sleep(0.05)                            # look 20 times a second\nfinally:\n    GPIO.cleanup()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω, 1× Toggle switch. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 1,
+     "resistor": 1,
+     "toggle_switch": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "toggle_switch"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 2
+     },
+     {
+      "kind": "pin_input_changed",
+      "pin": 2
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "sw",
+    "closed",
+    true
+   ]
+  },
+  {
+   "at": 2.5,
+   "set": [
+    "sw",
+    "closed",
+    false
+   ]
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/floating-input"
+ ]
+}

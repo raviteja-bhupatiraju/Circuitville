@@ -1,0 +1,224 @@
+{
+ "id": "10-07-tilt-meter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Analog and Buses",
+ "chapter_no": 10,
+ "order": 7,
+ "level": 3,
+ "title": "Tilt meter (MPU6050)",
+ "summary": "Read an accelerometer and light the left or right LED when the board tilts.",
+ "parts": [
+  "1× MPU6050 motion sensor",
+  "1× Green LED",
+  "2× Resistor 330 Ω",
+  "1× Red LED"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Tilt meter (MPU6050)\n\n*Circuitville Starter Kit · Chapter 10: Analog and Buses · Level 3/3*\n\n> Read an accelerometer and light the left or right LED when the board tilts.\n\n## You will learn\n- Accelerometers measure gravity\n- Reading several bytes at once\n- `struct.unpack` and `atan2`\n\n## What you need\n- 1× MPU6050 motion sensor\n- 1× Green LED\n- 2× Resistor 330 Ω\n- 1× Red LED\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nAn accelerometer feels acceleration, including the constant pull of gravity. At rest, how much of gravity lands on each axis tells you the tilt. The chip gives each axis as a 16-bit signed number (16384 = 1 g). `struct.unpack('>hhh', …)` turns 6 bytes into three numbers and `atan2` into an angle. Move the **Tilt Y** slider in the inspector.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n2. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n3. Pi pin 1 (3V3) → U1 VCC\n4. Pi pin 6 (GND) → U1 GND\n5. Pi pin 11 (GPIO17, BCM 17) → R1 B\n6. R1 A → D1 + anode\n7. D1 − cathode → Pi pin 9 (GND)\n8. Pi pin 13 (GPIO27, BCM 27) → R2 B\n9. R2 A → D2 + anode\n10. D2 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nimport smbus2\nimport struct, math\nfrom gpiozero import LED\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nIMU = 0x68\nleft, right = LED(17), LED(27)\nbus.write_byte_data(IMU, 0x6B, 0)                    # the chip starts asleep: write 0 to PWR_MGMT_1 to wake it\n\ndef tilt_degrees():\n    raw = bus.read_i2c_block_data(IMU, 0x3B, 6)       # ax, ay, az, each 16 bits (big-endian)\n    ax, ay, az = struct.unpack(\">hhh\", bytes(raw))\n    return math.degrees(math.atan2(-ax, az))          # tilt around the Y axis\n\nwhile True:\n    angle = tilt_degrees()\n    left.value = angle > 15\n    right.value = angle < -15\n    print(f\"Tilt: {angle:.0f} degrees\")\n    sleep(0.2)\n```\n- `write_byte_data(IMU, 0x6B, 0)` — wake the chip\n- `read_i2c_block_data(IMU, 0x3B, 6)` — read 6 consecutive registers\n\n## Try this\n- Also use the X axis for a two-way spirit level.\n- Show the angle on the LCD.\n\n## Common mistakes\n- Forgetting to wake it: all readings are 0.\n- Same address as the RTC (0x68): change one.\n\n## Read more\n- `concepts/i2c` (Docs tab)\n",
+ "stretch": [
+  "Also use the X axis for a two-way spirit level.",
+  "Show the angle on the LCD."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "imu",
+    "type": "mpu6050",
+    "params": {}
+   },
+   {
+    "id": "left",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "left_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "right",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "right_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "imu.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "imu.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "imu.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "imu.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "left_r.b"
+   ],
+   [
+    "left_r.a",
+    "left.anode"
+   ],
+   [
+    "left.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "right_r.b"
+   ],
+   [
+    "right_r.a",
+    "right.anode"
+   ],
+   [
+    "right.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nimport struct, math\nfrom gpiozero import LED\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nIMU = 0x68\nleft, right = LED(17), LED(27)\nbus.write_byte_data(IMU, 0x6B, 0)                    # the chip starts asleep: write 0 to PWR_MGMT_1 to wake it\n\ndef tilt_degrees():\n    raw = bus.read_i2c_block_data(IMU, 0x3B, 6)       # ax, ay, az, each 16 bits (big-endian)\n    ax, ay, az = struct.unpack(\">hhh\", bytes(raw))\n    return math.degrees(math.atan2(-ax, az))          # tilt around the Y axis\n\nwhile True:\n    angle = tilt_degrees()\n    left.value = angle > 15\n    right.value = angle < -15\n    print(f\"Tilt: {angle:.0f} degrees\")\n    sleep(0.2)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× MPU6050 motion sensor, 1× Green LED, 2× Resistor 330 Ω, 1× Red LED. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "mpu6050": 1,
+     "led": 2,
+     "resistor": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "mpu6050"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 2
+     },
+     {
+      "kind": "pin_toggles",
+      "pin": 27,
+      "count": 2
+     },
+     {
+      "kind": "console_contains",
+      "text": "Tilt: 30"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "imu",
+    "tilt_y",
+    30
+   ]
+  },
+  {
+   "at": 3.0,
+   "set": [
+    "imu",
+    "tilt_y",
+    -30
+   ]
+  },
+  {
+   "at": 5.0,
+   "set": [
+    "imu",
+    "tilt_y",
+    0
+   ]
+  }
+ ],
+ "seconds": 8,
+ "concepts": [
+  "concepts/i2c"
+ ]
+}

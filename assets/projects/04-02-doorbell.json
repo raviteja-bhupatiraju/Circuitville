@@ -1,0 +1,139 @@
+{
+ "id": "04-02-doorbell",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sound",
+ "chapter_no": 4,
+ "order": 2,
+ "level": 1,
+ "title": "Doorbell",
+ "summary": "Press the button to ring the buzzer.",
+ "parts": [
+  "1× Push button",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Doorbell\n\n*Circuitville Starter Kit · Chapter 4: Sound · Level 1/3*\n\n> Press the button to ring the buzzer.\n\n## You will learn\n- Input → output\n- The same pattern as the LED button: events\n\n## What you need\n- 1× Push button\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nIt is project 2.1 (Hold a button) with a buzzer instead of an LED. The pattern *input event → output action* is the heart of almost every device: doorbells, alarms, remote controls.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n2. SW1 Pin A → Pi pin 9 (GND)\n3. Pi pin 11 (GPIO17, BCM 17) → BZ1 +\n4. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import Buzzer, Button\nfrom signal import pause\n\nbuzzer = Buzzer(17)\nbutton = Button(2)\n\nbutton.when_pressed = buzzer.on\nbutton.when_released = buzzer.off\n\npause()\n```\n- `button.when_pressed = buzzer.on` — ring while pressed\n\n## Try this\n- Ring for exactly one second per press (`buzzer.beep(n=1, on_time=1)`).\n\n## Common mistakes\n- Pressing very quickly makes a stuttering sound.\n",
+ "stretch": [
+  "Ring for exactly one second per press (`buzzer.beep(n=1, on_time=1)`)."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "btn",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "btn.b"
+   ],
+   [
+    "btn.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO17",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Buzzer, Button\nfrom signal import pause\n\nbuzzer = Buzzer(17)\nbutton = Button(2)\n\nbutton.when_pressed = buzzer.on\nbutton.when_released = buzzer.off\n\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Push button, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "button": 1,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     },
+     {
+      "kind": "pin_input_changed",
+      "pin": 2
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "btn"
+  },
+  {
+   "at": 1.8,
+   "release": "btn"
+  }
+ ],
+ "seconds": 4,
+ "concepts": []
+}

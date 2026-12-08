@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: pwm-peaks
+order: 8
+title: PWM Peaks
+tagline: Dimming, mixing, buzzing and turning
+color: '#c084fc'
+icon: ∿
+requires_stars: 48
+story: Digital pins only know on and off. But flicker them fast enough and you get brightness, colour,
+  sound and motion.

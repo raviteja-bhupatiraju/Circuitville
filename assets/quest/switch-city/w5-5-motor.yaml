@@ -1,0 +1,197 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w5-5-motor
+world: switch-city
+order: 5
+title: 'BOSS: Drive a motor safely'
+type: boss
+teaches:
+- transistor
+- diode
+- motor
+- gpio
+story: Motors need a transistor and a flyback diode.
+briefing: Wire the Pi, transistor, motor and **flyback diode**. Press **Run**, then press the button.
+tutorial:
+- title: Why a transistor
+  text: A motor takes far more current than a Pi pin can give. The Pi pin switches a transistor, and the
+    transistor switches the motor.
+- title: Flyback diode
+  text: When you switch a motor off, its coil creates a **voltage spike**. A diode across the motor gives
+    the spike a safe path.
+recap: Use a transistor to switch a motor, and a flyback diode to protect it.
+quiz:
+  q: What is the diode across the motor for?
+  options:
+  - To absorb the voltage spike when it switches off
+  - To make the motor spin faster
+  - To store charge
+  answer: 0
+  why: A coil makes a voltage spike when its current is cut. The diode absorbs it.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: q
+      type: npn_2n2222
+    - id: rb
+      type: resistor
+      params: &id001
+        ohms: 1000
+    - id: m
+      type: dc_motor
+    - id: d
+      type: diode
+    - id: btn
+      type: button
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - q
+  - rb
+  - m
+  - d
+  - btn
+  palette:
+    allow: []
+  code: |
+    from gpiozero import DigitalOutputDevice, Button
+    from signal import pause
+
+    motor = DigitalOutputDevice(17)      # drives the transistor's base
+    button = Button(2)
+
+    button.when_pressed = motor.on
+    button.when_released = motor.off
+    pause()
+goals:
+- id: w1
+  text: Wire GPIO17 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: rb.b
+- id: w2
+  text: Wire R1 (A) to Q1 (Base)
+  when:
+    kind: connected
+    a: rb.a
+    b: q.b
+- id: w3
+  text: Wire Q1 (Emitter) to a GND pin
+  when:
+    kind: connected
+    a: q.e
+    b: c1.GND_6
+- id: w4
+  text: Wire a 5V pin to M1 (Terminal A)
+  when:
+    kind: connected
+    a: c1.5V_2
+    b: m.a
+- id: w5
+  text: Wire M1 (Terminal B) to Q1 (Collector)
+  when:
+    kind: connected
+    a: m.b
+    b: q.c
+- id: w6
+  text: Wire Q1 (Collector) to D1 (+ anode)
+  when:
+    kind: connected
+    a: q.c
+    b: d.anode
+- id: w7
+  text: Wire D1 (− cathode) to a 5V pin
+  when:
+    kind: connected
+    a: d.cathode
+    b: c1.5V_4
+- id: w8
+  text: Wire GPIO2 to SW1 (Pin B)
+  when:
+    kind: connected
+    a: c1.GPIO2
+    b: btn.b
+- id: w9
+  text: Wire SW1 (Pin A) to a GND pin
+  when:
+    kind: connected
+    a: btn.a
+    b: c1.GND_9
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: comp_flag
+      type: dc_motor
+      flag: spinning
+    - kind: pin_input_changed
+      pin: 2
+- id: fly
+  text: A diode is placed across the motor (it protects against voltage spikes)
+  when:
+    kind: has_components
+    types:
+      diode: 1
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Run the program first, then press and hold the button on the canvas.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: q
+      type: npn_2n2222
+    - id: rb
+      type: resistor
+      params: *id001
+    - id: m
+      type: dc_motor
+    - id: d
+      type: diode
+    - id: btn
+      type: button
+    wires:
+    - - c1.GPIO17
+      - rb.b
+    - - rb.a
+      - q.b
+    - - q.e
+      - c1.GND_6
+    - - c1.5V_2
+      - m.a
+    - - m.b
+      - q.c
+    - - q.c
+      - d.anode
+    - - d.cathode
+      - c1.5V_4
+    - - c1.GPIO2
+      - btn.b
+    - - btn.a
+      - c1.GND_9
+  script:
+  - at: 1.0
+    press: btn
+  - at: 3.0
+    release: btn
+  seconds: 5
+  stars: 2
+  code: |
+    from gpiozero import DigitalOutputDevice, Button
+    from signal import pause
+
+    motor = DigitalOutputDevice(17)      # drives the transistor's base
+    button = Button(2)
+
+    button.when_pressed = motor.on
+    button.when_released = motor.off
+    pause()

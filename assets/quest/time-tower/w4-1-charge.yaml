@@ -1,0 +1,165 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w4-1-charge
+world: time-tower
+order: 1
+title: Fill the capacitor
+type: build
+teaches:
+- capacitor
+- current
+story: A capacitor is like a tiny water tank for electricity.
+briefing: Wire the circuit, **flip the switch**, and watch the capacitor charge up on the voltmeter.
+tutorial:
+- title: Capacitor
+  text: A **capacitor** stores electric charge, a bit like a small tank stores water. It charges **gradually**,
+    not instantly.
+- title: What you will see
+  text: With the switch closed, current flows into the capacitor. The voltage across it **rises slowly**
+    until it matches the battery. The ammeter shows the current **shrinking** as it fills.
+recap: 'A capacitor charges gradually: the voltage rises while the current shrinks.'
+quiz:
+  q: As a capacitor charges, the current…
+  options:
+  - Gets smaller
+  - Gets bigger
+  - Stays the same
+  answer: 0
+  why: The fuller the tank, the less current flows in.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: sw
+      type: toggle_switch
+    - id: am
+      type: ammeter
+    - id: r
+      type: resistor
+      params: &id002
+        ohms: 10000
+    - id: c
+      type: capacitor
+      params: &id003
+        uf: 100
+    - id: vm
+      type: voltmeter
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - sw
+  - am
+  - r
+  - c
+  - vm
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Wire BT1 (+ (positive)) to SW1 (Pin A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: sw.a
+- id: w2
+  text: Wire SW1 (Pin B) to AM1 (+ (current in))
+  when:
+    kind: connected
+    a: sw.b
+    b: am.in
+- id: w3
+  text: Wire AM1 (− (current out)) to R1 (A)
+  when:
+    kind: connected
+    a: am.out
+    b: r.a
+- id: w4
+  text: Wire R1 (B) to C1 (+ (long leg))
+  when:
+    kind: connected
+    a: r.b
+    b: c.a
+- id: w5
+  text: Wire C1 (− (short leg)) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: c.b
+    b: bat.minus
+- id: w6
+  text: Wire VM1 (+ (red probe)) to C1 (+ (long leg))
+  when:
+    kind: connected
+    a: vm.plus
+    b: c.a
+- id: w7
+  text: Wire VM1 (− (black probe)) to C1 (− (short leg))
+  when:
+    kind: connected
+    a: vm.minus
+    b: c.b
+- id: s1
+  text: Close the switch and watch the voltage rise
+  when:
+    kind: band
+    type: ammeter
+    key: ma
+    lo: 0.8
+    hi: 1.0
+- id: s2
+  text: Wait until the capacitor is charged
+  when:
+    kind: reached
+    type: voltmeter
+    key: volts
+    high: 8.5
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Click the switch on the canvas to close it, then wait a few seconds.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: sw
+      type: toggle_switch
+    - id: am
+      type: ammeter
+    - id: r
+      type: resistor
+      params: *id002
+    - id: c
+      type: capacitor
+      params: *id003
+    - id: vm
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - sw.a
+    - - sw.b
+      - am.in
+    - - am.out
+      - r.a
+    - - r.b
+      - c.a
+    - - c.b
+      - bat.minus
+    - - vm.plus
+      - c.a
+    - - vm.minus
+      - c.b
+  script:
+  - at: 0.5
+    set:
+    - sw
+    - closed
+    - true
+  seconds: 6
+  stars: 2

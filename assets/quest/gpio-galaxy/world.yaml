@@ -1,0 +1,9 @@
+# Circuitville Quest world.
+id: gpio-galaxy
+order: 6
+title: GPIO Galaxy
+tagline: Your first programs
+color: '#38bdf8'
+icon: ✦
+requires_stars: 32
+story: Out here, circuits obey code. You will tell a Raspberry Pi what to do, one line at a time.

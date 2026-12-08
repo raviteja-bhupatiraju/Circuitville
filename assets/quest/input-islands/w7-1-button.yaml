@@ -1,0 +1,151 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w7-1-button
+world: input-islands
+order: 1
+title: Hold to light
+type: build
+teaches:
+- input
+- button
+- pull-up
+story: Pins can read as well as write.
+briefing: Wire the button and the LED. **Run** the program, then **hold the button** to light the LED.
+tutorial:
+- title: Inputs
+  text: 'A GPIO pin can be an **input**: the code asks "is the button pressed?" The button connects the
+    pin to **ground (GND)**.'
+- title: Pull-up
+  text: The Pi quietly connects a tiny resistor to 3.3 V inside, a **pull-up**. Pressing the button pulls
+    the pin down to 0 V.
+recap: A pull-up keeps an input at 3.3 V until a button pulls it to ground.
+quiz:
+  q: An unpressed button with a pull-up reads…
+  options:
+  - High (3.3 V)
+  - Low (0 V)
+  - Random
+  answer: 0
+  why: The pull-up holds the pin at 3.3 V until the button connects it to ground.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: btn
+      type: button
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - led
+  - led_r
+  - btn
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED, Button
+    from signal import pause
+
+    led = LED(17)
+    button = Button(2)          # wired between GPIO2 and GND
+
+    button.when_pressed = led.on
+    button.when_released = led.off
+
+    pause()                     # keep the program running, waiting for events
+goals:
+- id: w1
+  text: Wire GPIO17 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: led_r.b
+- id: w2
+  text: Wire R1 (A) to D1 (+ anode)
+  when:
+    kind: connected
+    a: led_r.a
+    b: led.anode
+- id: w3
+  text: Wire D1 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: led.cathode
+    b: c1.GND_9
+- id: w4
+  text: Wire GPIO2 to SW1 (Pin B)
+  when:
+    kind: connected
+    a: c1.GPIO2
+    b: btn.b
+- id: w5
+  text: Wire SW1 (Pin A) to a GND pin
+  when:
+    kind: connected
+    a: btn.a
+    b: c1.GND_9
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: pin_input_changed
+      pin: 2
+    - kind: ever_lit
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: The button has two ports. One goes to a GPIO pin, the other to a GND pin.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    - id: btn
+      type: button
+    wires:
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+    - - c1.GPIO2
+      - btn.b
+    - - btn.a
+      - c1.GND_9
+  script:
+  - at: 1.0
+    press: btn
+  - at: 2.0
+    release: btn
+  seconds: 5
+  stars: 2
+  code: |
+    from gpiozero import LED, Button
+    from signal import pause
+
+    led = LED(17)
+    button = Button(2)          # wired between GPIO2 and GND
+
+    button.when_pressed = led.on
+    button.when_released = led.off
+
+    pause()                     # keep the program running, waiting for events

@@ -1,0 +1,180 @@
+{
+ "id": "10-04-i2c-scanner",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Analog and Buses",
+ "chapter_no": 10,
+ "order": 4,
+ "level": 3,
+ "title": "I²C scanner: who is on the bus?",
+ "summary": "Probe every address and list the devices that answer, like the Linux `i2cdetect` tool.",
+ "parts": [
+  "1× PCF8591 ADC (4 channels)",
+  "1× LCD 16×2 (I²C backpack)",
+  "1× DS3231 real-time clock"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 3 (GPIO2, BCM 2) → U2 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U2 SCL",
+  "Pi pin 2 (5V) → U2 VCC",
+  "Pi pin 6 (GND) → U2 GND",
+  "Pi pin 3 (GPIO2, BCM 2) → U3 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U3 SCL",
+  "Pi pin 1 (3V3) → U3 VCC",
+  "Pi pin 6 (GND) → U3 GND"
+ ],
+ "lesson": "# I²C scanner: who is on the bus?\n\n*Circuitville Starter Kit · Chapter 10: Analog and Buses · Level 3/3*\n\n> Probe every address and list the devices that answer, like the Linux `i2cdetect` tool.\n\n## You will learn\n- How I²C addresses work\n- Handling errors with `try / except OSError`\n- Debugging wiring by scanning\n\n## What you need\n- 1× PCF8591 ADC (4 channels)\n- 1× LCD 16×2 (I²C backpack)\n- 1× DS3231 real-time clock\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nEvery I²C chip answers to its own 7-bit address. Reading a byte from an address where nothing is connected fails with `OSError`, so looping over all addresses and catching that error shows who is on the bus. The **Bus** tab (under the canvas) shows every transaction, including the NACKs. When a project doesn't work, scan first: if the device doesn't appear, the problem is wiring, power or the wrong address.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n2. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n3. Pi pin 1 (3V3) → U1 VCC\n4. Pi pin 6 (GND) → U1 GND\n5. Pi pin 3 (GPIO2, BCM 2) → U2 SDA\n6. Pi pin 5 (GPIO3, BCM 3) → U2 SCL\n7. Pi pin 2 (5V) → U2 VCC\n8. Pi pin 6 (GND) → U2 GND\n9. Pi pin 3 (GPIO2, BCM 2) → U3 SDA\n10. Pi pin 5 (GPIO3, BCM 3) → U3 SCL\n11. Pi pin 1 (3V3) → U3 VCC\n12. Pi pin 6 (GND) → U3 GND\n\n## The code, line by line\n```python\nimport smbus2\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nfound = []\nfor address in range(0x03, 0x78):            # the 7-bit addresses I2C allows\n    try:\n        bus.read_byte(address)               # a device that exists answers (ACK)\n        found.append(address)\n    except OSError:                          # nobody home: Errno 121\n        pass\n\nprint(f\"Found {len(found)} device(s):\", \", \".join(hex(a) for a in found))\n```\n- `range(0x03, 0x78)` — all valid 7-bit addresses\n- `except OSError:` — run this when there was no answer\n\n## Try this\n- Disconnect the clock's power and scan again.\n- Change a device's address in the inspector and see it move.\n\n## Common mistakes\n- Two devices with the same address (Circuitville flags it before you run).\n\n## Read more\n- `concepts/i2c` (Docs tab)\n",
+ "stretch": [
+  "Disconnect the clock's power and scan again.",
+  "Change a device's address in the inspector and see it move."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "adc",
+    "type": "pcf8591",
+    "params": {}
+   },
+   {
+    "id": "lcd",
+    "type": "lcd1602_i2c",
+    "params": {}
+   },
+   {
+    "id": "rtc",
+    "type": "ds3231",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "adc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "adc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "adc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "adc.gnd"
+   ],
+   [
+    "c1.GPIO2",
+    "lcd.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "lcd.scl"
+   ],
+   [
+    "c1.5V_2",
+    "lcd.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "lcd.gnd"
+   ],
+   [
+    "c1.GPIO2",
+    "rtc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "rtc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "rtc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "rtc.gnd"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\nfound = []\nfor address in range(0x03, 0x78):            # the 7-bit addresses I2C allows\n    try:\n        bus.read_byte(address)               # a device that exists answers (ACK)\n        found.append(address)\n    except OSError:                          # nobody home: Errno 121\n        pass\n\nprint(f\"Found {len(found)} device(s):\", \", \".join(hex(a) for a in found))\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× PCF8591 ADC (4 channels), 1× LCD 16×2 (I²C backpack), 1× DS3231 real-time clock. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "pcf8591": 1,
+     "lcd1602_i2c": 1,
+     "ds3231": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "pcf8591"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "lcd1602_i2c"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "ds3231"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Found 3 device"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 8,
+ "concepts": [
+  "concepts/i2c"
+ ]
+}

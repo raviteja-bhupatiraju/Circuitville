@@ -1,0 +1,219 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w11-2-gate
+world: combo-citadel
+order: 2
+title: 'BOSS: Automatic gate'
+type: boss
+teaches:
+- sensor
+- servo
+- voltage-divider
+story: Distance sensor + servo = a gate that opens for you.
+briefing: Wire the gate. When something comes **close**, the servo opens the gate.
+tutorial:
+- title: Ultrasonic
+  text: An **HC-SR04** measures distance with sound. Its echo pin is 5 V, so the circuit uses **two resistors
+    as a divider** to bring it down to 3.3 V.
+- title: Servo gate
+  text: A servo turns when the distance is small, then closes again.
+recap: A voltage divider can bring a 5 V signal down to a safe 3.3 V for the Pi.
+quiz:
+  q: Why is a voltage divider used on the echo pin?
+  options:
+  - Pi pins only tolerate 3.3 V
+  - To make it beep
+  - To add colour
+  answer: 0
+  why: 5 V into a GPIO pin can damage the Pi, so the divider cuts it down.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: us
+      type: hcsr04
+    - id: r1
+      type: resistor
+      params: &id001
+        ohms: 1000
+    - id: r2
+      type: resistor
+      params: &id002
+        ohms: 2000
+    - id: sv
+      type: sg90_servo
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - us
+  - r1
+  - r2
+  - sv
+  palette:
+    allow: []
+  code: |
+    from gpiozero import DistanceSensor, Servo
+    from time import sleep
+
+    sensor = DistanceSensor(echo=24, trigger=23, max_distance=2)
+    gate = Servo(18, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)
+    gate.min()                                  # closed
+    is_open = False
+
+    while True:
+        car_near = sensor.distance < 0.3        # closer than 30 cm
+        if car_near and not is_open:
+            gate.max(); is_open = True; print("Gate open")
+        elif not car_near and is_open:
+            sleep(1)                            # keep it open a moment after the car leaves
+            gate.min(); is_open = False; print("Gate closed")
+        sleep(0.2)
+goals:
+- id: w1
+  text: Wire a 5V pin to US1 (VCC (5V))
+  when:
+    kind: connected
+    a: c1.5V_2
+    b: us.vcc
+- id: w2
+  text: Wire a GND pin to US1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_6
+    b: us.gnd
+- id: w3
+  text: Wire GPIO23 to US1 (TRIG)
+  when:
+    kind: connected
+    a: c1.GPIO23
+    b: us.trig
+- id: w4
+  text: Wire US1 (ECHO) to R1 (A)
+  when:
+    kind: connected
+    a: us.echo
+    b: r1.a
+- id: w5
+  text: Wire R1 (B) to GPIO24
+  when:
+    kind: connected
+    a: r1.b
+    b: c1.GPIO24
+- id: w6
+  text: Wire R1 (B) to R2 (A)
+  when:
+    kind: connected
+    a: r1.b
+    b: r2.a
+- id: w7
+  text: Wire R2 (B) to a GND pin
+  when:
+    kind: connected
+    a: r2.b
+    b: c1.GND_14
+- id: w8
+  text: Wire a 5V pin to SV1 (5V (red))
+  when:
+    kind: connected
+    a: c1.5V_4
+    b: sv.vcc
+- id: w9
+  text: Wire a GND pin to SV1 (GND (brown))
+  when:
+    kind: connected
+    a: c1.GND_20
+    b: sv.gnd
+- id: w10
+  text: Wire GPIO18 to SV1 (Signal (orange))
+  when:
+    kind: connected
+    a: c1.GPIO18
+    b: sv.signal
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: console_contains
+      text: Gate open
+    - kind: console_contains
+      text: Gate closed
+    - kind: reached
+      type: sg90_servo
+      key: angle
+      low: 10
+      high: 170
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Echo pin through two resistors (a divider) to the Pi input. The Pi pins in the code tell you which.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: us
+      type: hcsr04
+    - id: r1
+      type: resistor
+      params: *id001
+    - id: r2
+      type: resistor
+      params: *id002
+    - id: sv
+      type: sg90_servo
+    wires:
+    - - c1.5V_2
+      - us.vcc
+    - - c1.GND_6
+      - us.gnd
+    - - c1.GPIO23
+      - us.trig
+    - - us.echo
+      - r1.a
+    - - r1.b
+      - c1.GPIO24
+    - - r1.b
+      - r2.a
+    - - r2.b
+      - c1.GND_14
+    - - c1.5V_4
+      - sv.vcc
+    - - c1.GND_20
+      - sv.gnd
+    - - c1.GPIO18
+      - sv.signal
+  script:
+  - at: 1.0
+    set:
+    - us
+    - distance
+    - 15
+  - at: 3.0
+    set:
+    - us
+    - distance
+    - 150
+  seconds: 10
+  stars: 2
+  code: |
+    from gpiozero import DistanceSensor, Servo
+    from time import sleep
+
+    sensor = DistanceSensor(echo=24, trigger=23, max_distance=2)
+    gate = Servo(18, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)
+    gate.min()                                  # closed
+    is_open = False
+
+    while True:
+        car_near = sensor.distance < 0.3        # closer than 30 cm
+        if car_near and not is_open:
+            gate.max(); is_open = True; print("Gate open")
+        elif not car_near and is_open:
+            sleep(1)                            # keep it open a moment after the car leaves
+            gate.min(); is_open = False; print("Gate closed")
+        sleep(0.2)

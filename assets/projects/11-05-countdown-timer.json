@@ -1,0 +1,293 @@
+{
+ "id": "11-05-countdown-timer",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 5,
+ "level": 3,
+ "title": "Countdown timer",
+ "summary": "Count down from 9 on a seven-segment digit and ring a buzzer at zero.",
+ "parts": [
+  "1× 7-segment display",
+  "7× Resistor 330 Ω",
+  "1× Push button",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "DS1 COM → Pi pin 6 (GND)",
+  "DS1 DP → Pi pin 14 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → DS1 A",
+  "Pi pin 12 (GPIO18, BCM 18) → R2 B",
+  "R2 A → DS1 B",
+  "Pi pin 13 (GPIO27, BCM 27) → R3 B",
+  "R3 A → DS1 C",
+  "Pi pin 15 (GPIO22, BCM 22) → R4 B",
+  "R4 A → DS1 D",
+  "Pi pin 16 (GPIO23, BCM 23) → R5 B",
+  "R5 A → DS1 E",
+  "Pi pin 18 (GPIO24, BCM 24) → R6 B",
+  "R6 A → DS1 F",
+  "Pi pin 22 (GPIO25, BCM 25) → R7 B",
+  "R7 A → DS1 G",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 37 (GPIO26, BCM 26) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Countdown timer\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> Count down from 9 on a seven-segment digit and ring a buzzer at zero.\n\n## You will learn\n- `range` counting down\n- Combining a display, an input and a sound\n\n## What you need\n- 1× 7-segment display\n- 7× Resistor 330 Ω\n- 1× Push button\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\n`range(9, -1, -1)` counts 9, 8, … 0. Each number is shown with the digit table from the seven-segment project, then the buzzer announces the end.\n\n## Wiring\n1. DS1 COM → Pi pin 6 (GND)\n2. DS1 DP → Pi pin 14 (GND)\n3. Pi pin 11 (GPIO17, BCM 17) → R1 B\n4. R1 A → DS1 A\n5. Pi pin 12 (GPIO18, BCM 18) → R2 B\n6. R2 A → DS1 B\n7. Pi pin 13 (GPIO27, BCM 27) → R3 B\n8. R3 A → DS1 C\n9. Pi pin 15 (GPIO22, BCM 22) → R4 B\n10. R4 A → DS1 D\n11. Pi pin 16 (GPIO23, BCM 23) → R5 B\n12. R5 A → DS1 E\n13. Pi pin 18 (GPIO24, BCM 24) → R6 B\n14. R6 A → DS1 F\n15. Pi pin 22 (GPIO25, BCM 25) → R7 B\n16. R7 A → DS1 G\n17. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n18. SW1 Pin A → Pi pin 9 (GND)\n19. Pi pin 37 (GPIO26, BCM 26) → BZ1 +\n20. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LEDBoard, Button, Buzzer\nfrom time import sleep\n\ndisplay = LEDBoard(17, 18, 27, 22, 23, 24, 25)\nstart = Button(2)\nbuzzer = Buzzer(26)\nDIGITS = {0: \"abcdef\", 1: \"bc\", 2: \"abdeg\", 3: \"abcdg\", 4: \"bcfg\", 5: \"acdfg\", 6: \"acdefg\", 7: \"abc\", 8: \"abcdefg\", 9: \"abcdfg\"}\n\ndef show(n):\n    display.value = tuple(1 if s in DIGITS[n] else 0 for s in \"abcdefg\")\n\nshow(9)\nprint(\"Press the button to start\")\nstart.wait_for_press()\nfor n in range(9, -1, -1):\n    show(n)\n    print(n)\n    sleep(0.5)\nfor _ in range(3):\n    buzzer.on(); sleep(0.2); buzzer.off(); sleep(0.1)\nprint(\"Time's up!\")\n```\n- `range(9, -1, -1)` — start 9, stop before -1, step -1\n\n## Try this\n- Let two buttons set the start time.\n- Blink the display at zero.\n\n## Common mistakes\n- Off-by-one: `range(9, 0, -1)` would stop at 1.\n",
+ "stretch": [
+  "Let two buttons set the start time.",
+  "Blink the display at zero."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "ds",
+    "type": "seven_seg",
+    "params": {}
+   },
+   {
+    "id": "ra",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rc",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rd",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "re",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rf",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "rg",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "start",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "ds.com",
+    "c1.GND_6"
+   ],
+   [
+    "ds.dp",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO17",
+    "ra.b"
+   ],
+   [
+    "ra.a",
+    "ds.a"
+   ],
+   [
+    "c1.GPIO18",
+    "rb.b"
+   ],
+   [
+    "rb.a",
+    "ds.b"
+   ],
+   [
+    "c1.GPIO27",
+    "rc.b"
+   ],
+   [
+    "rc.a",
+    "ds.c"
+   ],
+   [
+    "c1.GPIO22",
+    "rd.b"
+   ],
+   [
+    "rd.a",
+    "ds.d"
+   ],
+   [
+    "c1.GPIO23",
+    "re.b"
+   ],
+   [
+    "re.a",
+    "ds.e"
+   ],
+   [
+    "c1.GPIO24",
+    "rf.b"
+   ],
+   [
+    "rf.a",
+    "ds.f"
+   ],
+   [
+    "c1.GPIO25",
+    "rg.b"
+   ],
+   [
+    "rg.a",
+    "ds.g"
+   ],
+   [
+    "c1.GPIO2",
+    "start.b"
+   ],
+   [
+    "start.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO26",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LEDBoard, Button, Buzzer\nfrom time import sleep\n\ndisplay = LEDBoard(17, 18, 27, 22, 23, 24, 25)\nstart = Button(2)\nbuzzer = Buzzer(26)\nDIGITS = {0: \"abcdef\", 1: \"bc\", 2: \"abdeg\", 3: \"abcdg\", 4: \"bcfg\", 5: \"acdfg\", 6: \"acdefg\", 7: \"abc\", 8: \"abcdefg\", 9: \"abcdfg\"}\n\ndef show(n):\n    display.value = tuple(1 if s in DIGITS[n] else 0 for s in \"abcdefg\")\n\nshow(9)\nprint(\"Press the button to start\")\nstart.wait_for_press()\nfor n in range(9, -1, -1):\n    show(n)\n    print(n)\n    sleep(0.5)\nfor _ in range(3):\n    buzzer.on(); sleep(0.2); buzzer.off(); sleep(0.1)\nprint(\"Time's up!\")\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× 7-segment display, 7× Resistor 330 Ω, 1× Push button, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "seven_seg": 1,
+     "resistor": 7,
+     "button": 1,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "seven_seg"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO26",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "saw",
+      "type": "seven_seg",
+      "key": "digit",
+      "values": [
+       "9",
+       "5",
+       "0"
+      ]
+     },
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     },
+     {
+      "kind": "console_contains",
+      "text": "Time's up!"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 0.5,
+   "press": "start"
+  },
+  {
+   "at": 0.7,
+   "release": "start"
+  }
+ ],
+ "seconds": 10,
+ "concepts": []
+}

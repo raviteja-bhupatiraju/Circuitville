@@ -1,0 +1,52 @@
+[package]
+name = "circuitville"
+version = "0.1.0"
+edition = "2021"
+description = "Raspberry Pi and electronics simulator for beginners"
+
+[dependencies]
+minipy = { path = "../minipy" }
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts", "persistence"] }
+egui = "0.37"
+egui_extras = { version = "0.37", features = ["svg", "image"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+include_dir = "0.7"
+image = { version = "0.25", default-features = false, features = ["png"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# native Open / Save dialogs (IFileDialog on Windows, the XDG portal on Linux) and native message boxes
+
+[build-dependencies]
+# Windows exe resources: icon, version info and the application manifest (DPI awareness, UTF-8, visual styles)
+winresource = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+# DPAPI, to keep the assistant's API key encrypted for the signed-in Windows user
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[target.'cfg(all(not(target_os = "linux"), not(target_arch = "wasm32")))'.dependencies]
+cpal = "0.18"
+
+[features]
+default = ["interp"]
+interp = []
+# Browser integration tests only; never enabled in the Pages artifact.
+web-tests = []
+# Browser build without worker threads or shared memory, so the page also runs from file:// (see packaging/build-web-offline.py).
+single-thread = ["minipy/cooperative"]
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "accesskit", "x11", "wayland", "clipboard", "links"] }
+ureq = { version = "2", features = ["json"] }
+libloading = "0.8"
+rfd = "0.17"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2.129"
+wasm-bindgen-futures = "0.4.79"
+js-sys = "0.3.106"
+web-sys = { version = "0.3.106", features = ["Window", "Storage", "HtmlCanvasElement"] }
+chrono = { version = "0.4", default-features = false, features = ["wasmbind"] }
+web-time = "1.1"
+wasm_thread = "0.3.3"

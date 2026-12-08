@@ -1,0 +1,169 @@
+{
+ "id": "e02-02-parallel",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E2.2",
+ "chapter": "Resistors in Circuits",
+ "chapter_no": 2,
+ "order": 2,
+ "level": 2,
+ "title": "Resistors in parallel",
+ "summary": "Two resistors side by side: each gets the full voltage and the currents add up.",
+ "parts": [
+  "1× Battery 9 V",
+  "3× Ammeter",
+  "1× Resistor 1 kΩ",
+  "1× Resistor 2 kΩ"
+ ],
+ "wiring": [
+  "BT1 + (positive) → AM1 + (current in)",
+  "AM1 − (current out) → AM2 + (current in)",
+  "AM1 − (current out) → AM3 + (current in)",
+  "AM2 − (current out) → R1 A",
+  "AM3 − (current out) → R2 A",
+  "R1 B → BT1 − (negative, 0 V)",
+  "R2 B → BT1 − (negative, 0 V)"
+ ],
+ "lesson": "# Resistors in parallel\n\n*Basic Electronics · Chapter 2: Resistors in Circuits · Level 2/3*\n\n> Two resistors side by side: each gets the full voltage and the currents add up.\n\n## You will learn\n- How current splits between parallel branches\n- How to find the total resistance of parallel resistors\n- Why house wiring is parallel\n\n## What you need\n- 1× Battery 9 V\n- 3× Ammeter\n- 1× Resistor 1 kΩ\n- 1× Resistor 2 kΩ\n\n## How it works\nWhen resistors are connected **side by side** (in parallel) there are two paths between the same two points. **Each branch gets the full battery voltage**, so each carries its own current:\n\n`I1 = 9 V ÷ 1 kΩ = 9 mA`   and   `I2 = 9 V ÷ 2 kΩ = 4.5 mA`\n\nThe battery supplies **both**: `I_total = 9 + 4.5 = 13.5 mA`. So the pair behaves like a single resistor of `9 V ÷ 13.5 mA = 667 Ω`, **smaller than either resistor**. More paths means more current.\n\nThe formula is `1/R = 1/R1 + 1/R2`. For two equal resistors it simply halves the value.\n\n## Wiring\n1. BT1 + (positive) → AM1 + (current in)\n2. AM1 − (current out) → AM2 + (current in)\n3. AM1 − (current out) → AM3 + (current in)\n4. AM2 − (current out) → R1 A\n5. AM3 − (current out) → R2 A\n6. R1 B → BT1 − (negative, 0 V)\n7. R2 B → BT1 − (negative, 0 V)\n\n## Key ideas\n- Same voltage — every branch is across the battery\n- Currents add — I_total = I1 + I2\n- Smaller total — R_total is lower than the smallest branch\n\n## Try this\n- Make both resistors 1 kΩ: each branch is 9 mA, the total is 18 mA, the pair acts like 500 Ω.\n- Add a third branch. The total current rises again.\n- At home every socket is a parallel branch: that is why plugging in another lamp doesn't dim the others.\n- Calculate the total resistance of 1 kΩ ∥ 1 kΩ ∥ 1 kΩ, then check with the ammeter.\n\n## Common mistakes\n- Thinking more resistors always means more resistance. In parallel it's the opposite.\n- Putting an ammeter in only one branch and expecting the total.\n\n## Read more\n- `concepts/series-and-parallel` (Docs tab)\n",
+ "stretch": [
+  "Calculate the total resistance of 1 kΩ ∥ 1 kΩ ∥ 1 kΩ, then check with the ammeter.",
+  "Make both resistors 1 kΩ: each branch is 9 mA, the total is 18 mA, the pair acts like 500 Ω.",
+  "Add a third branch. The total current rises again.",
+  "At home every socket is a parallel branch: that is why plugging in another lamp doesn't dim the others."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "at",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "a1",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "a2",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 2000
+    }
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "at.in"
+   ],
+   [
+    "at.out",
+    "a1.in"
+   ],
+   [
+    "at.out",
+    "a2.in"
+   ],
+   [
+    "a1.out",
+    "r1.a"
+   ],
+   [
+    "a2.out",
+    "r2.a"
+   ],
+   [
+    "r1.b",
+    "bat.minus"
+   ],
+   [
+    "r2.b",
+    "bat.minus"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 3× Ammeter, 1× Resistor 1 kΩ, 1× Resistor 2 kΩ. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "ammeter": 3,
+     "resistor": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Branch currents",
+   "text": "The branch ammeters read about **9 mA** and **4.5 mA**.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "band",
+      "type": "ammeter",
+      "key": "ma",
+      "lo": 8.5,
+      "hi": 9.5
+     },
+     {
+      "kind": "band",
+      "type": "ammeter",
+      "key": "ma",
+      "lo": 4.0,
+      "hi": 5.0
+     }
+    ]
+   }
+  },
+  {
+   "title": "Total current",
+   "text": "The main ammeter reads their sum: about **13.5 mA**.",
+   "check": {
+    "kind": "band",
+    "type": "ammeter",
+    "key": "ma",
+    "lo": 13.0,
+    "hi": 14.0
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 3,
+ "concepts": [
+  "concepts/series-and-parallel"
+ ]
+}

@@ -1,0 +1,174 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w6-1-wigwag
+world: gpio-galaxy
+order: 1
+title: Two lights, two pins
+type: build
+teaches:
+- gpio
+- led
+- code
+story: Pins are like numbered switches the code can flip.
+briefing: Wire two LEDs (each with a resistor) to two different pins, then press **Run**. They take turns.
+tutorial:
+- title: GPIO pins
+  text: The Pi has 40 pins. Many are **GPIO** pins that your program can turn **on (3.3 V)** or **off
+    (0 V)**. They have numbers like GPIO17.
+- title: Names in code
+  text: In the code, `LED(17)` means the LED is on GPIO pin 17. The wire must go to the **same** pin.
+recap: Code names a pin number, and the wire must go to that same pin.
+quiz:
+  q: '`LED(17)` in code means…'
+  options:
+  - An LED on GPIO pin 17
+  - 17 LEDs
+  - A 17 volt LED
+  answer: 0
+  why: The number is the GPIO pin the LED is wired to.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: red
+      type: led
+      params: &id001
+        color: red
+    - id: red_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: blue
+      type: led
+      params: &id003
+        color: blue
+    - id: blue_r
+      type: resistor
+      params: &id004
+        ohms: 220
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - red
+  - red_r
+  - blue
+  - blue_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    red = LED(17)
+    blue = LED(27)
+
+    while True:
+        red.on()
+        blue.off()
+        sleep(0.5)
+        red.off()
+        blue.on()
+        sleep(0.5)
+goals:
+- id: w1
+  text: Wire GPIO17 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: red_r.b
+- id: w2
+  text: Wire R1 (A) to D1 (+ anode)
+  when:
+    kind: connected
+    a: red_r.a
+    b: red.anode
+- id: w3
+  text: Wire D1 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: red.cathode
+    b: c1.GND_9
+- id: w4
+  text: Wire GPIO27 to R2 (B)
+  when:
+    kind: connected
+    a: c1.GPIO27
+    b: blue_r.b
+- id: w5
+  text: Wire R2 (A) to D2 (+ anode)
+  when:
+    kind: connected
+    a: blue_r.a
+    b: blue.anode
+- id: w6
+  text: Wire D2 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: blue.cathode
+    b: c1.GND_9
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 17
+      count: 4
+    - kind: pin_toggles
+      pin: 27
+      count: 4
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: 'Look at the code: which pin numbers do the two LEDs use? Wire each LED to those pins.'
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: red
+      type: led
+      params: *id001
+    - id: red_r
+      type: resistor
+      params: *id002
+    - id: blue
+      type: led
+      params: *id003
+    - id: blue_r
+      type: resistor
+      params: *id004
+    wires:
+    - - c1.GPIO17
+      - red_r.b
+    - - red_r.a
+      - red.anode
+    - - red.cathode
+      - c1.GND_9
+    - - c1.GPIO27
+      - blue_r.b
+    - - blue_r.a
+      - blue.anode
+    - - blue.cathode
+      - c1.GND_9
+  script: []
+  seconds: 8
+  stars: 2
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    red = LED(17)
+    blue = LED(27)
+
+    while True:
+        red.on()
+        blue.off()
+        sleep(0.5)
+        red.off()
+        blue.on()
+        sleep(0.5)

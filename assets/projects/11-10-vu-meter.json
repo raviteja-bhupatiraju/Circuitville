@@ -1,0 +1,437 @@
+{
+ "id": "11-10-vu-meter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Games and Gadgets",
+ "chapter_no": 11,
+ "order": 10,
+ "level": 3,
+ "title": "Volume-style level meter",
+ "summary": "A knob sets a level that lights 0–8 LEDs through a shift register.",
+ "parts": [
+  "1× 74HC595 shift register",
+  "8× Green LED",
+  "8× Resistor 330 Ω",
+  "1× PCF8591 ADC (4 channels)",
+  "1× Potentiometer (10 kΩ)"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → IC1 VCC",
+  "Pi pin 6 (GND) → IC1 GND",
+  "Pi pin 9 (GND) → IC1 OE (tie to GND)",
+  "Pi pin 17 (3V3) → IC1 MR (tie to 3V3)",
+  "Pi pin 11 (GPIO17, BCM 17) → IC1 DS (data)",
+  "Pi pin 13 (GPIO27, BCM 27) → IC1 SHCP (shift clock)",
+  "Pi pin 15 (GPIO22, BCM 22) → IC1 STCP (latch)",
+  "IC1 Q0 → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 14 (GND)",
+  "IC1 Q1 → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 14 (GND)",
+  "IC1 Q2 → R3 B",
+  "R3 A → D3 + anode",
+  "D3 − cathode → Pi pin 14 (GND)",
+  "IC1 Q3 → R4 B",
+  "R4 A → D4 + anode",
+  "D4 − cathode → Pi pin 14 (GND)",
+  "IC1 Q4 → R5 B",
+  "R5 A → D5 + anode",
+  "D5 − cathode → Pi pin 14 (GND)",
+  "IC1 Q5 → R6 B",
+  "R6 A → D6 + anode",
+  "D6 − cathode → Pi pin 14 (GND)",
+  "IC1 Q6 → R7 B",
+  "R7 A → D7 + anode",
+  "D7 − cathode → Pi pin 14 (GND)",
+  "IC1 Q7 → R8 B",
+  "R8 A → D8 + anode",
+  "D8 − cathode → Pi pin 14 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 14 (GND) → RV1 End A",
+  "RV1 End B → Pi pin 17 (3V3)",
+  "RV1 Wiper → U1 AIN0"
+ ],
+ "lesson": "# Volume-style level meter\n\n*Circuitville Starter Kit · Chapter 11: Games and Gadgets · Level 3/3*\n\n> A knob sets a level that lights 0–8 LEDs through a shift register.\n\n## You will learn\n- Using several chips together\n- Bit patterns: `(1 << n) - 1`\n\n## What you need\n- 1× 74HC595 shift register\n- 8× Green LED\n- 8× Resistor 330 Ω\n- 1× PCF8591 ADC (4 channels)\n- 1× Potentiometer (10 kΩ)\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\n`1 << n` is a 1 followed by n zeros; subtracting 1 turns it into n ones — `(1 << 3) - 1` is `0b111`. That is exactly the pattern for 'light the first n LEDs'. The knob is read through the I²C ADC, and the 8 LEDs are driven through a 74HC595 shift register: two different ways of extending the Pi's pins in one project.\n\n## Wiring\n1. Pi pin 1 (3V3) → IC1 VCC\n2. Pi pin 6 (GND) → IC1 GND\n3. Pi pin 9 (GND) → IC1 OE (tie to GND)\n4. Pi pin 17 (3V3) → IC1 MR (tie to 3V3)\n5. Pi pin 11 (GPIO17, BCM 17) → IC1 DS (data)\n6. Pi pin 13 (GPIO27, BCM 27) → IC1 SHCP (shift clock)\n7. Pi pin 15 (GPIO22, BCM 22) → IC1 STCP (latch)\n8. IC1 Q0 → R1 B\n9. R1 A → D1 + anode\n10. D1 − cathode → Pi pin 14 (GND)\n11. IC1 Q1 → R2 B\n12. R2 A → D2 + anode\n13. D2 − cathode → Pi pin 14 (GND)\n14. IC1 Q2 → R3 B\n15. R3 A → D3 + anode\n16. D3 − cathode → Pi pin 14 (GND)\n17. IC1 Q3 → R4 B\n18. R4 A → D4 + anode\n19. D4 − cathode → Pi pin 14 (GND)\n20. IC1 Q4 → R5 B\n21. R5 A → D5 + anode\n22. D5 − cathode → Pi pin 14 (GND)\n23. IC1 Q5 → R6 B\n24. R6 A → D6 + anode\n25. D6 − cathode → Pi pin 14 (GND)\n26. IC1 Q6 → R7 B\n27. R7 A → D7 + anode\n28. D7 − cathode → Pi pin 14 (GND)\n29. IC1 Q7 → R8 B\n30. R8 A → D8 + anode\n31. D8 − cathode → Pi pin 14 (GND)\n32. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n33. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n34. Pi pin 1 (3V3) → U1 VCC\n35. Pi pin 6 (GND) → U1 GND\n36. Pi pin 14 (GND) → RV1 End A\n37. RV1 End B → Pi pin 17 (3V3)\n38. RV1 Wiper → U1 AIN0\n\n## The code, line by line\n```python\nimport smbus2\nfrom gpiozero import OutputDevice\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\ndata, clock, latch = OutputDevice(17), OutputDevice(27), OutputDevice(22)\n\ndef shift_out(byte):\n    for i in range(7, -1, -1):\n        data.value = (byte >> i) & 1\n        clock.on(); clock.off()\n    latch.on(); latch.off()\n\nwhile True:\n    value = bus.read_byte_data(0x48, 0x40)         # knob: 0..255\n    level = round(value / 255 * 8)                  # 0..8 LEDs\n    shift_out((1 << level) - 1)                     # 3 -> 0b0111: the lowest 3 outputs on\n    print(\"Level\", level)\n    sleep(0.3)\n```\n- `(1 << level) - 1` — level ones in a row\n\n## Try this\n- Make the top LED flash at maximum.\n- Use a light sensor instead of the knob.\n\n## Common mistakes\n- Forgetting the final latch pulse.\n\n## Read more\n- `concepts/shift-register` (Docs tab)\n- `concepts/i2c` (Docs tab)\n",
+ "stretch": [
+  "Make the top LED flash at maximum.",
+  "Use a light sensor instead of the knob."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "ic",
+    "type": "shift_register_74hc595",
+    "params": {}
+   },
+   {
+    "id": "l0",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r0",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l1",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r1",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l2",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r2",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l3",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r3",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l4",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r4",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l5",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r5",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l6",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r6",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "l7",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "r7",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "adc",
+    "type": "pcf8591",
+    "params": {}
+   },
+   {
+    "id": "pot",
+    "type": "potentiometer",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "ic.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "ic.gnd"
+   ],
+   [
+    "c1.GND_9",
+    "ic.oe"
+   ],
+   [
+    "c1.3V3_17",
+    "ic.mr"
+   ],
+   [
+    "c1.GPIO17",
+    "ic.ser"
+   ],
+   [
+    "c1.GPIO27",
+    "ic.srclk"
+   ],
+   [
+    "c1.GPIO22",
+    "ic.rclk"
+   ],
+   [
+    "ic.q0",
+    "r0.b"
+   ],
+   [
+    "r0.a",
+    "l0.anode"
+   ],
+   [
+    "l0.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q1",
+    "r1.b"
+   ],
+   [
+    "r1.a",
+    "l1.anode"
+   ],
+   [
+    "l1.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q2",
+    "r2.b"
+   ],
+   [
+    "r2.a",
+    "l2.anode"
+   ],
+   [
+    "l2.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q3",
+    "r3.b"
+   ],
+   [
+    "r3.a",
+    "l3.anode"
+   ],
+   [
+    "l3.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q4",
+    "r4.b"
+   ],
+   [
+    "r4.a",
+    "l4.anode"
+   ],
+   [
+    "l4.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q5",
+    "r5.b"
+   ],
+   [
+    "r5.a",
+    "l5.anode"
+   ],
+   [
+    "l5.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q6",
+    "r6.b"
+   ],
+   [
+    "r6.a",
+    "l6.anode"
+   ],
+   [
+    "l6.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "ic.q7",
+    "r7.b"
+   ],
+   [
+    "r7.a",
+    "l7.anode"
+   ],
+   [
+    "l7.cathode",
+    "c1.GND_14"
+   ],
+   [
+    "c1.GPIO2",
+    "adc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "adc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "adc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "adc.gnd"
+   ],
+   [
+    "c1.GND_14",
+    "pot.a"
+   ],
+   [
+    "pot.b",
+    "c1.3V3_17"
+   ],
+   [
+    "pot.w",
+    "adc.ain0"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import smbus2\nfrom gpiozero import OutputDevice\nfrom time import sleep\n\nbus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)\ndata, clock, latch = OutputDevice(17), OutputDevice(27), OutputDevice(22)\n\ndef shift_out(byte):\n    for i in range(7, -1, -1):\n        data.value = (byte >> i) & 1\n        clock.on(); clock.off()\n    latch.on(); latch.off()\n\nwhile True:\n    value = bus.read_byte_data(0x48, 0x40)         # knob: 0..255\n    level = round(value / 255 * 8)                  # 0..8 LEDs\n    shift_out((1 << level) - 1)                     # 3 -> 0b0111: the lowest 3 outputs on\n    print(\"Level\", level)\n    sleep(0.3)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× 74HC595 shift register, 8× Green LED, 8× Resistor 330 Ω, 1× PCF8591 ADC (4 channels), 1× Potentiometer (10 kΩ). (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "shift_register_74hc595": 1,
+     "led": 8,
+     "resistor": 8,
+     "pcf8591": 1,
+     "potentiometer": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "shift_register_74hc595"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "pcf8591"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "shift_register_74hc595",
+      "key": "value",
+      "high": 255
+     },
+     {
+      "kind": "console_contains",
+      "text": "Level 8"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "pot",
+    "position",
+    100
+   ]
+  }
+ ],
+ "seconds": 8,
+ "concepts": [
+  "concepts/shift-register",
+  "concepts/i2c"
+ ]
+}

@@ -1,0 +1,93 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w1-7-short
+world: spark-valley
+order: 7
+title: Short circuit hunt
+type: debug
+teaches:
+- short-circuit
+story: Something is glowing hot in the battery box!
+briefing: The LED will not light and the battery is in danger. **Find the dangerous wire and remove it.**
+tutorial:
+- title: Short circuit
+  text: A **short circuit** is a path with almost no resistance, so the current becomes huge. The battery
+    overheats. Real ones can even burst.
+- title: How to find it
+  text: Look at the Problems list and click **Show me**. Then right-click the bad wire to delete it.
+recap: A short circuit is a path with almost no resistance, so the current is dangerously large.
+quiz:
+  q: What makes a short circuit dangerous?
+  options:
+  - Huge current
+  - Too little voltage
+  - A dim LED
+  answer: 0
+  why: With nothing to limit it, the current becomes huge and things overheat.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+    - - bat.plus
+      - bat.minus
+  pi: false
+  palette:
+    allow: []
+goals:
+- id: lit
+  text: The LED glows
+  when:
+    kind: lit_now
+    count: 1
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: One wire goes straight from battery + to battery −. Delete that one.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 470
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  seconds: 2
+  stars: 2

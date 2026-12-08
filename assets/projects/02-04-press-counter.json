@@ -1,0 +1,170 @@
+{
+ "id": "02-04-press-counter",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Buttons and Switches",
+ "chapter_no": 2,
+ "order": 4,
+ "level": 2,
+ "title": "Count the presses",
+ "summary": "Count button presses and flash the LED each time.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω",
+  "1× Push button"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Count the presses\n\n*Circuitville Starter Kit · Chapter 2: Buttons and Switches · Level 2/3*\n\n> Count button presses and flash the LED each time.\n\n## You will learn\n- Variables that change over time\n- Functions as event handlers\n- `global`\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- 1× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nEach time you press, Python runs `counted()`. The variable `presses` lives outside the function so it keeps its value between presses; `global` tells Python we mean *that* variable. The LED flashes once (`n=1`) as feedback.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n5. SW1 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED, Button\nfrom signal import pause\n\nled = LED(17)\nbutton = Button(2, bounce_time=0.05)\npresses = 0                      # a variable that remembers\n\ndef counted():\n    global presses               # we want to change the variable outside the function\n    presses += 1\n    print(\"Pressed\", presses, \"times\")\n    led.blink(on_time=0.1, n=1, background=True)\n\nbutton.when_pressed = counted\npause()\n```\n- `global presses` — lets the function change the outer variable\n- `led.blink(on_time=0.1, n=1)` — one short flash\n\n## Try this\n- Print a message at 10 presses.\n- Reset the counter when the button is held for 2 seconds (`Button(2, hold_time=2)` makes `when_held` fire once the button has been down for 2 s).\n\n## Common mistakes\n- Forgetting `global`: Python complains about a local variable.\n",
+ "stretch": [
+  "Print a message at 10 presses.",
+  "Reset the counter when the button is held for 2 seconds (`Button(2, hold_time=2)` makes `when_held` fire once the button has been down for 2 s)."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "btn",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO2",
+    "btn.b"
+   ],
+   [
+    "btn.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED, Button\nfrom signal import pause\n\nled = LED(17)\nbutton = Button(2, bounce_time=0.05)\npresses = 0                      # a variable that remembers\n\ndef counted():\n    global presses               # we want to change the variable outside the function\n    presses += 1\n    print(\"Pressed\", presses, \"times\")\n    led.blink(on_time=0.1, n=1, background=True)\n\nbutton.when_pressed = counted\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω, 1× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 1,
+     "resistor": 1,
+     "button": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Pressed 3 times"
+     },
+     {
+      "kind": "ever_lit"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "btn"
+  },
+  {
+   "at": 1.3,
+   "release": "btn"
+  },
+  {
+   "at": 2.0,
+   "press": "btn"
+  },
+  {
+   "at": 2.3,
+   "release": "btn"
+  },
+  {
+   "at": 3.0,
+   "press": "btn"
+  },
+  {
+   "at": 3.3,
+   "release": "btn"
+  }
+ ],
+ "seconds": 6,
+ "concepts": []
+}

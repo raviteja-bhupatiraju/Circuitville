@@ -1,0 +1,178 @@
+{
+ "id": "03-03-rgb-mixer",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Brightness and Colour",
+ "chapter_no": 3,
+ "order": 3,
+ "level": 2,
+ "title": "RGB LED colour mixer",
+ "summary": "Three LEDs in one: show red, green, blue and their mixes.",
+ "parts": [
+  "1× RGB LED",
+  "3× Resistor 220 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 R",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D1 G",
+  "Pi pin 15 (GPIO22, BCM 22) → R3 B",
+  "R3 A → D1 B",
+  "D1 common → Pi pin 9 (GND)"
+ ],
+ "lesson": "# RGB LED colour mixer\n\n*Circuitville Starter Kit · Chapter 3: Brightness and Colour · Level 2/3*\n\n> Three LEDs in one: show red, green, blue and their mixes.\n\n## You will learn\n- Additive colour mixing\n- Dictionaries (`name: value` pairs)\n- Looping over a dictionary\n\n## What you need\n- 1× RGB LED\n- 3× Resistor 220 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA screen makes every colour from red, green and blue light. Red + green looks yellow, green + blue looks cyan, red + blue magenta, all three white. The common leg goes to GND; each colour has its own 220 Ω resistor.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 R\n3. Pi pin 13 (GPIO27, BCM 27) → R2 B\n4. R2 A → D1 G\n5. Pi pin 15 (GPIO22, BCM 22) → R3 B\n6. R3 A → D1 B\n7. D1 common → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import RGBLED\nfrom time import sleep\n\nled = RGBLED(red=17, green=27, blue=22, pwm=False)    # on/off only: 8 colours\n\ncolours = {\n    \"red\": (1, 0, 0), \"green\": (0, 1, 0), \"blue\": (0, 0, 1),\n    \"yellow\": (1, 1, 0), \"cyan\": (0, 1, 1), \"magenta\": (1, 0, 1), \"white\": (1, 1, 1),\n}\n\nwhile True:\n    for name, rgb in colours.items():\n        print(name)\n        led.color = rgb          # (red, green, blue), each 0 or 1\n        sleep(1)\n```\n- `RGBLED(red=17, green=27, blue=22)` — three pins, one object\n- `for name, rgb in colours.items():` — visit each entry of the dictionary\n\n## Try this\n- Add orange `(1, 0.5, 0)` — then switch to `pwm=True` so half values work (next project).\n- Pick the colour with three buttons.\n\n## Common mistakes\n- Sharing one resistor on the common leg.\n- Using a common-anode LED: set the part's `common` to 'anode' and use `active_high=False`.\n\n## Read more\n- `concepts/pwm` (Docs tab)\n",
+ "stretch": [
+  "Add orange `(1, 0.5, 0)` — then switch to `pwm=True` so half values work (next project).",
+  "Pick the colour with three buttons."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "rgb",
+    "type": "rgb_led",
+    "params": {}
+   },
+   {
+    "id": "rr",
+    "type": "resistor",
+    "params": {
+     "ohms": 220
+    }
+   },
+   {
+    "id": "rg",
+    "type": "resistor",
+    "params": {
+     "ohms": 220
+    }
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 220
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "rr.b"
+   ],
+   [
+    "rr.a",
+    "rgb.r"
+   ],
+   [
+    "c1.GPIO27",
+    "rg.b"
+   ],
+   [
+    "rg.a",
+    "rgb.g"
+   ],
+   [
+    "c1.GPIO22",
+    "rb.b"
+   ],
+   [
+    "rb.a",
+    "rgb.b"
+   ],
+   [
+    "rgb.common",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import RGBLED\nfrom time import sleep\n\nled = RGBLED(red=17, green=27, blue=22, pwm=False)    # on/off only: 8 colours\n\ncolours = {\n    \"red\": (1, 0, 0), \"green\": (0, 1, 0), \"blue\": (0, 0, 1),\n    \"yellow\": (1, 1, 0), \"cyan\": (0, 1, 1), \"magenta\": (1, 0, 1), \"white\": (1, 1, 1),\n}\n\nwhile True:\n    for name, rgb in colours.items():\n        print(name)\n        led.color = rgb          # (red, green, blue), each 0 or 1\n        sleep(1)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× RGB LED, 3× Resistor 220 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "rgb_led": 1,
+     "resistor": 3
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "rgb_led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "rgb_led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO22",
+      "type": "rgb_led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 2
+     },
+     {
+      "kind": "pin_toggles",
+      "pin": 27,
+      "count": 2
+     },
+     {
+      "kind": "pin_toggles",
+      "pin": 22,
+      "count": 2
+     },
+     {
+      "kind": "ever_lit"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 12,
+ "concepts": [
+  "concepts/pwm"
+ ]
+}

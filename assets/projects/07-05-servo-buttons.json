@@ -1,0 +1,180 @@
+{
+ "id": "07-05-servo-buttons",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Power and Motion",
+ "chapter_no": 7,
+ "order": 5,
+ "level": 3,
+ "title": "Servo dial with two buttons",
+ "summary": "Nudge a servo left and right with push buttons.",
+ "parts": [
+  "1× SG90 servo",
+  "2× Push button"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → SV1 5V (red)",
+  "Pi pin 6 (GND) → SV1 GND (brown)",
+  "Pi pin 11 (GPIO17, BCM 17) → SV1 Signal (orange)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B",
+  "SW2 Pin A → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Servo dial with two buttons\n\n*Circuitville Starter Kit · Chapter 7: Power and Motion · Level 3/3*\n\n> Nudge a servo left and right with push buttons.\n\n## You will learn\n- Mapping a range (−1…1) to degrees\n- Clamping a value so the servo is never pushed past its ends (the idea from 3.2)\n\n## What you need\n- 1× SG90 servo\n- 2× Push button\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\n`servo.value` runs from −1 (one end) to +1 (the other). We keep our own `value`, change it by a quarter each press and clamp it so the servo is never asked to go past its ends. The printed angle is `(value + 1) × 90`.\n\n## Wiring\n1. Pi pin 2 (5V) → SV1 5V (red)\n2. Pi pin 6 (GND) → SV1 GND (brown)\n3. Pi pin 11 (GPIO17, BCM 17) → SV1 Signal (orange)\n4. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n5. SW1 Pin A → Pi pin 9 (GND)\n6. Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B\n7. SW2 Pin A → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import Servo, Button\nfrom signal import pause\n\nservo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\nleft, right = Button(2), Button(3)\nservo.mid()\nvalue = 0.0                              # -1 .. +1\n\ndef nudge(step):\n    global value\n    value = max(-1.0, min(1.0, value + step))\n    servo.value = value\n    print(\"Angle about\", round((value + 1) * 90), \"degrees\")\n\nleft.when_pressed = lambda: nudge(-0.25)\nright.when_pressed = lambda: nudge(+0.25)\npause()\n```\n- `(value + 1) * 90` — converts −1…1 into 0…180\n\n## Try this\n- Hold a button to keep moving.\n- Add a third button to centre.\n\n## Common mistakes\n- Not clamping: values beyond ±1 raise an error.\n\n## Read more\n- `concepts/servo-pwm` (Docs tab)\n",
+ "stretch": [
+  "Hold a button to keep moving.",
+  "Add a third button to centre."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "sv",
+    "type": "sg90_servo",
+    "params": {}
+   },
+   {
+    "id": "left",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "right",
+    "type": "button",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "sv.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "sv.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "sv.signal"
+   ],
+   [
+    "c1.GPIO2",
+    "left.b"
+   ],
+   [
+    "left.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO3",
+    "right.b"
+   ],
+   [
+    "right.a",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Servo, Button\nfrom signal import pause\n\nservo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\nleft, right = Button(2), Button(3)\nservo.mid()\nvalue = 0.0                              # -1 .. +1\n\ndef nudge(step):\n    global value\n    value = max(-1.0, min(1.0, value + step))\n    servo.value = value\n    print(\"Angle about\", round((value + 1) * 90), \"degrees\")\n\nleft.when_pressed = lambda: nudge(-0.25)\nright.when_pressed = lambda: nudge(+0.25)\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× SG90 servo, 2× Push button. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "sg90_servo": 1,
+     "button": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "sg90_servo"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO3",
+      "type": "button"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "reached",
+      "type": "sg90_servo",
+      "key": "angle",
+      "high": 150
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "right"
+  },
+  {
+   "at": 1.1,
+   "release": "right"
+  },
+  {
+   "at": 1.5,
+   "press": "right"
+  },
+  {
+   "at": 1.6,
+   "release": "right"
+  },
+  {
+   "at": 2.0,
+   "press": "right"
+  },
+  {
+   "at": 2.1,
+   "release": "right"
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/servo-pwm"
+ ]
+}

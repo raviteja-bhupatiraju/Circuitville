@@ -1,0 +1,306 @@
+{
+ "id": "09-03-combination-lock",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "First Capstones",
+ "chapter_no": 9,
+ "order": 3,
+ "level": 3,
+ "title": "Combination lock",
+ "summary": "Enter 1-2-3 on three buttons to open a servo-driven latch.",
+ "parts": [
+  "1× SG90 servo",
+  "3× Push button",
+  "1× Green LED",
+  "2× Resistor 330 Ω",
+  "1× Red LED"
+ ],
+ "wiring": [
+  "Pi pin 2 (5V) → SV1 5V (red)",
+  "Pi pin 6 (GND) → SV1 GND (brown)",
+  "Pi pin 11 (GPIO17, BCM 17) → SV1 Signal (orange)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B",
+  "SW2 Pin A → Pi pin 9 (GND)",
+  "Pi pin 7 (GPIO4, BCM 4) → SW3 Pin B",
+  "SW3 Pin A → Pi pin 9 (GND)",
+  "Pi pin 15 (GPIO22, BCM 22) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Combination lock\n\n*Circuitville Starter Kit · Chapter 9: First Capstones · Level 3/3*\n\n> Enter 1-2-3 on three buttons to open a servo-driven latch.\n\n## You will learn\n- Lists as memory\n- Comparing sequences\n- Closures: `lambda n=i`\n\n## What you need\n- 1× SG90 servo\n- 3× Push button\n- 1× Green LED\n- 2× Resistor 330 Ω\n- 1× Red LED\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe lock remembers the buttons pressed so far in a list. When it has three entries it compares them with the secret code: equal → open the latch (servo to 180°) and light green; different → flash red. `lambda n=i:` is a trick: it stores the loop variable's *current* value so every button reports its own number (without it, all three would report 3).\n\n## Wiring\n1. Pi pin 2 (5V) → SV1 5V (red)\n2. Pi pin 6 (GND) → SV1 GND (brown)\n3. Pi pin 11 (GPIO17, BCM 17) → SV1 Signal (orange)\n4. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n5. SW1 Pin A → Pi pin 9 (GND)\n6. Pi pin 5 (GPIO3, BCM 3) → SW2 Pin B\n7. SW2 Pin A → Pi pin 9 (GND)\n8. Pi pin 7 (GPIO4, BCM 4) → SW3 Pin B\n9. SW3 Pin A → Pi pin 9 (GND)\n10. Pi pin 15 (GPIO22, BCM 22) → R1 B\n11. R1 A → D1 + anode\n12. D1 − cathode → Pi pin 9 (GND)\n13. Pi pin 13 (GPIO27, BCM 27) → R2 B\n14. R2 A → D2 + anode\n15. D2 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import Servo, Button, LED\nfrom signal import pause\nfrom time import sleep\n\nservo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\nbuttons = [Button(2), Button(3), Button(4)]\ngreen, red = LED(22), LED(27)\n\nSECRET = [1, 2, 3]\nentered = []\nservo.min()                                   # locked\n\ndef press(number):\n    entered.append(number)\n    print(\"Entered\", entered)\n    if len(entered) == len(SECRET):\n        if entered == SECRET:\n            print(\"UNLOCKED\")\n            green.on()\n            servo.max()                       # latch opens\n            sleep(3)\n            servo.min()\n            green.off()\n        else:\n            print(\"Wrong code\")\n            red.blink(0.1, 0.1, n=3, background=False)\n        entered.clear()\n\nfor i, b in enumerate(buttons, start=1):\n    b.when_pressed = lambda n=i: press(n)     # n=i remembers each button's number\n\npause()\n```\n- `entered == SECRET` — lists are equal if all items match in order\n- `entered.clear()` — start again\n- `enumerate(buttons, start=1)` — gives numbers 1, 2, 3 along with the buttons\n\n## Try this\n- Change the secret code.\n- Lock out for 10 s after 3 wrong attempts.\n- Add a buzzer click on each press.\n\n## Common mistakes\n- Forgetting to clear the list: the lock never accepts a second try.\n\n## Read more\n- `concepts/servo-pwm` (Docs tab)\n",
+ "stretch": [
+  "Change the secret code.",
+  "Lock out for 10 s after 3 wrong attempts.",
+  "Add a buzzer click on each press."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "sv",
+    "type": "sg90_servo",
+    "params": {}
+   },
+   {
+    "id": "b1",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "b2",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "b3",
+    "type": "button",
+    "params": {}
+   },
+   {
+    "id": "green",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "green_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "red",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "red_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.5V_2",
+    "sv.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "sv.gnd"
+   ],
+   [
+    "c1.GPIO17",
+    "sv.signal"
+   ],
+   [
+    "c1.GPIO2",
+    "b1.b"
+   ],
+   [
+    "b1.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO3",
+    "b2.b"
+   ],
+   [
+    "b2.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO4",
+    "b3.b"
+   ],
+   [
+    "b3.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO22",
+    "green_r.b"
+   ],
+   [
+    "green_r.a",
+    "green.anode"
+   ],
+   [
+    "green.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "red_r.b"
+   ],
+   [
+    "red_r.a",
+    "red.anode"
+   ],
+   [
+    "red.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Servo, Button, LED\nfrom signal import pause\nfrom time import sleep\n\nservo = Servo(17, min_pulse_width=0.5 / 1000, max_pulse_width=2.5 / 1000)\nbuttons = [Button(2), Button(3), Button(4)]\ngreen, red = LED(22), LED(27)\n\nSECRET = [1, 2, 3]\nentered = []\nservo.min()                                   # locked\n\ndef press(number):\n    entered.append(number)\n    print(\"Entered\", entered)\n    if len(entered) == len(SECRET):\n        if entered == SECRET:\n            print(\"UNLOCKED\")\n            green.on()\n            servo.max()                       # latch opens\n            sleep(3)\n            servo.min()\n            green.off()\n        else:\n            print(\"Wrong code\")\n            red.blink(0.1, 0.1, n=3, background=False)\n        entered.clear()\n\nfor i, b in enumerate(buttons, start=1):\n    b.when_pressed = lambda n=i: press(n)     # n=i remembers each button's number\n\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× SG90 servo, 3× Push button, 1× Green LED, 2× Resistor 330 Ω, 1× Red LED. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "sg90_servo": 1,
+     "button": 3,
+     "led": 2,
+     "resistor": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "sg90_servo"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO3",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO4",
+      "type": "button"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO22",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "UNLOCKED"
+     },
+     {
+      "kind": "reached",
+      "type": "sg90_servo",
+      "key": "angle",
+      "high": 170
+     },
+     {
+      "kind": "console_contains",
+      "text": "Wrong code"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "press": "b3"
+  },
+  {
+   "at": 1.1,
+   "release": "b3"
+  },
+  {
+   "at": 1.4,
+   "press": "b1"
+  },
+  {
+   "at": 1.5,
+   "release": "b1"
+  },
+  {
+   "at": 1.8,
+   "press": "b2"
+  },
+  {
+   "at": 1.9,
+   "release": "b2"
+  },
+  {
+   "at": 6.0,
+   "press": "b1"
+  },
+  {
+   "at": 6.1,
+   "release": "b1"
+  },
+  {
+   "at": 6.4,
+   "press": "b2"
+  },
+  {
+   "at": 6.5,
+   "release": "b2"
+  },
+  {
+   "at": 6.8,
+   "press": "b3"
+  },
+  {
+   "at": 6.9,
+   "release": "b3"
+  }
+ ],
+ "seconds": 12,
+ "concepts": [
+  "concepts/servo-pwm"
+ ]
+}

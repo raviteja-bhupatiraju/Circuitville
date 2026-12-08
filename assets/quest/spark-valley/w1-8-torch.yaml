@@ -1,0 +1,126 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w1-8-torch
+world: spark-valley
+order: 8
+title: 'BOSS: Build a torch'
+type: boss
+teaches:
+- led
+- resistor
+- switch
+- current
+story: The cave is dark. Build a torch with a switch that is bright but safe.
+briefing: 'Build a **torch**: a battery, a switch, an LED and a resistor. The LED current must be between
+  **8 and 20 mA**, and the switch must turn it on and off.'
+tutorial:
+- title: Boss level
+  text: 'No hints in the story here, but you know everything you need: a loop, a resistor, a switch.'
+- title: Choosing the resistor
+  text: 'Use Ohm''s law: **R = (9 V − 2 V) ÷ the current you want**. Aim for about 10 mA. You can type
+    any value in the **Inspector** on the right.'
+recap: 'Pick the resistor with Ohm''s law: R = (supply − LED voltage) ÷ the current you want.'
+quiz:
+  q: What does Ohm's law connect?
+  options:
+  - Voltage, current and resistance
+  - Colour, size and shape
+  - Time, speed and distance
+  answer: 0
+  why: Voltage = current × resistance.
+start:
+  circuit: empty
+  pi: false
+  palette:
+    allow:
+    - battery
+    - toggle_switch
+    - led
+    - resistor
+goals:
+- id: parts
+  text: Battery, switch and LED are used
+  when:
+    kind: has_components
+    types:
+      battery: 1
+      toggle_switch: 1
+      led: 1
+- id: band
+  text: LED current is 8 to 20 mA
+  when:
+    kind: band
+    type: led
+    key: current_ma
+    lo: 8
+    hi: 20
+- id: saw
+  text: The switch turns it on AND off
+  when:
+    kind: saw
+    type: led
+    key: lit
+    values:
+    - true
+    - false
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings and 4 parts
+  when:
+    all:
+    - kind: no_warnings
+    - kind: parts_count
+      max: 4
+- text: Current is 9 to 11 mA
+  when:
+    kind: band
+    type: led
+    key: current_ma
+    lo: 9
+    hi: 11
+hints:
+- text: Pick a target current, such as 10 mA, then divide the 7 V the resistor gets by it.
+  cost: 0
+- text: (9 V − 2 V) ÷ 0.010 A = 700 Ω.
+  cost: 1
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: sw
+      type: toggle_switch
+    - id: r1
+      type: resistor
+      params:
+        ohms: 680
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - sw.a
+    - - sw.b
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  script:
+  - at: 0.3
+    set:
+    - sw
+    - closed
+    - 1
+  - at: 1.0
+    set:
+    - sw
+    - closed
+    - 0
+  seconds: 2
+  stars: 3

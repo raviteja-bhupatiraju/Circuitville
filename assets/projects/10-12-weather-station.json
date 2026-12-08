@@ -1,0 +1,257 @@
+{
+ "id": "10-12-weather-station",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Analog and Buses",
+ "chapter_no": 10,
+ "order": 12,
+ "level": 3,
+ "title": "Mini weather station",
+ "summary": "Temperature (DS18B20) and light (LDR) on an LCD, logged to a file.",
+ "parts": [
+  "1× DS18B20 temperature sensor",
+  "1× Resistor 4.7 kΩ",
+  "1× PCF8591 ADC (4 channels)",
+  "1× Light sensor (LDR)",
+  "1× Resistor 10 kΩ",
+  "1× LCD 16×2 (I²C backpack)"
+ ],
+ "wiring": [
+  "Pi pin 14 (GND) → T1 GND",
+  "Pi pin 1 (3V3) → T1 VCC",
+  "Pi pin 7 (GPIO4, BCM 4) → T1 DATA",
+  "Pi pin 17 (3V3) → R1 A",
+  "R1 B → T1 DATA",
+  "Pi pin 3 (GPIO2, BCM 2) → U1 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U1 SCL",
+  "Pi pin 1 (3V3) → U1 VCC",
+  "Pi pin 6 (GND) → U1 GND",
+  "Pi pin 1 (3V3) → LDR1 A",
+  "LDR1 B → U1 AIN1",
+  "U1 AIN1 → R2 A",
+  "R2 B → Pi pin 9 (GND)",
+  "Pi pin 3 (GPIO2, BCM 2) → U2 SDA",
+  "Pi pin 5 (GPIO3, BCM 3) → U2 SCL",
+  "Pi pin 2 (5V) → U2 VCC",
+  "Pi pin 6 (GND) → U2 GND"
+ ],
+ "lesson": "# Mini weather station\n\n*Circuitville Starter Kit · Chapter 10: Analog and Buses · Level 3/3*\n\n> Temperature (DS18B20) and light (LDR) on an LCD, logged to a file.\n\n## You will learn\n- Combining a 1-Wire sensor, an ADC sensor and an I²C display\n- Making a data logger\n\n## What you need\n- 1× DS18B20 temperature sensor\n- 1× Resistor 4.7 kΩ\n- 1× PCF8591 ADC (4 channels)\n- 1× Light sensor (LDR)\n- 1× Resistor 10 kΩ\n- 1× LCD 16×2 (I²C backpack)\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThis capstone joins three kinds of connection: a **1-Wire** thermometer on GPIO4, an **analog** light sensor read by an **I²C** ADC, and an **I²C** display — all sharing two pins for I²C. Every second it updates the display and appends a row to `weather.csv`. Move the Temperature and Light sliders while it runs.\n\n## Wiring\n1. Pi pin 14 (GND) → T1 GND\n2. Pi pin 1 (3V3) → T1 VCC\n3. Pi pin 7 (GPIO4, BCM 4) → T1 DATA\n4. Pi pin 17 (3V3) → R1 A\n5. R1 B → T1 DATA\n6. Pi pin 3 (GPIO2, BCM 2) → U1 SDA\n7. Pi pin 5 (GPIO3, BCM 3) → U1 SCL\n8. Pi pin 1 (3V3) → U1 VCC\n9. Pi pin 6 (GND) → U1 GND\n10. Pi pin 1 (3V3) → LDR1 A\n11. LDR1 B → U1 AIN1\n12. U1 AIN1 → R2 A\n13. R2 B → Pi pin 9 (GND)\n14. Pi pin 3 (GPIO2, BCM 2) → U2 SDA\n15. Pi pin 5 (GPIO3, BCM 3) → U2 SCL\n16. Pi pin 2 (5V) → U2 VCC\n17. Pi pin 6 (GND) → U2 GND\n\n## The code, line by line\n```python\nimport csv, time, smbus2\nfrom w1thermsensor import W1ThermSensor\nfrom lcd import LCD1602\n\nbus = smbus2.SMBus(1)\nlcd = LCD1602(bus, 0x27)\nthermometer = W1ThermSensor()\n\nwith open(\"weather.csv\", \"a\", newline=\"\") as f:\n    log = csv.writer(f)\n    for sample in range(6):\n        celsius = thermometer.get_temperature()\n        light = round(bus.read_byte_data(0x48, 0x41) / 255 * 100)       # LDR divider on channel 1\n        lcd.print(f\"Temp {celsius:5.1f} C   \", line=0)\n        lcd.print(f\"Light {light:3d} %    \", line=1)\n        log.writerow([sample, round(celsius, 1), light])\n        f.flush()\n        print(f\"Logged {celsius:.1f} C, light {light}%\")\n        time.sleep(1)\nprint(\"Done\")\n```\n- `f\"{celsius:5.1f}\"` — 5 characters wide, 1 decimal\n\n## Try this\n- Add a button to start/stop logging.\n- Beep when it gets too hot.\n\n## Common mistakes\n- Wiring mistakes are easy with this many parts: scan the I²C bus first.\n\n## Read more\n- `concepts/i2c` (Docs tab)\n- `concepts/analog-inputs` (Docs tab)\n",
+ "stretch": [
+  "Add a button to start/stop logging.",
+  "Beep when it gets too hot."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "t",
+    "type": "ds18b20",
+    "params": {}
+   },
+   {
+    "id": "pu",
+    "type": "resistor",
+    "params": {
+     "ohms": 4700
+    }
+   },
+   {
+    "id": "adc",
+    "type": "pcf8591",
+    "params": {}
+   },
+   {
+    "id": "ldr",
+    "type": "ldr",
+    "params": {}
+   },
+   {
+    "id": "rd",
+    "type": "resistor",
+    "params": {
+     "ohms": 10000
+    }
+   },
+   {
+    "id": "lcd",
+    "type": "lcd1602_i2c",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GND_14",
+    "t.gnd"
+   ],
+   [
+    "c1.3V3_1",
+    "t.vcc"
+   ],
+   [
+    "c1.GPIO4",
+    "t.data"
+   ],
+   [
+    "c1.3V3_17",
+    "pu.a"
+   ],
+   [
+    "pu.b",
+    "t.data"
+   ],
+   [
+    "c1.GPIO2",
+    "adc.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "adc.scl"
+   ],
+   [
+    "c1.3V3_1",
+    "adc.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "adc.gnd"
+   ],
+   [
+    "c1.3V3_1",
+    "ldr.a"
+   ],
+   [
+    "ldr.b",
+    "adc.ain1"
+   ],
+   [
+    "adc.ain1",
+    "rd.a"
+   ],
+   [
+    "rd.b",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO2",
+    "lcd.sda"
+   ],
+   [
+    "c1.GPIO3",
+    "lcd.scl"
+   ],
+   [
+    "c1.5V_2",
+    "lcd.vcc"
+   ],
+   [
+    "c1.GND_6",
+    "lcd.gnd"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import csv, time, smbus2\nfrom w1thermsensor import W1ThermSensor\nfrom lcd import LCD1602\n\nbus = smbus2.SMBus(1)\nlcd = LCD1602(bus, 0x27)\nthermometer = W1ThermSensor()\n\nwith open(\"weather.csv\", \"a\", newline=\"\") as f:\n    log = csv.writer(f)\n    for sample in range(6):\n        celsius = thermometer.get_temperature()\n        light = round(bus.read_byte_data(0x48, 0x41) / 255 * 100)       # LDR divider on channel 1\n        lcd.print(f\"Temp {celsius:5.1f} C   \", line=0)\n        lcd.print(f\"Light {light:3d} %    \", line=1)\n        log.writerow([sample, round(celsius, 1), light])\n        f.flush()\n        print(f\"Logged {celsius:.1f} C, light {light}%\")\n        time.sleep(1)\nprint(\"Done\")\n",
+  "lcd.py": "\"\"\"Minimal driver for a 16x2 LCD with a PCF8574 I2C backpack (HD44780 in 4-bit mode).\"\"\"\nimport time\n\nclass LCD1602:\n    BACKLIGHT, ENABLE, RS = 0x08, 0x04, 0x01\n\n    def __init__(self, bus, address=0x27):\n        self.bus, self.address = bus, address\n        for nibble in (0x3, 0x3, 0x3, 0x2):          # the magic wake-up sequence: 3,3,3 then 2 = \"switch to 4-bit mode\"\n            self._nibble(nibble, 0)\n        self._send(0x28, 0)                           # 4-bit, 2 lines, 5x8 font\n        self._send(0x0C, 0)                           # display on, cursor off\n        self._send(0x06, 0)                           # cursor moves right after each character\n        self.clear()\n\n    def _nibble(self, nibble, rs):\n        byte = (nibble << 4) | self.BACKLIGHT | rs\n        self.bus.write_byte(self.address, byte | self.ENABLE)    # E high ...\n        time.sleep(0.0005)\n        self.bus.write_byte(self.address, byte & ~self.ENABLE)   # ... E low: the display latches the nibble\n        time.sleep(0.0005)\n\n    def _send(self, byte, rs):\n        self._nibble(byte >> 4, rs)\n        self._nibble(byte & 0x0F, rs)\n\n    def clear(self):\n        self._send(0x01, 0)\n        time.sleep(0.002)\n\n    def print(self, text, line=0, col=0):\n        self._send(0x80 | (0x40 if line else 0x00) | col, 0)     # move the cursor\n        for ch in str(text)[:16 - col]:\n            self._send(ord(ch) if ord(ch) < 128 else 0xDF, self.RS)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× DS18B20 temperature sensor, 1× Resistor 4.7 kΩ, 1× PCF8591 ADC (4 channels), 1× Light sensor (LDR), 1× Resistor 10 kΩ, 1× LCD 16×2 (I²C backpack). (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "ds18b20": 1,
+     "resistor": 2,
+     "pcf8591": 1,
+     "ldr": 1,
+     "lcd1602_i2c": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO4",
+      "type": "ds18b20"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "pcf8591"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "lcd1602_i2c"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Logged"
+     },
+     {
+      "kind": "console_contains",
+      "text": "Done"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "lcd1602_i2c",
+      "flag": "on"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 2.0,
+   "set": [
+    "t",
+    "temperature",
+    30
+   ]
+  },
+  {
+   "at": 3.0,
+   "set": [
+    "ldr",
+    "light",
+    20
+   ]
+  }
+ ],
+ "seconds": 12,
+ "concepts": [
+  "concepts/i2c",
+  "concepts/analog-inputs"
+ ]
+}

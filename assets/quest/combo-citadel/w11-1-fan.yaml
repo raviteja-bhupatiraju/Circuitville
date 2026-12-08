@@ -1,0 +1,250 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w11-1-fan
+world: combo-citadel
+order: 1
+title: Thermostat fan
+type: boss
+teaches:
+- sensor
+- transistor
+- motor
+- gpio
+story: A temperature sensor controls a fan through a transistor.
+briefing: Wire the thermostat. When it gets **hot** the fan turns on. (Select the sensor and raise the
+  temperature.)
+tutorial:
+- title: Systems
+  text: This uses the **1-Wire** temperature sensor, a **transistor** to drive the fan motor and a **flyback
+    diode** to protect it.
+- title: Pull-up
+  text: The temperature sensor needs a 4.7 kΩ pull-up resistor from its data pin to 3.3 V.
+recap: Real devices combine sensing, deciding and a power stage.
+quiz:
+  q: Why is there a transistor between the Pi and the fan?
+  options:
+  - The fan needs more current than a pin can give
+  - The fan needs colour
+  - To store charge
+  answer: 0
+  why: A transistor lets a tiny pin signal control a bigger current.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: q
+      type: npn_2n2222
+    - id: rb
+      type: resistor
+      params: &id001
+        ohms: 1000
+    - id: m
+      type: dc_motor
+    - id: d
+      type: diode
+    - id: t
+      type: ds18b20
+    - id: pu
+      type: resistor
+      params: &id002
+        ohms: 4700
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - q
+  - rb
+  - m
+  - d
+  - t
+  - pu
+  palette:
+    allow: []
+  code: |
+    from w1thermsensor import W1ThermSensor
+    from gpiozero import DigitalOutputDevice
+    from time import sleep
+
+    sensor = W1ThermSensor()
+    fan = DigitalOutputDevice(17)            # drives the transistor that switches the motor
+    ON_ABOVE, OFF_BELOW = 28, 26             # two thresholds = hysteresis: no rapid on/off chatter
+
+    while True:
+        t = sensor.get_temperature()
+        if t > ON_ABOVE and not fan.value:
+            fan.on(); print(f"{t:.1f} C: Fan on")
+        elif t < OFF_BELOW and fan.value:
+            fan.off(); print(f"{t:.1f} C: Fan off")
+        sleep(0.5)
+goals:
+- id: w1
+  text: Wire GPIO17 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: rb.b
+- id: w2
+  text: Wire R1 (A) to Q1 (Base)
+  when:
+    kind: connected
+    a: rb.a
+    b: q.b
+- id: w3
+  text: Wire Q1 (Emitter) to a GND pin
+  when:
+    kind: connected
+    a: q.e
+    b: c1.GND_6
+- id: w4
+  text: Wire a 5V pin to M1 (Terminal A)
+  when:
+    kind: connected
+    a: c1.5V_2
+    b: m.a
+- id: w5
+  text: Wire M1 (Terminal B) to Q1 (Collector)
+  when:
+    kind: connected
+    a: m.b
+    b: q.c
+- id: w6
+  text: Wire Q1 (Collector) to D1 (+ anode)
+  when:
+    kind: connected
+    a: q.c
+    b: d.anode
+- id: w7
+  text: Wire D1 (− cathode) to a 5V pin
+  when:
+    kind: connected
+    a: d.cathode
+    b: c1.5V_4
+- id: w8
+  text: Wire a GND pin to T1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_14
+    b: t.gnd
+- id: w9
+  text: Wire a 3V3 pin to T1 (VCC)
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: t.vcc
+- id: w10
+  text: Wire GPIO4 to T1 (DATA)
+  when:
+    kind: connected
+    a: c1.GPIO4
+    b: t.data
+- id: w11
+  text: Wire a 3V3 pin to R2 (A)
+  when:
+    kind: connected
+    a: c1.3V3_17
+    b: pu.a
+- id: w12
+  text: Wire R2 (B) to T1 (DATA)
+  when:
+    kind: connected
+    a: pu.b
+    b: t.data
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: comp_flag
+      type: dc_motor
+      flag: spinning
+    - kind: console_contains
+      text: Fan on
+    - kind: console_contains
+      text: Fan off
+- id: fly
+  text: A diode is placed across the motor (it protects against voltage spikes)
+  when:
+    kind: has_components
+    types:
+      diode: 1
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Sensor data to GPIO4 with a pull-up resistor to 3.3 V. Transistor base resistor to the pin from
+    the code. Diode across the motor.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: q
+      type: npn_2n2222
+    - id: rb
+      type: resistor
+      params: *id001
+    - id: m
+      type: dc_motor
+    - id: d
+      type: diode
+    - id: t
+      type: ds18b20
+    - id: pu
+      type: resistor
+      params: *id002
+    wires:
+    - - c1.GPIO17
+      - rb.b
+    - - rb.a
+      - q.b
+    - - q.e
+      - c1.GND_6
+    - - c1.5V_2
+      - m.a
+    - - m.b
+      - q.c
+    - - q.c
+      - d.anode
+    - - d.cathode
+      - c1.5V_4
+    - - c1.GND_14
+      - t.gnd
+    - - c1.3V3_1
+      - t.vcc
+    - - c1.GPIO4
+      - t.data
+    - - c1.3V3_17
+      - pu.a
+    - - pu.b
+      - t.data
+  script:
+  - at: 1.0
+    set:
+    - t
+    - temperature
+    - 35
+  - at: 3.0
+    set:
+    - t
+    - temperature
+    - 20
+  seconds: 10
+  stars: 2
+  code: |
+    from w1thermsensor import W1ThermSensor
+    from gpiozero import DigitalOutputDevice
+    from time import sleep
+
+    sensor = W1ThermSensor()
+    fan = DigitalOutputDevice(17)            # drives the transistor that switches the motor
+    ON_ABOVE, OFF_BELOW = 28, 26             # two thresholds = hysteresis: no rapid on/off chatter
+
+    while True:
+        t = sensor.get_temperature()
+        if t > ON_ABOVE and not fan.value:
+            fan.on(); print(f"{t:.1f} C: Fan on")
+        elif t < OFF_BELOW and fan.value:
+            fan.off(); print(f"{t:.1f} C: Fan off")
+        sleep(0.5)

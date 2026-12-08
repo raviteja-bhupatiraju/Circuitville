@@ -1,0 +1,10 @@
+# Circuitville Quest world.
+id: time-tower
+order: 4
+title: Time Tower
+tagline: Capacitors, coils and things that take time
+color: '#a78bfa'
+icon: ⏳
+requires_stars: 16
+story: The tower clock is slow on purpose. Learn why some parts need time to charge, and how to use that
+  for timers and flashers.

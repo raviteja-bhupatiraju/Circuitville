@@ -1,0 +1,125 @@
+{
+ "id": "01-05-heartbeat",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "First Light",
+ "chapter_no": 1,
+ "order": 5,
+ "level": 1,
+ "title": "Heartbeat: blink in the background",
+ "summary": "Use `blink()` so the LED flashes while your program does other things.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Heartbeat: blink in the background\n\n*Circuitville Starter Kit · Chapter 1: First Light · Level 1/3*\n\n> Use `blink()` so the LED flashes while your program does other things.\n\n## You will learn\n- Background threads (the idea, not the details)\n- Doing two things at once\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\n`led.blink()` starts a helper thread that does the on/off timing for you. Your main program carries on, so it can print, read buttons or run another loop at the same time. gpiozero offers this for LEDs, buzzers, PWM LEDs and more.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED\nfrom time import sleep\n\nled = LED(17)\nled.blink(on_time=0.1, off_time=0.9)    # runs in a background thread\n\ncount = 0\nwhile True:\n    count += 1\n    print(\"Main program is free to work: tick\", count)\n    sleep(2)\n```\n- `led.blink(on_time=0.1, off_time=0.9)` — short flash, long pause — like a heartbeat\n- `print(...)` — output appears in the Console panel\n\n## Try this\n- Make the LED fade instead (project 3.1).\n- Stop the blinking after 10 ticks with `led.off()`.\n\n## Common mistakes\n- Calling `sleep()` inside blink's thread — you don't need to; it handles timing.\n- Expecting the program to end: `blink()` keeps the program alive.\n",
+ "stretch": [
+  "Make the LED fade instead (project 3.1).",
+  "Stop the blinking after 10 ticks with `led.off()`."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED\nfrom time import sleep\n\nled = LED(17)\nled.blink(on_time=0.1, off_time=0.9)    # runs in a background thread\n\ncount = 0\nwhile True:\n    count += 1\n    print(\"Main program is free to work: tick\", count)\n    sleep(2)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 4
+     },
+     {
+      "kind": "console_contains",
+      "text": "tick"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 8,
+ "concepts": []
+}

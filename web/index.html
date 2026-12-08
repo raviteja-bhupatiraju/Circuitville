@@ -1,0 +1,28 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build circuits, learn electronics, and run Raspberry Pi Python programs in Circuitville.">
+  <meta name="theme-color" content="#0b0f16">
+  <title>Circuitville — Raspberry Pi circuit simulator</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="loading" role="status">
+    <div class="mark" aria-hidden="true">π</div>
+    <h1>Circuitville</h1>
+    <p id="status">Preparing your electronics workbench…</p>
+    <p class="hint">Build circuits · Learn electronics · Write Python</p>
+  </main>
+  <div id="notice" role="alert" hidden></div>
+  <canvas id="circuitville" aria-label="Circuitville electronics workbench"></canvas>
+  <noscript>Circuitville needs JavaScript and WebAssembly. Enable JavaScript and reload this page.</noscript>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('status').textContent = 'Run start-web.cmd (Windows) or python serve.py from this folder, then open the localhost address. No internet connection is needed.';
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

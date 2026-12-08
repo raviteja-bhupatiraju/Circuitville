@@ -1,0 +1,161 @@
+{
+ "id": "07-03-motor-speed",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Power and Motion",
+ "chapter_no": 7,
+ "order": 3,
+ "level": 3,
+ "title": "Motor speed control",
+ "summary": "PWM on the transistor changes how fast the motor spins.",
+ "parts": [
+  "1× NPN transistor (2N2222)",
+  "1× Resistor 1 kΩ",
+  "1× DC motor",
+  "1× Diode (1N4007)"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → Q1 Base",
+  "Q1 Emitter → Pi pin 6 (GND)",
+  "Pi pin 2 (5V) → M1 Terminal A",
+  "M1 Terminal B → Q1 Collector",
+  "Q1 Collector → D1 + anode",
+  "D1 − cathode → Pi pin 4 (5V)"
+ ],
+ "lesson": "# Motor speed control\n\n*Circuitville Starter Kit · Chapter 7: Power and Motion · Level 3/3*\n\n> PWM on the transistor changes how fast the motor spins.\n\n## You will learn\n- PWM controls *average power*\n- Speed steps in a tuple\n\n## What you need\n- 1× NPN transistor (2N2222)\n- 1× Resistor 1 kΩ\n- 1× DC motor\n- 1× Diode (1N4007)\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nSwitching the transistor on and off quickly gives the motor an average voltage proportional to the duty cycle: 50 % duty ≈ half power. The motor's inertia smooths the pulses out.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → Q1 Base\n3. Q1 Emitter → Pi pin 6 (GND)\n4. Pi pin 2 (5V) → M1 Terminal A\n5. M1 Terminal B → Q1 Collector\n6. Q1 Collector → D1 + anode\n7. D1 − cathode → Pi pin 4 (5V)\n\n## The code, line by line\n```python\nfrom gpiozero import PWMOutputDevice\nfrom time import sleep\n\nmotor = PWMOutputDevice(17)       # PWM into the transistor base\n\nwhile True:\n    for speed in (0.25, 0.5, 0.75, 1.0, 0.5, 0.0):\n        print(\"Speed\", speed)\n        motor.value = speed       # duty cycle = average power\n        sleep(1.5)\n```\n- `PWMOutputDevice(17)` — a PWM output for anything\n- `motor.value = 0.5` — 50 % duty\n\n## Try this\n- Add a button to step through speeds.\n- Accelerate smoothly with a `for` loop.\n\n## Common mistakes\n- Very low duty cycles: the motor hums but does not turn (it needs a minimum voltage).\n\n## Read more\n- `concepts/pwm` (Docs tab)\n- `concepts/transistor-switch` (Docs tab)\n",
+ "stretch": [
+  "Add a button to step through speeds.",
+  "Accelerate smoothly with a `for` loop."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "q",
+    "type": "npn_2n2222",
+    "params": {}
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "m",
+    "type": "dc_motor",
+    "params": {}
+   },
+   {
+    "id": "d",
+    "type": "diode",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "rb.b"
+   ],
+   [
+    "rb.a",
+    "q.b"
+   ],
+   [
+    "q.e",
+    "c1.GND_6"
+   ],
+   [
+    "c1.5V_2",
+    "m.a"
+   ],
+   [
+    "m.b",
+    "q.c"
+   ],
+   [
+    "q.c",
+    "d.anode"
+   ],
+   [
+    "d.cathode",
+    "c1.5V_4"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import PWMOutputDevice\nfrom time import sleep\n\nmotor = PWMOutputDevice(17)       # PWM into the transistor base\n\nwhile True:\n    for speed in (0.25, 0.5, 0.75, 1.0, 0.5, 0.0):\n        print(\"Speed\", speed)\n        motor.value = speed       # duty cycle = average power\n        sleep(1.5)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× NPN transistor (2N2222), 1× Resistor 1 kΩ, 1× DC motor, 1× Diode (1N4007). (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "npn_2n2222": 1,
+     "resistor": 1,
+     "dc_motor": 1,
+     "diode": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "npn_2n2222"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pwm_seen",
+      "pin": 17
+     },
+     {
+      "kind": "reached",
+      "type": "dc_motor",
+      "key": "rps",
+      "high": 2
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 12,
+ "concepts": [
+  "concepts/pwm",
+  "concepts/transistor-switch"
+ ]
+}

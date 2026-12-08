@@ -1,0 +1,108 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: m1-two-lights
+world: maker-missions
+order: 1
+title: Two lights, one battery
+type: build
+teaches:
+- parallel
+- led
+story: One battery can run more than one light.
+briefing: Make **two LEDs glow at the same time** from the one battery. Each LED should have its own resistor.
+tutorial:
+- title: Share the battery
+  text: A battery can feed several branches at once. Each branch is its own loop back to the battery.
+- title: Keep each LED safe
+  text: Give every LED **its own resistor**. One resistor shared between two LEDs would be a squeeze.
+recap: Branches that each connect to both ends of the battery work independently (in parallel).
+quiz:
+  q: Two separate loops share one battery. If one LED is removed, the other…
+  options:
+  - Keeps glowing
+  - Goes dark
+  - Gets brighter and burns
+  answer: 0
+  why: Each branch has its own path to the battery, so removing one does not break the other.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    wires: []
+  pi: false
+  locked:
+  - bat
+  palette:
+    allow:
+    - resistor
+    - led
+goals:
+- id: two
+  text: Two LEDs and two resistors
+  when:
+    kind: has_components
+    types:
+      led: 2
+      resistor: 2
+- id: lit
+  text: Both LEDs glow
+  when:
+    kind: lit_now
+    count: 2
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+- text: Different colours
+  when:
+    kind: has_components
+    types:
+      led: 2
+hints:
+- text: 'Draw two loops. Loop 1: battery + → resistor → LED → battery −. Loop 2 is the same, with its
+    own parts.'
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 330
+    - id: d1
+      type: led
+      params:
+        color: red
+    - id: r2
+      type: resistor
+      params:
+        ohms: 330
+    - id: d2
+      type: led
+      params:
+        color: green
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+    - - bat.plus
+      - r2.a
+    - - r2.b
+      - d2.anode
+    - - d2.cathode
+      - bat.minus
+  seconds: 2
+  stars: 3

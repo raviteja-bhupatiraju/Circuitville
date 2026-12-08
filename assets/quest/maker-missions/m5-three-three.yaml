@@ -1,0 +1,98 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: m5-three-three
+world: maker-missions
+order: 5
+title: Make 3.3 volts
+type: build
+teaches:
+- voltage-divider
+- gpio
+story: The Pi works on 3.3 V. Can you make it from a 9 V battery?
+briefing: Make **3.0 to 3.6 volts** from the 9 V battery using two resistors. Pick the sizes yourself.
+tutorial:
+- title: Unequal resistors
+  text: For a fraction of the battery voltage, make the **bottom** resistor a smaller share. The middle
+    voltage = 9 V × bottom ÷ (top + bottom).
+- title: Try it
+  text: Top 1700 Ω, bottom 1000 Ω gives 9 × 1000 ÷ 2700 = 3.3 V.
+recap: Vout = Vin × R_bottom ÷ (R_top + R_bottom).
+quiz:
+  q: If the bottom resistor gets bigger, the middle voltage…
+  options:
+  - Goes up
+  - Goes down
+  - Stays the same
+  answer: 0
+  why: The bottom resistor takes a bigger share of the battery voltage.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    wires: []
+  pi: false
+  locked:
+  - bat
+  palette:
+    allow:
+    - resistor
+    - voltmeter
+goals:
+- id: band
+  text: The voltmeter reads 3.0 to 3.6 V
+  when:
+    kind: band
+    type: voltmeter
+    key: volts
+    lo: 3.0
+    hi: 3.6
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: 3.2 to 3.4 V
+  when:
+    kind: band
+    type: voltmeter
+    key: volts
+    lo: 3.2
+    hi: 3.4
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Use a top resistor about 1.7 times the bottom one.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 1700
+    - id: r2
+      type: resistor
+      params:
+        ohms: 1000
+    - id: vm
+      type: voltmeter
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - r2.a
+    - - r2.b
+      - bat.minus
+    - - vm.plus
+      - r1.b
+    - - vm.minus
+      - bat.minus
+  seconds: 2
+  stars: 3

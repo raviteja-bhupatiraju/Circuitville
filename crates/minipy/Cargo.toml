@@ -1,0 +1,14 @@
+[package]
+name = "minipy"
+version = "0.1.0"
+edition = "2021"
+description = "A small Python-subset interpreter with gpiozero / RPi.GPIO shims"
+
+[features]
+# Single-threaded browser build: hand the thread back to the page after every `Hardware::advance` (see circuitville `web::coroutine`).
+cooperative = []
+
+[dependencies]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-time = "1.1"

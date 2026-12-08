@@ -1,0 +1,263 @@
+{
+ "id": "09-02-security-system",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "First Capstones",
+ "chapter_no": 9,
+ "order": 2,
+ "level": 3,
+ "title": "Intruder alarm",
+ "summary": "A key switch arms a PIR; motion while armed sets off a siren and flashing light.",
+ "parts": [
+  "1× PIR motion sensor",
+  "1× Toggle switch",
+  "1× Green LED",
+  "2× Resistor 330 Ω",
+  "1× Red LED",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → SN1 VCC",
+  "Pi pin 9 (GND) → SN1 GND",
+  "SN1 OUT → Pi pin 7 (GPIO4, BCM 4)",
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)",
+  "Pi pin 15 (GPIO22, BCM 22) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Intruder alarm\n\n*Circuitville Starter Kit · Chapter 9: First Capstones · Level 3/3*\n\n> A key switch arms a PIR; motion while armed sets off a siren and flashing light.\n\n## You will learn\n- Combining inputs: a decision tree\n- States: disarmed / armed / alarm\n- Nested `if`\n\n## What you need\n- 1× PIR motion sensor\n- 1× Toggle switch\n- 1× Green LED\n- 2× Resistor 330 Ω\n- 1× Red LED\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThis project joins three ideas: a switch decides whether the system is *armed*, the PIR is only listened to while armed, and an alarm uses both a light and a sound. Write the logic as a tree: if armed → if motion → alarm, else quiet. Click the switch to arm, then click the PIR to wave a hand.\n\n## Wiring\n1. Pi pin 1 (3V3) → SN1 VCC\n2. Pi pin 9 (GND) → SN1 GND\n3. SN1 OUT → Pi pin 7 (GPIO4, BCM 4)\n4. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n5. SW1 Pin A → Pi pin 9 (GND)\n6. Pi pin 11 (GPIO17, BCM 17) → R1 B\n7. R1 A → D1 + anode\n8. D1 − cathode → Pi pin 9 (GND)\n9. Pi pin 13 (GPIO27, BCM 27) → R2 B\n10. R2 A → D2 + anode\n11. D2 − cathode → Pi pin 9 (GND)\n12. Pi pin 15 (GPIO22, BCM 22) → BZ1 +\n13. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import MotionSensor, LED, Buzzer, Button\nfrom time import sleep\n\npir = MotionSensor(4)\narm_switch = Button(2)           # a switch: closed = armed\nstatus = LED(17)                 # green: armed\nalert = LED(27)                  # red: intruder\nsiren = Buzzer(22)\n\nprint(\"Disarmed\")\nwhile True:\n    if arm_switch.is_pressed:\n        status.on()\n        if pir.motion_detected:\n            print(\"INTRUDER!\")\n            alert.blink(0.1, 0.1)\n            siren.beep(0.2, 0.2)\n        else:\n            alert.off()\n            siren.off()\n    else:\n        status.off()\n        alert.off()\n        siren.off()\n    sleep(0.1)\n```\n- `arm_switch.is_pressed` — is the switch closed right now?\n- `pir.motion_detected` — True while motion is seen\n\n## Try this\n- Add an entry delay (10 s to disarm before the siren).\n- Log the time of each alarm to a file.\n\n## Common mistakes\n- Real PIRs ignore motion for ~30 s after power-up.\n- Forgetting the `else` branch: the alarm would never stop.\n\n## Read more\n- `concepts/digital-sensors` (Docs tab)\n",
+ "stretch": [
+  "Add an entry delay (10 s to disarm before the siren).",
+  "Log the time of each alarm to a file."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "pir",
+    "type": "pir",
+    "params": {}
+   },
+   {
+    "id": "arm",
+    "type": "toggle_switch",
+    "params": {}
+   },
+   {
+    "id": "status",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "status_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "alert",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "alert_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "pir.vcc"
+   ],
+   [
+    "c1.GND_9",
+    "pir.gnd"
+   ],
+   [
+    "pir.out",
+    "c1.GPIO4"
+   ],
+   [
+    "c1.GPIO2",
+    "arm.b"
+   ],
+   [
+    "arm.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO17",
+    "status_r.b"
+   ],
+   [
+    "status_r.a",
+    "status.anode"
+   ],
+   [
+    "status.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "alert_r.b"
+   ],
+   [
+    "alert_r.a",
+    "alert.anode"
+   ],
+   [
+    "alert.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO22",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import MotionSensor, LED, Buzzer, Button\nfrom time import sleep\n\npir = MotionSensor(4)\narm_switch = Button(2)           # a switch: closed = armed\nstatus = LED(17)                 # green: armed\nalert = LED(27)                  # red: intruder\nsiren = Buzzer(22)\n\nprint(\"Disarmed\")\nwhile True:\n    if arm_switch.is_pressed:\n        status.on()\n        if pir.motion_detected:\n            print(\"INTRUDER!\")\n            alert.blink(0.1, 0.1)\n            siren.beep(0.2, 0.2)\n        else:\n            alert.off()\n            siren.off()\n    else:\n        status.off()\n        alert.off()\n        siren.off()\n    sleep(0.1)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× PIR motion sensor, 1× Toggle switch, 1× Green LED, 2× Resistor 330 Ω, 1× Red LED, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "pir": 1,
+     "toggle_switch": 1,
+     "led": 2,
+     "resistor": 2,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO4",
+      "type": "pir"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "toggle_switch"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO22",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "pir",
+      "flag": "motion"
+     },
+     {
+      "kind": "console_contains",
+      "text": "INTRUDER!"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "arm",
+    "closed",
+    true
+   ]
+  },
+  {
+   "at": 2.5,
+   "set": [
+    "pir",
+    "motion",
+    true
+   ]
+  },
+  {
+   "at": 5.0,
+   "set": [
+    "pir",
+    "motion",
+    false
+   ]
+  }
+ ],
+ "seconds": 9,
+ "concepts": [
+  "concepts/digital-sensors"
+ ]
+}

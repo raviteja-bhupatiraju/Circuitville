@@ -1,0 +1,314 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w10-1-shift
+world: bus-bazaar
+order: 2
+title: Eight lights from three pins
+type: remix
+teaches:
+- shift-register
+- code
+story: A shift register turns three pins into eight outputs.
+briefing: Run the program. The light should **chase along all eight LEDs**.
+tutorial:
+- title: Shift register
+  text: A **74HC595** takes bits one at a time on one pin, then shows all eight at once. Three Pi pins
+    become eight outputs.
+- title: Clock and latch
+  text: One pin sends data, one **clocks** each bit in, one **latches** the result to the outputs.
+recap: 'A shift register trades time for pins: send bits in one by one, then show them all.'
+quiz:
+  q: A shift register gives you more…
+  options:
+  - Output pins
+  - Battery power
+  - Screen size
+  answer: 0
+  why: Three control pins can drive eight outputs.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: ic
+      type: shift_register_74hc595
+    - id: l0
+      type: led
+      params: &id001
+        color: green
+    - id: r0
+      type: resistor
+      params: &id002
+        ohms: 330
+    - id: l1
+      type: led
+      params: &id003
+        color: green
+    - id: r1
+      type: resistor
+      params: &id004
+        ohms: 330
+    - id: l2
+      type: led
+      params: &id005
+        color: green
+    - id: r2
+      type: resistor
+      params: &id006
+        ohms: 330
+    - id: l3
+      type: led
+      params: &id007
+        color: green
+    - id: r3
+      type: resistor
+      params: &id008
+        ohms: 330
+    - id: l4
+      type: led
+      params: &id009
+        color: green
+    - id: r4
+      type: resistor
+      params: &id010
+        ohms: 330
+    - id: l5
+      type: led
+      params: &id011
+        color: green
+    - id: r5
+      type: resistor
+      params: &id012
+        ohms: 330
+    - id: l6
+      type: led
+      params: &id013
+        color: green
+    - id: r6
+      type: resistor
+      params: &id014
+        ohms: 330
+    - id: l7
+      type: led
+      params: &id015
+        color: green
+    - id: r7
+      type: resistor
+      params: &id016
+        ohms: 330
+    wires: &id017
+    - - c1.3V3_1
+      - ic.vcc
+    - - c1.GND_6
+      - ic.gnd
+    - - c1.GND_9
+      - ic.oe
+    - - c1.3V3_17
+      - ic.mr
+    - - c1.GPIO17
+      - ic.ser
+    - - c1.GPIO27
+      - ic.srclk
+    - - c1.GPIO22
+      - ic.rclk
+    - - ic.q0
+      - r0.b
+    - - r0.a
+      - l0.anode
+    - - l0.cathode
+      - c1.GND_14
+    - - ic.q1
+      - r1.b
+    - - r1.a
+      - l1.anode
+    - - l1.cathode
+      - c1.GND_14
+    - - ic.q2
+      - r2.b
+    - - r2.a
+      - l2.anode
+    - - l2.cathode
+      - c1.GND_14
+    - - ic.q3
+      - r3.b
+    - - r3.a
+      - l3.anode
+    - - l3.cathode
+      - c1.GND_14
+    - - ic.q4
+      - r4.b
+    - - r4.a
+      - l4.anode
+    - - l4.cathode
+      - c1.GND_14
+    - - ic.q5
+      - r5.b
+    - - r5.a
+      - l5.anode
+    - - l5.cathode
+      - c1.GND_14
+    - - ic.q6
+      - r6.b
+    - - r6.a
+      - l6.anode
+    - - l6.cathode
+      - c1.GND_14
+    - - ic.q7
+      - r7.b
+    - - r7.a
+      - l7.anode
+    - - l7.cathode
+      - c1.GND_14
+  pi: true
+  locked:
+  - c1
+  - ic
+  - l0
+  - r0
+  - l1
+  - r1
+  - l2
+  - r2
+  - l3
+  - r3
+  - l4
+  - r4
+  - l5
+  - r5
+  - l6
+  - r6
+  - l7
+  - r7
+  palette:
+    allow: []
+  code: |
+    import RPi.GPIO as GPIO
+    import time
+
+    DATA, CLOCK, LATCH = 17, 27, 22       # DS, SHCP, STCP
+
+    GPIO.setmode(GPIO.BCM)
+    for pin in (DATA, CLOCK, LATCH):
+        GPIO.setup(pin, GPIO.OUT, initial=0)
+
+    def shift_out(byte):
+        """Send 8 bits (most significant first), then latch them to the outputs."""
+        for i in range(7, -1, -1):
+            GPIO.output(DATA, (byte >> i) & 1)    # put the bit on the data line
+            GPIO.output(CLOCK, 1)                 # rising edge: the chip takes the bit in
+            GPIO.output(CLOCK, 0)
+        GPIO.output(LATCH, 1)                     # rising edge: show the 8 bits on Q0..Q7
+        GPIO.output(LATCH, 0)
+
+    try:
+        while True:
+            for i in range(8):
+                shift_out(1 << i)                 # one LED on: 1, 2, 4, 8 ...
+                time.sleep(0.1)
+    finally:
+        GPIO.cleanup()
+goals:
+- id: s1
+  text: The light chases along all eight LEDs
+  when:
+    kind: all
+    checks:
+    - kind: pin_toggles
+      pin: 27
+      count: 16
+    - kind: reached
+      type: shift_register_74hc595
+      key: value
+      high: 128
+    - kind: ever_lit
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Press Run and watch all eight LEDs. If it does not chase, read the loop in the code.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: ic
+      type: shift_register_74hc595
+    - id: l0
+      type: led
+      params: *id001
+    - id: r0
+      type: resistor
+      params: *id002
+    - id: l1
+      type: led
+      params: *id003
+    - id: r1
+      type: resistor
+      params: *id004
+    - id: l2
+      type: led
+      params: *id005
+    - id: r2
+      type: resistor
+      params: *id006
+    - id: l3
+      type: led
+      params: *id007
+    - id: r3
+      type: resistor
+      params: *id008
+    - id: l4
+      type: led
+      params: *id009
+    - id: r4
+      type: resistor
+      params: *id010
+    - id: l5
+      type: led
+      params: *id011
+    - id: r5
+      type: resistor
+      params: *id012
+    - id: l6
+      type: led
+      params: *id013
+    - id: r6
+      type: resistor
+      params: *id014
+    - id: l7
+      type: led
+      params: *id015
+    - id: r7
+      type: resistor
+      params: *id016
+    wires: *id017
+  script: []
+  seconds: 14
+  stars: 2
+  code: |
+    import RPi.GPIO as GPIO
+    import time
+
+    DATA, CLOCK, LATCH = 17, 27, 22       # DS, SHCP, STCP
+
+    GPIO.setmode(GPIO.BCM)
+    for pin in (DATA, CLOCK, LATCH):
+        GPIO.setup(pin, GPIO.OUT, initial=0)
+
+    def shift_out(byte):
+        """Send 8 bits (most significant first), then latch them to the outputs."""
+        for i in range(7, -1, -1):
+            GPIO.output(DATA, (byte >> i) & 1)    # put the bit on the data line
+            GPIO.output(CLOCK, 1)                 # rising edge: the chip takes the bit in
+            GPIO.output(CLOCK, 0)
+        GPIO.output(LATCH, 1)                     # rising edge: show the 8 bits on Q0..Q7
+        GPIO.output(LATCH, 0)
+
+    try:
+        while True:
+            for i in range(8):
+                shift_out(1 << i)                 # one LED on: 1, 2, 4, 8 ...
+                time.sleep(0.1)
+    finally:
+        GPIO.cleanup()

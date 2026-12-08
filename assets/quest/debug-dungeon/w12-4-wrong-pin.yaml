@@ -1,0 +1,97 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w12-4-wrong-pin
+world: debug-dungeon
+order: 4
+title: Code and wire disagree
+type: debug
+teaches:
+- debugging
+- gpio
+- code
+story: The code talks to a different pin than the wire.
+briefing: The wiring is fine, but the LED does not blink. **Compare the code with the wires.**
+tutorial:
+- title: Code and wires must agree
+  text: '`LED(17)` means the wire must go to **GPIO17**. Check both.'
+recap: The pin number in the code must match the pin you wired.
+quiz:
+  q: The LED is wired to GPIO17 but code says LED(18). What happens?
+  options:
+  - Nothing lights
+  - It blinks twice as fast
+  - It lights brighter
+  answer: 0
+  why: The code is switching a pin that nothing is wired to.
+start:
+  circuit: &id001
+    components:
+    - id: c1
+      type: rpi
+    - id: r1
+      type: resistor
+      params:
+        ohms: 330
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - c1.GPIO17
+      - r1.b
+    - - r1.a
+      - d1.anode
+    - - d1.cathode
+      - c1.GND_9
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(18)
+
+    while True:
+        led.on()
+        sleep(0.5)
+        led.off()
+        sleep(0.5)
+  pi: true
+  palette:
+    allow: []
+goals:
+- id: blink
+  text: The LED blinks (8 changes)
+  when:
+    kind: pin_toggles
+    pin: 17
+    count: 8
+- id: lit
+  text: It lit up
+  when:
+    kind: ever_lit
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Compare the number in the code with the pin the resistor is wired to.
+  cost: 0
+- text: 'The code says LED(18) but the wire goes to GPIO17: change one of them.'
+  cost: 1
+solution:
+  circuit: *id001
+  code: |
+    from gpiozero import LED
+    from time import sleep
+
+    led = LED(17)
+
+    while True:
+        led.on()
+        sleep(0.5)
+        led.off()
+        sleep(0.5)
+  seconds: 6
+  stars: 2

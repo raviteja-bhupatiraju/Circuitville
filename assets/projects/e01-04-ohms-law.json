@@ -1,0 +1,174 @@
+{
+ "id": "e01-04-ohms-law",
+ "kit": "Basic Electronics",
+ "pi": false,
+ "number": "E1.4",
+ "chapter": "Voltage, Current and Resistance",
+ "chapter_no": 1,
+ "order": 4,
+ "level": 2,
+ "title": "Ohm's law",
+ "summary": "Turn a knob to change the resistance and watch the current and voltage follow V = I × R.",
+ "parts": [
+  "1× Battery 9 V",
+  "1× Ammeter",
+  "1× Resistor 1 kΩ",
+  "1× Potentiometer (10 kΩ)",
+  "1× Voltmeter"
+ ],
+ "wiring": [
+  "BT1 + (positive) → AM1 + (current in)",
+  "AM1 − (current out) → R1 A",
+  "R1 B → RV1 End A",
+  "RV1 Wiper → BT1 − (negative, 0 V)",
+  "RV1 End B → RV1 Wiper",
+  "VM1 + (red probe) → R1 A",
+  "VM1 − (black probe) → R1 B"
+ ],
+ "lesson": "# Ohm's law\n\n*Basic Electronics · Chapter 1: Voltage, Current and Resistance · Level 2/3*\n\n> Turn a knob to change the resistance and watch the current and voltage follow V = I × R.\n\n## You will learn\n- Ohm's law: V = I × R\n- How resistance controls current\n- A potentiometer used as a variable resistor\n\n## What you need\n- 1× Battery 9 V\n- 1× Ammeter\n- 1× Resistor 1 kΩ\n- 1× Potentiometer (10 kΩ)\n- 1× Voltmeter\n\n## How it works\nIn 1827 Georg Ohm found that for a resistor the voltage across it is proportional to the current through it:\n\n`V = I × R`   so   `I = V ÷ R`\n\nWith volts and **kΩ**, the current comes out in **mA**: 9 V ÷ 1 kΩ = 9 mA.\n\nHere the 1 kΩ resistor is in series with a **potentiometer** wired as a variable resistor (the knob adds 0 to 10 kΩ). Turn the knob and the total resistance goes from 1 kΩ to 11 kΩ, so the current falls from 9 mA to 0.8 mA. The voltmeter across the fixed resistor always reads **current × 1 kΩ**.\n\n## Wiring\n1. BT1 + (positive) → AM1 + (current in)\n2. AM1 − (current out) → R1 A\n3. R1 B → RV1 End A\n4. RV1 Wiper → BT1 − (negative, 0 V)\n5. RV1 End B → RV1 Wiper\n6. VM1 + (red probe) → R1 A\n7. VM1 − (black probe) → R1 B\n\n## Key ideas\n- V = I × R — voltage = current × resistance\n- More R — less current for the same voltage\n- Variable resistor — a potentiometer with the wiper joined to one end\n\n## Try this\n- Select the potentiometer and drag the **Knob** slider. Watch the ammeter and the voltmeter.\n- Check Ohm's law yourself: divide the voltmeter reading (V) by the ammeter reading (mA). You always get 1 kΩ.\n- Replace the 1 kΩ resistor with 470 Ω. Predict the maximum current, then check.\n- What knob position gives exactly 4.5 mA? (Hint: the total must be 2 kΩ.)\n\n## Common mistakes\n- Mixing units: 9 V ÷ 1000 Ω = 0.009 A = 9 mA. Use kΩ with mA, or Ω with A.\n- Expecting the current to change when the *voltage* meter moves: meters only report; they don't change the circuit.\n\n## Read more\n- `concepts/ohms-law` (Docs tab)\n- `components/potentiometer` (Docs tab)\n",
+ "stretch": [
+  "What knob position gives exactly 4.5 mA? (Hint: the total must be 2 kΩ.)",
+  "Select the potentiometer and drag the **Knob** slider. Watch the ammeter and the voltmeter.",
+  "Check Ohm's law yourself: divide the voltmeter reading (V) by the ammeter reading (mA). You always get 1 kΩ.",
+  "Replace the 1 kΩ resistor with 470 Ω. Predict the maximum current, then check."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "bat",
+    "type": "battery",
+    "params": {
+     "volts": 9
+    }
+   },
+   {
+    "id": "am",
+    "type": "ammeter",
+    "params": {}
+   },
+   {
+    "id": "r",
+    "type": "resistor",
+    "params": {
+     "ohms": 1000
+    }
+   },
+   {
+    "id": "pot",
+    "type": "potentiometer",
+    "params": {
+     "ohms": 10000
+    }
+   },
+   {
+    "id": "vm",
+    "type": "voltmeter",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "bat.plus",
+    "am.in"
+   ],
+   [
+    "am.out",
+    "r.a"
+   ],
+   [
+    "r.b",
+    "pot.a"
+   ],
+   [
+    "pot.w",
+    "bat.minus"
+   ],
+   [
+    "pot.b",
+    "pot.w"
+   ],
+   [
+    "vm.plus",
+    "r.a"
+   ],
+   [
+    "vm.minus",
+    "r.b"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "# The Basic Electronics lessons need no code: this is pure electronics.\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Battery 9 V, 1× Ammeter, 1× Resistor 1 kΩ, 1× Potentiometer (10 kΩ), 1× Voltmeter. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by name, e.g. “battery” or “resistor”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "battery": 1,
+     "ammeter": 1,
+     "resistor": 1,
+     "potentiometer": 1,
+     "voltmeter": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it. Current needs a complete loop: out of the battery's **+**, through the parts, and back to its **−**.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Knob down: maximum current",
+   "text": "Turn the **Knob** to the bottom (0 %). Resistance is lowest, so the current is highest: about **9 mA**.",
+   "check": {
+    "kind": "band",
+    "type": "ammeter",
+    "key": "ma",
+    "lo": 8.0,
+    "hi": 9.2
+   },
+   "hint": "Select the potentiometer and use the slider in the inspector."
+  },
+  {
+   "title": "Knob up: minimum current",
+   "text": "Turn the **Knob** to the top (100 %). Now the total resistance is about 11 kΩ and the current is under **1 mA**.",
+   "check": {
+    "kind": "band",
+    "type": "ammeter",
+    "key": "ma",
+    "lo": 0.7,
+    "hi": 1.0
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "pot",
+    "position",
+    0
+   ]
+  },
+  {
+   "at": 3.0,
+   "set": [
+    "pot",
+    "position",
+    100
+   ]
+  }
+ ],
+ "seconds": 5,
+ "concepts": [
+  "concepts/ohms-law",
+  "components/potentiometer"
+ ]
+}

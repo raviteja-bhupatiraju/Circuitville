@@ -1,0 +1,126 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w10-0-scanner
+world: bus-bazaar
+order: 1
+title: Who is on the bus?
+type: remix
+teaches:
+- i2c
+- code
+story: Chips can share two wires, if each has its own address.
+briefing: 'The circuit has three chips on the same two wires (SDA and SCL). Run the scanner and read the
+  Console: it lists every **address** that answered.'
+tutorial:
+- title: 'I²C: two wires, many chips'
+  text: '**I²C** lets many chips share just **two wires**: SDA (data) and SCL (clock). Each chip has its
+    own **address**, like a house number.'
+- title: Scanning
+  text: The program calls every possible address from 3 to 119. A chip that is there **answers**; the
+    others stay silent. The Console prints the addresses that answered.
+recap: On an I²C bus every chip has its own address, so many chips can share two wires.
+quiz:
+  q: What does an I²C address do?
+  options:
+  - It tells the Pi which chip to talk to
+  - It sets the chip's colour
+  - It is the chip's price
+  answer: 0
+  why: Each chip answers only to its own address.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: adc
+      type: pcf8591
+    - id: lcd
+      type: lcd1602_i2c
+    - id: rtc
+      type: ds3231
+    wires: &id001
+    - - c1.GPIO2
+      - adc.sda
+    - - c1.GPIO3
+      - adc.scl
+    - - c1.3V3_1
+      - adc.vcc
+    - - c1.GND_6
+      - adc.gnd
+    - - c1.GPIO2
+      - lcd.sda
+    - - c1.GPIO3
+      - lcd.scl
+    - - c1.5V_2
+      - lcd.vcc
+    - - c1.GND_6
+      - lcd.gnd
+    - - c1.GPIO2
+      - rtc.sda
+    - - c1.GPIO3
+      - rtc.scl
+    - - c1.3V3_1
+      - rtc.vcc
+    - - c1.GND_6
+      - rtc.gnd
+  pi: true
+  locked:
+  - c1
+  - adc
+  - lcd
+  - rtc
+  palette:
+    allow: []
+  code: |
+    import smbus2
+    bus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)
+    found = []
+    for address in range(0x03, 0x78):            # the 7-bit addresses I2C allows
+        try:
+            bus.read_byte(address)               # a device that exists answers (ACK)
+            found.append(address)
+        except OSError:                          # nobody home: Errno 121
+            pass
+
+    print(f"Found {len(found)} device(s):", ", ".join(hex(a) for a in found))
+goals:
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: console_contains
+      text: Found 3 device
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Press Run, then read the lines in the Console. Each number is a chip that answered.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: adc
+      type: pcf8591
+    - id: lcd
+      type: lcd1602_i2c
+    - id: rtc
+      type: ds3231
+    wires: *id001
+  script: []
+  seconds: 8
+  stars: 2
+  code: |
+    import smbus2
+    bus = smbus2.SMBus(1)        # I2C bus 1 = GPIO2 (SDA) and GPIO3 (SCL)
+    found = []
+    for address in range(0x03, 0x78):            # the 7-bit addresses I2C allows
+        try:
+            bus.read_byte(address)               # a device that exists answers (ACK)
+            found.append(address)
+        except OSError:                          # nobody home: Errno 121
+            pass
+
+    print(f"Found {len(found)} device(s):", ", ".join(hex(a) for a in found))

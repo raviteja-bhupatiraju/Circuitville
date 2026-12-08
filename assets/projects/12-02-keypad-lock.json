@@ -1,0 +1,352 @@
+{
+ "id": "12-02-keypad-lock",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Keypads, Dials, Pixels and Pictures",
+ "chapter_no": 12,
+ "order": 2,
+ "level": 3,
+ "title": "Keypad door lock",
+ "summary": "Type the secret code to open the lock. Green for right, red for wrong.",
+ "parts": [
+  "1× Keypad 4×4",
+  "1× Green LED",
+  "2× Resistor 330 Ω",
+  "1× Red LED"
+ ],
+ "wiring": [
+  "Pi pin 29 (GPIO5, BCM 5) → KP1 Row 1",
+  "Pi pin 31 (GPIO6, BCM 6) → KP1 Row 2",
+  "Pi pin 33 (GPIO13, BCM 13) → KP1 Row 3",
+  "Pi pin 35 (GPIO19, BCM 19) → KP1 Row 4",
+  "Pi pin 32 (GPIO12, BCM 12) → KP1 Col 1",
+  "Pi pin 36 (GPIO16, BCM 16) → KP1 Col 2",
+  "Pi pin 38 (GPIO20, BCM 20) → KP1 Col 3",
+  "Pi pin 40 (GPIO21, BCM 21) → KP1 Col 4",
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Keypad door lock\n\n*Circuitville Starter Kit · Chapter 12: Keypads, Dials, Pixels and Pictures · Level 3/3*\n\n> Type the secret code to open the lock. Green for right, red for wrong.\n\n## You will learn\n- Building a string one key at a time\n- Comparing input with a secret\n- Feedback with LEDs\n\n## What you need\n- 1× Keypad 4×4\n- 1× Green LED\n- 2× Resistor 330 Ω\n- 1× Red LED\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nEach new key is added to `typed`. When it is as long as the secret, compare the two and give feedback, then start again. Printing stars instead of the digits is what real keypads do so nobody can read the code over your shoulder.\n\n## Wiring\n1. Pi pin 29 (GPIO5, BCM 5) → KP1 Row 1\n2. Pi pin 31 (GPIO6, BCM 6) → KP1 Row 2\n3. Pi pin 33 (GPIO13, BCM 13) → KP1 Row 3\n4. Pi pin 35 (GPIO19, BCM 19) → KP1 Row 4\n5. Pi pin 32 (GPIO12, BCM 12) → KP1 Col 1\n6. Pi pin 36 (GPIO16, BCM 16) → KP1 Col 2\n7. Pi pin 38 (GPIO20, BCM 20) → KP1 Col 3\n8. Pi pin 40 (GPIO21, BCM 21) → KP1 Col 4\n9. Pi pin 11 (GPIO17, BCM 17) → R1 B\n10. R1 A → D1 + anode\n11. D1 − cathode → Pi pin 9 (GND)\n12. Pi pin 13 (GPIO27, BCM 27) → R2 B\n13. R2 A → D2 + anode\n14. D2 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import OutputDevice, DigitalInputDevice, LED\nfrom time import sleep\n\nrows = [OutputDevice(p) for p in (5, 6, 13, 19)]\ncols = [DigitalInputDevice(p, pull_up=False) for p in (12, 16, 20, 21)]\nKEYS = [\"123A\", \"456B\", \"789C\", \"*0#D\"]\n\ndef read_key():\n    for r, row in enumerate(rows):\n        row.on()                  # send current down this row...\n        sleep(0.02)               # (give the signal a moment to settle)\n        for c, col in enumerate(cols):\n            if col.value:         # ...and see which column it comes back on\n                row.off()\n                return KEYS[r][c]\n        row.off()\n    return None\n\n\ngreen, red = LED(17), LED(27)\nSECRET = \"1234\"\ntyped = \"\"\nlast = None\nprint(\"Enter the code\")\n\nwhile True:\n    key = read_key()\n    if key and key != last:\n        typed += key\n        print(\"*\" * len(typed))\n        if len(typed) == len(SECRET):\n            if typed == SECRET:\n                print(\"Unlocked!\")\n                green.on(); sleep(2); green.off()\n            else:\n                print(\"Wrong code\")\n                red.blink(0.1, 0.1, n=3, background=False)\n            typed = \"\"\n    last = key\n    sleep(0.05)\n```\n- `typed += key` — add the new key to the end of the text\n- `\"*\" * len(typed)` — one star per key typed\n\n## Try this\n- Lock out for 10 seconds after 3 wrong tries.\n- Let '#' clear what you typed.\n\n## Common mistakes\n- Comparing before all four keys are typed.\n\n## Read more\n- `concepts/keypad` (Docs tab)\n",
+ "stretch": [
+  "Lock out for 10 seconds after 3 wrong tries.",
+  "Let '#' clear what you typed."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "kp",
+    "type": "keypad_4x4",
+    "params": {}
+   },
+   {
+    "id": "green",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "green_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "red",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "red_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO5",
+    "kp.r1"
+   ],
+   [
+    "c1.GPIO6",
+    "kp.r2"
+   ],
+   [
+    "c1.GPIO13",
+    "kp.r3"
+   ],
+   [
+    "c1.GPIO19",
+    "kp.r4"
+   ],
+   [
+    "c1.GPIO12",
+    "kp.c1"
+   ],
+   [
+    "c1.GPIO16",
+    "kp.c2"
+   ],
+   [
+    "c1.GPIO20",
+    "kp.c3"
+   ],
+   [
+    "c1.GPIO21",
+    "kp.c4"
+   ],
+   [
+    "c1.GPIO17",
+    "green_r.b"
+   ],
+   [
+    "green_r.a",
+    "green.anode"
+   ],
+   [
+    "green.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "red_r.b"
+   ],
+   [
+    "red_r.a",
+    "red.anode"
+   ],
+   [
+    "red.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import OutputDevice, DigitalInputDevice, LED\nfrom time import sleep\n\nrows = [OutputDevice(p) for p in (5, 6, 13, 19)]\ncols = [DigitalInputDevice(p, pull_up=False) for p in (12, 16, 20, 21)]\nKEYS = [\"123A\", \"456B\", \"789C\", \"*0#D\"]\n\ndef read_key():\n    for r, row in enumerate(rows):\n        row.on()                  # send current down this row...\n        sleep(0.02)               # (give the signal a moment to settle)\n        for c, col in enumerate(cols):\n            if col.value:         # ...and see which column it comes back on\n                row.off()\n                return KEYS[r][c]\n        row.off()\n    return None\n\n\ngreen, red = LED(17), LED(27)\nSECRET = \"1234\"\ntyped = \"\"\nlast = None\nprint(\"Enter the code\")\n\nwhile True:\n    key = read_key()\n    if key and key != last:\n        typed += key\n        print(\"*\" * len(typed))\n        if len(typed) == len(SECRET):\n            if typed == SECRET:\n                print(\"Unlocked!\")\n                green.on(); sleep(2); green.off()\n            else:\n                print(\"Wrong code\")\n                red.blink(0.1, 0.1, n=3, background=False)\n            typed = \"\"\n    last = key\n    sleep(0.05)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Keypad 4×4, 1× Green LED, 2× Resistor 330 Ω, 1× Red LED. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "keypad_4x4": 1,
+     "led": 2,
+     "resistor": 2
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO5",
+      "type": "keypad_4x4"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO12",
+      "type": "keypad_4x4"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Unlocked!"
+     },
+     {
+      "kind": "console_contains",
+      "text": "Wrong code"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "led",
+      "flag": "lit"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 1.0,
+   "set": [
+    "kp",
+    "pressed",
+    8
+   ]
+  },
+  {
+   "at": 2.2,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  },
+  {
+   "at": 3.0,
+   "set": [
+    "kp",
+    "pressed",
+    0
+   ]
+  },
+  {
+   "at": 4.2,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  },
+  {
+   "at": 5.0,
+   "set": [
+    "kp",
+    "pressed",
+    0
+   ]
+  },
+  {
+   "at": 6.2,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  },
+  {
+   "at": 7.0,
+   "set": [
+    "kp",
+    "pressed",
+    0
+   ]
+  },
+  {
+   "at": 8.2,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  },
+  {
+   "at": 9.0,
+   "set": [
+    "kp",
+    "pressed",
+    0
+   ]
+  },
+  {
+   "at": 10.2,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  },
+  {
+   "at": 11.0,
+   "set": [
+    "kp",
+    "pressed",
+    1
+   ]
+  },
+  {
+   "at": 12.2,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  },
+  {
+   "at": 13.0,
+   "set": [
+    "kp",
+    "pressed",
+    2
+   ]
+  },
+  {
+   "at": 14.2,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  },
+  {
+   "at": 15.0,
+   "set": [
+    "kp",
+    "pressed",
+    4
+   ]
+  },
+  {
+   "at": 16.2,
+   "set": [
+    "kp",
+    "pressed",
+    -1
+   ]
+  }
+ ],
+ "seconds": 20,
+ "concepts": [
+  "concepts/keypad"
+ ]
+}

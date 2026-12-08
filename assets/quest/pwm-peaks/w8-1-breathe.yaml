@@ -1,0 +1,101 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w8-1-breathe
+world: pwm-peaks
+order: 1
+title: A breathing light
+type: remix
+teaches:
+- pwm
+- led
+- code
+story: Switch on and off so fast it looks like half-bright.
+briefing: Run the breathing LED. It should **fade up and down smoothly**.
+tutorial:
+- title: PWM
+  text: '**PWM** (pulse width modulation) switches a pin on and off very fast. The **duty cycle** is the
+    share of time it is on. 50% looks half as bright.'
+- title: In code
+  text: '`PWMLED` lets you set `led.value` anywhere from 0 to 1.'
+recap: PWM changes brightness by changing how long a pin stays on each cycle.
+quiz:
+  q: A PWM duty cycle of 25% means the pin is on…
+  options:
+  - A quarter of the time
+  - Three quarters of the time
+  - All the time
+  answer: 0
+  why: Duty cycle is the percentage of each cycle the pin is on.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    wires: &id003
+    - - c1.GPIO17
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+  pi: true
+  locked:
+  - c1
+  - led
+  - led_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import PWMLED
+    from signal import pause
+
+    led = PWMLED(17)
+    led.pulse(fade_in_time=1.5, fade_out_time=1.5)    # smooth up and down forever
+
+    pause()
+goals:
+- id: s1
+  text: The LED fades smoothly
+  when:
+    kind: all
+    checks:
+    - kind: pwm_seen
+      pin: 17
+    - kind: ever_lit
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Check that the code uses PWMLED, not LED.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    wires: *id003
+  script: []
+  seconds: 8
+  stars: 2
+  code: |
+    from gpiozero import PWMLED
+    from signal import pause
+
+    led = PWMLED(17)
+    led.pulse(fade_in_time=1.5, fade_out_time=1.5)    # smooth up and down forever
+
+    pause()

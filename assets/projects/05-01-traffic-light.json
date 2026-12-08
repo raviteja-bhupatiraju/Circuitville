@@ -1,0 +1,201 @@
+{
+ "id": "05-01-traffic-light",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Rows of Lights",
+ "chapter_no": 5,
+ "order": 1,
+ "level": 2,
+ "title": "Traffic light",
+ "summary": "Three LEDs run the red → green → yellow → red cycle.",
+ "parts": [
+  "1× Red LED",
+  "3× Resistor 330 Ω",
+  "1× Yellow LED",
+  "1× Green LED"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D2 + anode",
+  "D2 − cathode → Pi pin 9 (GND)",
+  "Pi pin 15 (GPIO22, BCM 22) → R3 B",
+  "R3 A → D3 + anode",
+  "D3 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Traffic light\n\n*Circuitville Starter Kit · Chapter 5: Rows of Lights · Level 2/3*\n\n> Three LEDs run the red → green → yellow → red cycle.\n\n## You will learn\n- Sequencing: one state after another\n- Planning with a timing table\n\n## What you need\n- 1× Red LED\n- 3× Resistor 330 Ω\n- 1× Yellow LED\n- 1× Green LED\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA traffic light is a **state machine**: it is always in exactly one state (red, green or amber) and moves to the next after a time. Writing the states and times in a table before coding makes the program almost write itself.\n\n| state | lights | seconds |\n|---|---|---|\n| stop | red | 3 |\n| go | green | 3 |\n| ready | amber | 1 |\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n4. Pi pin 13 (GPIO27, BCM 27) → R2 B\n5. R2 A → D2 + anode\n6. D2 − cathode → Pi pin 9 (GND)\n7. Pi pin 15 (GPIO22, BCM 22) → R3 B\n8. R3 A → D3 + anode\n9. D3 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import LED\nfrom time import sleep\n\nred, amber, green = LED(17), LED(27), LED(22)\n\nwhile True:\n    red.on()\n    sleep(3)            # stop\n    red.off()\n    green.on()\n    sleep(3)            # go\n    green.off()\n    amber.on()\n    sleep(1)            # get ready\n    amber.off()\n```\n- `red.on(); sleep(3); red.off()` — one state: switch on, wait, switch off\n\n## Try this\n- Add the UK sequence red+amber before green.\n- Use `LEDBoard` to control all three as one object.\n\n## Common mistakes\n- Forgetting to turn the previous LED off: two lights stay on.\n",
+ "stretch": [
+  "Add the UK sequence red+amber before green.",
+  "Use `LEDBoard` to control all three as one object."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "red",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "red_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "amber",
+    "type": "led",
+    "params": {
+     "color": "yellow"
+    }
+   },
+   {
+    "id": "amber_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   },
+   {
+    "id": "green",
+    "type": "led",
+    "params": {
+     "color": "green"
+    }
+   },
+   {
+    "id": "green_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "red_r.b"
+   ],
+   [
+    "red_r.a",
+    "red.anode"
+   ],
+   [
+    "red.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO27",
+    "amber_r.b"
+   ],
+   [
+    "amber_r.a",
+    "amber.anode"
+   ],
+   [
+    "amber.cathode",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO22",
+    "green_r.b"
+   ],
+   [
+    "green_r.a",
+    "green.anode"
+   ],
+   [
+    "green.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import LED\nfrom time import sleep\n\nred, amber, green = LED(17), LED(27), LED(22)\n\nwhile True:\n    red.on()\n    sleep(3)            # stop\n    red.off()\n    green.on()\n    sleep(3)            # go\n    green.off()\n    amber.on()\n    sleep(1)            # get ready\n    amber.off()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 3× Resistor 330 Ω, 1× Yellow LED, 1× Green LED. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 3,
+     "resistor": 3
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO22",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 2
+     },
+     {
+      "kind": "pin_toggles",
+      "pin": 22,
+      "count": 2
+     },
+     {
+      "kind": "pin_toggles",
+      "pin": 27,
+      "count": 2
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 16,
+ "concepts": []
+}

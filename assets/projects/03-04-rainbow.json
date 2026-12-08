@@ -1,0 +1,172 @@
+{
+ "id": "03-04-rainbow",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Brightness and Colour",
+ "chapter_no": 3,
+ "order": 4,
+ "level": 3,
+ "title": "Rainbow fade",
+ "summary": "Glide smoothly through every colour of the rainbow.",
+ "parts": [
+  "1× RGB LED",
+  "3× Resistor 220 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 R",
+  "Pi pin 13 (GPIO27, BCM 27) → R2 B",
+  "R2 A → D1 G",
+  "Pi pin 15 (GPIO22, BCM 22) → R3 B",
+  "R3 A → D1 B",
+  "D1 common → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Rainbow fade\n\n*Circuitville Starter Kit · Chapter 3: Brightness and Colour · Level 3/3*\n\n> Glide smoothly through every colour of the rainbow.\n\n## You will learn\n- The HSV colour wheel\n- Modulo (`%`) to wrap around\n- PWM on three channels at once\n\n## What you need\n- 1× RGB LED\n- 3× Resistor 220 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nMixing red, green and blue brightness independently needs PWM on all three pins. Colours are easier to pick on a wheel: *hue* is the angle (red → yellow → green → cyan → blue → magenta → red). `colorsys.hsv_to_rgb` converts a hue into the three brightness values.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 R\n3. Pi pin 13 (GPIO27, BCM 27) → R2 B\n4. R2 A → D1 G\n5. Pi pin 15 (GPIO22, BCM 22) → R3 B\n6. R3 A → D1 B\n7. D1 common → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nimport colorsys\nfrom gpiozero import RGBLED\nfrom time import sleep\n\nled = RGBLED(17, 27, 22, pwm=True)    # pwm=True: every channel can be dimmed\nhue = 0.0                              # position on the colour wheel, 0..1\n\nwhile True:\n    led.color = colorsys.hsv_to_rgb(hue, 1, 1)    # full saturation, full brightness\n    hue = (hue + 0.01) % 1.0                      # move round the wheel, wrap at 1\n    sleep(0.05)\n```\n- `colorsys.hsv_to_rgb(h, 1, 1)` — returns (red, green, blue) each 0..1\n- `(hue + 0.01) % 1.0` — adds a little and wraps from 1 back to 0\n\n## Try this\n- Make a slower or faster fade by changing `0.01` or `0.05`.\n- Hold the saturation at 0.5 for pastel colours.\n\n## Common mistakes\n- Using `pwm=False`: you will only see the 8 basic colours.\n\n## Read more\n- `concepts/pwm` (Docs tab)\n",
+ "stretch": [
+  "Make a slower or faster fade by changing `0.01` or `0.05`.",
+  "Hold the saturation at 0.5 for pastel colours."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "rgb",
+    "type": "rgb_led",
+    "params": {}
+   },
+   {
+    "id": "rr",
+    "type": "resistor",
+    "params": {
+     "ohms": 220
+    }
+   },
+   {
+    "id": "rg",
+    "type": "resistor",
+    "params": {
+     "ohms": 220
+    }
+   },
+   {
+    "id": "rb",
+    "type": "resistor",
+    "params": {
+     "ohms": 220
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "rr.b"
+   ],
+   [
+    "rr.a",
+    "rgb.r"
+   ],
+   [
+    "c1.GPIO27",
+    "rg.b"
+   ],
+   [
+    "rg.a",
+    "rgb.g"
+   ],
+   [
+    "c1.GPIO22",
+    "rb.b"
+   ],
+   [
+    "rb.a",
+    "rgb.b"
+   ],
+   [
+    "rgb.common",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import colorsys\nfrom gpiozero import RGBLED\nfrom time import sleep\n\nled = RGBLED(17, 27, 22, pwm=True)    # pwm=True: every channel can be dimmed\nhue = 0.0                              # position on the colour wheel, 0..1\n\nwhile True:\n    led.color = colorsys.hsv_to_rgb(hue, 1, 1)    # full saturation, full brightness\n    hue = (hue + 0.01) % 1.0                      # move round the wheel, wrap at 1\n    sleep(0.05)\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× RGB LED, 3× Resistor 220 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "rgb_led": 1,
+     "resistor": 3
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "rgb_led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO27",
+      "type": "rgb_led"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO22",
+      "type": "rgb_led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pwm_seen",
+      "pin": 17
+     },
+     {
+      "kind": "pwm_seen",
+      "pin": 27
+     },
+     {
+      "kind": "pwm_seen",
+      "pin": 22
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 8,
+ "concepts": [
+  "concepts/pwm"
+ ]
+}

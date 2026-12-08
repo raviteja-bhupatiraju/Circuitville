@@ -1,0 +1,170 @@
+{
+ "id": "06-01-motion-light",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sensors",
+ "chapter_no": 6,
+ "order": 1,
+ "level": 2,
+ "title": "Motion-activated light",
+ "summary": "A PIR sensor switches a lamp on when someone moves.",
+ "parts": [
+  "1× PIR motion sensor",
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 1 (3V3) → SN1 VCC",
+  "Pi pin 9 (GND) → SN1 GND",
+  "SN1 OUT → Pi pin 7 (GPIO4, BCM 4)",
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Motion-activated light\n\n*Circuitville Starter Kit · Chapter 6: Sensors · Level 2/3*\n\n> A PIR sensor switches a lamp on when someone moves.\n\n## You will learn\n- Digital sensor modules (VCC, GND, OUT)\n- Powering a module safely from 3V3\n- Events from a sensor\n\n## What you need\n- 1× PIR motion sensor\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA PIR (passive infra-red) sensor notices heat moving across its view. Its three pins are power (VCC), ground (GND) and OUT, which goes HIGH when it sees motion. Power it from **3V3**; the OUT signal then stays at a Pi-safe 3.3 V. (Many real modules want 5 V, and their OUT can then be 5 V too, which needs a voltage divider: project 10.10 shows how.) In Circuitville, click the sensor to wave a hand in front of it.\n\n## Wiring\n1. Pi pin 1 (3V3) → SN1 VCC\n2. Pi pin 9 (GND) → SN1 GND\n3. SN1 OUT → Pi pin 7 (GPIO4, BCM 4)\n4. Pi pin 11 (GPIO17, BCM 17) → R1 B\n5. R1 A → D1 + anode\n6. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import MotionSensor, LED\nfrom signal import pause\n\npir = MotionSensor(4)\nled = LED(17)\n\npir.when_motion = led.on\npir.when_no_motion = led.off\nprint(\"Waiting for motion...\")\npause()\n```\n- `MotionSensor(4)` — reads OUT on GPIO4\n- `when_motion` / `when_no_motion` — events for movement starting and stopping\n\n## Try this\n- Keep the light on for 5 s after the last motion.\n- Add a buzzer for an intruder alarm (see the capstones).\n\n## Common mistakes\n- Powering from 5V and wiring OUT straight to a GPIO: Circuitville warns about the over-voltage.\n\n## Read more\n- `concepts/digital-sensors` (Docs tab)\n",
+ "stretch": [
+  "Keep the light on for 5 s after the last motion.",
+  "Add a buzzer for an intruder alarm (see the capstones)."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "pir",
+    "type": "pir",
+    "params": {}
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.3V3_1",
+    "pir.vcc"
+   ],
+   [
+    "c1.GND_9",
+    "pir.gnd"
+   ],
+   [
+    "pir.out",
+    "c1.GPIO4"
+   ],
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import MotionSensor, LED\nfrom signal import pause\n\npir = MotionSensor(4)\nled = LED(17)\n\npir.when_motion = led.on\npir.when_no_motion = led.off\nprint(\"Waiting for motion...\")\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× PIR motion sensor, 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "pir": 1,
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO4",
+      "type": "pir"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "ever_lit"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "pir",
+      "flag": "motion"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 2.0,
+   "set": [
+    "pir",
+    "motion",
+    true
+   ]
+  },
+  {
+   "at": 4.5,
+   "set": [
+    "pir",
+    "motion",
+    false
+   ]
+  }
+ ],
+ "seconds": 8,
+ "concepts": [
+  "concepts/digital-sensors"
+ ]
+}

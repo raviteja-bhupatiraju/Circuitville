@@ -1,0 +1,124 @@
+{
+ "id": "01-04-blink-rpigpio",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "First Light",
+ "chapter_no": 1,
+ "order": 4,
+ "level": 1,
+ "title": "Blink using RPi.GPIO",
+ "summary": "The same blink, written with the older RPi.GPIO library many tutorials use.",
+ "parts": [
+  "1× Red LED",
+  "1× Resistor 330 Ω"
+ ],
+ "wiring": [
+  "Pi pin 11 (GPIO17, BCM 17) → R1 B",
+  "R1 A → D1 + anode",
+  "D1 − cathode → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Blink using RPi.GPIO\n\n*Circuitville Starter Kit · Chapter 1: First Light · Level 1/3*\n\n> The same blink, written with the older RPi.GPIO library many tutorials use.\n\n## You will learn\n- Reading code that uses `RPi.GPIO`\n- `setmode`, `setup`, `output`, `cleanup`\n- `try / finally` for tidy shutdown\n\n## What you need\n- 1× Red LED\n- 1× Resistor 330 Ω\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nBefore gpiozero, almost every Raspberry Pi tutorial used `RPi.GPIO`. It is lower level: you choose the numbering (`BCM` or `BOARD`), declare each pin as input or output, then read/write it. Circuitville ships a compatible version of `RPi.GPIO`, so this code runs unchanged on a real Pi.\n\n## Wiring\n1. Pi pin 11 (GPIO17, BCM 17) → R1 B\n2. R1 A → D1 + anode\n3. D1 − cathode → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nimport RPi.GPIO as GPIO\nimport time\n\nLED_PIN = 17\n\nGPIO.setmode(GPIO.BCM)          # use BCM (GPIO) numbers\nGPIO.setup(LED_PIN, GPIO.OUT)   # the pin is an output\n\ntry:\n    while True:\n        GPIO.output(LED_PIN, GPIO.HIGH)\n        time.sleep(1)\n        GPIO.output(LED_PIN, GPIO.LOW)\n        time.sleep(1)\nfinally:\n    GPIO.cleanup()              # always release the pins\n```\n- `GPIO.setmode(GPIO.BCM)` — pin numbers mean the GPIO numbers; `GPIO.BOARD` would mean physical pin numbers\n- `GPIO.setup(pin, GPIO.OUT)` — declare an output\n- `GPIO.cleanup()` — returns pins to inputs so nothing stays driven after the program ends\n\n## Try this\n- Switch to `GPIO.BOARD` and use pin 11 — same LED, different numbering.\n- Rewrite SOS using RPi.GPIO.\n\n## Common mistakes\n- Forgetting `GPIO.setup` — you get 'channel has not been set up as an OUTPUT'.\n- Mixing BCM and BOARD numbers.\n",
+ "stretch": [
+  "Switch to `GPIO.BOARD` and use pin 11 — same LED, different numbering.",
+  "Rewrite SOS using RPi.GPIO."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "led",
+    "type": "led",
+    "params": {
+     "color": "red"
+    }
+   },
+   {
+    "id": "led_r",
+    "type": "resistor",
+    "params": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO17",
+    "led_r.b"
+   ],
+   [
+    "led_r.a",
+    "led.anode"
+   ],
+   [
+    "led.cathode",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import RPi.GPIO as GPIO\nimport time\n\nLED_PIN = 17\n\nGPIO.setmode(GPIO.BCM)          # use BCM (GPIO) numbers\nGPIO.setup(LED_PIN, GPIO.OUT)   # the pin is an output\n\ntry:\n    while True:\n        GPIO.output(LED_PIN, GPIO.HIGH)\n        time.sleep(1)\n        GPIO.output(LED_PIN, GPIO.LOW)\n        time.sleep(1)\nfinally:\n    GPIO.cleanup()              # always release the pins\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Red LED, 1× Resistor 330 Ω. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "led": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "led"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "pin_toggles",
+      "pin": 17,
+      "count": 4
+     },
+     {
+      "kind": "ever_lit"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [],
+ "seconds": 8,
+ "concepts": []
+}

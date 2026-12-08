@@ -1,0 +1,205 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w4-2-flash
+world: time-tower
+order: 2
+title: A flash from stored charge
+type: build
+teaches:
+- capacitor
+- energy
+story: Charge it with one button, flash it with the other.
+briefing: Wire it up. **Hold the first button** to charge the capacitor, then **press the second button**
+  to let it flash the LED.
+tutorial:
+- title: Energy on demand
+  text: After the battery is disconnected, a charged capacitor can still push current for a moment. That
+    is how a camera flash works.
+- title: Try it
+  text: First button charges the capacitor (watch the voltmeter). Then press the second button and the
+    LED flashes.
+recap: A charged capacitor can power a short flash on its own.
+quiz:
+  q: What powers the LED during the flash?
+  options:
+  - The charge stored in the capacitor
+  - The battery directly
+  - The resistor
+  answer: 0
+  why: The first button disconnects the battery, so the energy comes from the capacitor.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: b1
+      type: button
+    - id: rc
+      type: resistor
+      params: &id002
+        ohms: 100
+    - id: c
+      type: capacitor
+      params: &id003
+        uf: 1000
+    - id: vm
+      type: voltmeter
+    - id: b2
+      type: button
+    - id: r
+      type: resistor
+      params: &id004
+        ohms: 470
+    - id: led
+      type: led
+      params: &id005
+        color: red
+    wires: []
+  pi: false
+  locked:
+  - bat
+  - b1
+  - rc
+  - c
+  - vm
+  - b2
+  - r
+  - led
+  palette:
+    allow: []
+goals:
+- id: w1
+  text: Wire BT1 (+ (positive)) to SW1 (Pin A)
+  when:
+    kind: connected
+    a: bat.plus
+    b: b1.a
+- id: w2
+  text: Wire SW1 (Pin B) to R1 (A)
+  when:
+    kind: connected
+    a: b1.b
+    b: rc.a
+- id: w3
+  text: Wire R1 (B) to C1 (+ (long leg))
+  when:
+    kind: connected
+    a: rc.b
+    b: c.a
+- id: w4
+  text: Wire C1 (− (short leg)) to BT1 (− (negative, 0 V))
+  when:
+    kind: connected
+    a: c.b
+    b: bat.minus
+- id: w5
+  text: Wire VM1 (+ (red probe)) to C1 (+ (long leg))
+  when:
+    kind: connected
+    a: vm.plus
+    b: c.a
+- id: w6
+  text: Wire VM1 (− (black probe)) to C1 (− (short leg))
+  when:
+    kind: connected
+    a: vm.minus
+    b: c.b
+- id: w7
+  text: Wire C1 (+ (long leg)) to SW2 (Pin A)
+  when:
+    kind: connected
+    a: c.a
+    b: b2.a
+- id: w8
+  text: Wire SW2 (Pin B) to R2 (A)
+  when:
+    kind: connected
+    a: b2.b
+    b: r.a
+- id: w9
+  text: Wire R2 (B) to D1 (+ anode)
+  when:
+    kind: connected
+    a: r.b
+    b: led.anode
+- id: w10
+  text: Wire D1 (− cathode) to C1 (− (short leg))
+  when:
+    kind: connected
+    a: led.cathode
+    b: c.b
+- id: s1
+  text: Charge the capacitor
+  when:
+    kind: reached
+    type: voltmeter
+    key: volts
+    high: 8.0
+- id: s2
+  text: Flash the LED
+  when:
+    kind: ever_lit
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Press and hold button 1 for 2 seconds. Then let go and press button 2.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: b1
+      type: button
+    - id: rc
+      type: resistor
+      params: *id002
+    - id: c
+      type: capacitor
+      params: *id003
+    - id: vm
+      type: voltmeter
+    - id: b2
+      type: button
+    - id: r
+      type: resistor
+      params: *id004
+    - id: led
+      type: led
+      params: *id005
+    wires:
+    - - bat.plus
+      - b1.a
+    - - b1.b
+      - rc.a
+    - - rc.b
+      - c.a
+    - - c.b
+      - bat.minus
+    - - vm.plus
+      - c.a
+    - - vm.minus
+      - c.b
+    - - c.a
+      - b2.a
+    - - b2.b
+      - r.a
+    - - r.b
+      - led.anode
+    - - led.cathode
+      - c.b
+  script:
+  - at: 0.5
+    press: b1
+  - at: 1.5
+    release: b1
+  - at: 2.5
+    press: b2
+  - at: 7.0
+    release: b2
+  seconds: 9
+  stars: 2

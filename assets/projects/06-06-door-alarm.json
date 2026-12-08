@@ -1,0 +1,149 @@
+{
+ "id": "06-06-door-alarm",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Sensors",
+ "chapter_no": 6,
+ "order": 6,
+ "level": 3,
+ "title": "Door alarm with a reed switch",
+ "summary": "A magnet on the door keeps the alarm quiet; opening the door sets it off.",
+ "parts": [
+  "1× Reed switch + magnet",
+  "1× Active buzzer"
+ ],
+ "wiring": [
+  "Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B",
+  "SW1 Pin A → Pi pin 9 (GND)",
+  "Pi pin 11 (GPIO17, BCM 17) → BZ1 +",
+  "BZ1 − → Pi pin 9 (GND)"
+ ],
+ "lesson": "# Door alarm with a reed switch\n\n*Circuitville Starter Kit · Chapter 6: Sensors · Level 3/3*\n\n> A magnet on the door keeps the alarm quiet; opening the door sets it off.\n\n## You will learn\n- Normally-closed thinking\n- Fail-safe design\n\n## What you need\n- 1× Reed switch + magnet\n- 1× Active buzzer\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nA magnet on the door holds the reed switch **closed** while the door is shut. When the door opens, the magnet leaves and the switch **opens** — that is the event we alarm on. Designing it this way means a cut wire (which also opens the circuit) triggers the alarm too: that is called *fail-safe*. In Circuitville, click the reed switch to bring the magnet near or take it away.\n\n## Wiring\n1. Pi pin 3 (GPIO2, BCM 2) → SW1 Pin B\n2. SW1 Pin A → Pi pin 9 (GND)\n3. Pi pin 11 (GPIO17, BCM 17) → BZ1 +\n4. BZ1 − → Pi pin 9 (GND)\n\n## The code, line by line\n```python\nfrom gpiozero import Button, Buzzer\nfrom signal import pause\n\ndoor = Button(2)             # reed switch: closed while the magnet is near\nbuzzer = Buzzer(17)\n\ndoor.when_released = buzzer.on      # magnet moved away -> door opened\ndoor.when_pressed = buzzer.off      # magnet back -> door closed\nprint(\"Door alarm armed\")\npause()\n```\n- `door.when_released` — fires when the switch opens\n\n## Try this\n- Add an 'arm' key switch.\n- Count how many times the door opened.\n\n## Common mistakes\n- Alarm sounding at start: the magnet must be near before the program starts.\n",
+ "stretch": [
+  "Add an 'arm' key switch.",
+  "Count how many times the door opened."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "reed",
+    "type": "reed_switch",
+    "params": {}
+   },
+   {
+    "id": "bz",
+    "type": "buzzer_active",
+    "params": {}
+   }
+  ],
+  "wires": [
+   [
+    "c1.GPIO2",
+    "reed.b"
+   ],
+   [
+    "reed.a",
+    "c1.GND_9"
+   ],
+   [
+    "c1.GPIO17",
+    "bz.plus"
+   ],
+   [
+    "bz.minus",
+    "c1.GND_9"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "from gpiozero import Button, Buzzer\nfrom signal import pause\n\ndoor = Button(2)             # reed switch: closed while the magnet is near\nbuzzer = Buzzer(17)\n\ndoor.when_released = buzzer.on      # magnet moved away -> door opened\ndoor.when_pressed = buzzer.off      # magnet back -> door closed\nprint(\"Door alarm armed\")\npause()\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× Reed switch + magnet, 1× Active buzzer. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "reed_switch": 1,
+     "buzzer_active": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO2",
+      "type": "reed_switch"
+     },
+     {
+      "kind": "wired",
+      "port": "GPIO17",
+      "type": "buzzer_active"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "comp_flag",
+      "type": "buzzer_active",
+      "flag": "sounding"
+     },
+     {
+      "kind": "comp_flag",
+      "type": "reed_switch",
+      "flag": "magnet"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 0.3,
+   "set": [
+    "reed",
+    "magnet",
+    true
+   ]
+  },
+  {
+   "at": 2.0,
+   "set": [
+    "reed",
+    "magnet",
+    false
+   ]
+  }
+ ],
+ "seconds": 5,
+ "concepts": []
+}

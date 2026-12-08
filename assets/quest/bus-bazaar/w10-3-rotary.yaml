@@ -1,0 +1,153 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w10-3-rotary
+world: bus-bazaar
+order: 4
+title: 'BOSS: A knob that counts'
+type: boss
+teaches:
+- encoder
+- events
+story: Rotary encoders tell you which way you turned.
+briefing: Wire the encoder. **Run**, then use the encoder buttons in the Inspector to turn it right three
+  times, then push.
+tutorial:
+- title: Which way?
+  text: A rotary encoder has two switches inside. Turn right and switch A closes first. Turn left and
+    B closes first. The **order** tells the Pi which way you turned.
+- title: Clicks
+  text: Each click moves the count by one.
+recap: An encoder's two signals, in order, tell direction as well as speed.
+quiz:
+  q: An encoder can tell direction because…
+  options:
+  - Its two signals change in a set order
+  - It has a compass inside
+  - It listens to sound
+  answer: 0
+  why: Which signal changes first reveals the direction of turn.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: enc
+      type: rotary_encoder
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - enc
+  palette:
+    allow: []
+  code: |
+    from gpiozero import RotaryEncoder, Button
+    from signal import pause
+
+    encoder = RotaryEncoder(17, 27, max_steps=100)     # CLK and DT
+    push = Button(22)
+
+    def show():
+        print("Count", encoder.steps)
+
+    encoder.when_rotated = show
+    push.when_pressed = lambda: (setattr(encoder, "steps", 0), print("Reset"))
+    print("Turn the knob")
+    pause()
+goals:
+- id: w1
+  text: Wire a 3V3 pin to ENC1 (+ (3V3))
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: enc.vcc
+- id: w2
+  text: Wire a GND pin to ENC1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_9
+    b: enc.gnd
+- id: w3
+  text: Wire GPIO17 to ENC1 (CLK (A))
+  when:
+    kind: connected
+    a: c1.GPIO17
+    b: enc.clk
+- id: w4
+  text: Wire GPIO27 to ENC1 (DT (B))
+  when:
+    kind: connected
+    a: c1.GPIO27
+    b: enc.dt
+- id: w5
+  text: Wire GPIO22 to ENC1 (SW (button))
+  when:
+    kind: connected
+    a: c1.GPIO22
+    b: enc.sw
+- id: s1
+  text: The count changes as you turn the encoder
+  when:
+    kind: all
+    checks:
+    - kind: console_contains
+      text: Count 3
+    - kind: console_contains
+      text: Reset
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: Select the encoder, then use the ↻ Right button three times and then ● Push.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: enc
+      type: rotary_encoder
+    wires:
+    - - c1.3V3_1
+      - enc.vcc
+    - - c1.GND_9
+      - enc.gnd
+    - - c1.GPIO17
+      - enc.clk
+    - - c1.GPIO27
+      - enc.dt
+    - - c1.GPIO22
+      - enc.sw
+  script:
+  - at: 1.0
+    action:
+    - enc
+    - cw
+  - at: 1.6
+    action:
+    - enc
+    - cw
+  - at: 2.2
+    action:
+    - enc
+    - cw
+  - at: 3.2
+    action:
+    - enc
+    - click
+  seconds: 6
+  stars: 2
+  code: |
+    from gpiozero import RotaryEncoder, Button
+    from signal import pause
+
+    encoder = RotaryEncoder(17, 27, max_steps=100)     # CLK and DT
+    push = Button(22)
+
+    def show():
+        print("Count", encoder.steps)
+
+    encoder.when_rotated = show
+    push.when_pressed = lambda: (setattr(encoder, "steps", 0), print("Reset"))
+    print("Turn the knob")
+    pause()

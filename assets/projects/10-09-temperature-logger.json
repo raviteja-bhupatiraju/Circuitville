@@ -1,0 +1,143 @@
+{
+ "id": "10-09-temperature-logger",
+ "kit": "Circuitville Starter Kit",
+ "chapter": "Analog and Buses",
+ "chapter_no": 10,
+ "order": 9,
+ "level": 3,
+ "title": "Temperature logger (DS18B20)",
+ "summary": "Read a 1-Wire thermometer and save the readings to a CSV file.",
+ "parts": [
+  "1× DS18B20 temperature sensor",
+  "1× Resistor 4.7 kΩ"
+ ],
+ "wiring": [
+  "Pi pin 6 (GND) → T1 GND",
+  "Pi pin 1 (3V3) → T1 VCC",
+  "Pi pin 7 (GPIO4, BCM 4) → T1 DATA",
+  "Pi pin 17 (3V3) → R1 A",
+  "R1 B → T1 DATA"
+ ],
+ "lesson": "# Temperature logger (DS18B20)\n\n*Circuitville Starter Kit · Chapter 10: Analog and Buses · Level 3/3*\n\n> Read a 1-Wire thermometer and save the readings to a CSV file.\n\n## You will learn\n- The 1-Wire bus and pull-up resistors\n- Writing a CSV file\n- `with open(...)`\n\n## What you need\n- 1× DS18B20 temperature sensor\n- 1× Resistor 4.7 kΩ\n- A Raspberry Pi (virtual, in Circuitville)\n\n## How it works\nThe DS18B20 is a digital thermometer: it does the measuring itself and sends the answer as a number, so no ADC is needed. It uses a **1-Wire** bus on GPIO4 and needs a **4.7 kΩ pull-up** from DATA to 3.3 V (take it out and Circuitville says *no sensor found*). Each chip has a unique ID. The program appends one row per second to `log.csv`, which you can open in a spreadsheet. Move the **Temperature** slider while it runs.\n\n## Wiring\n1. Pi pin 6 (GND) → T1 GND\n2. Pi pin 1 (3V3) → T1 VCC\n3. Pi pin 7 (GPIO4, BCM 4) → T1 DATA\n4. Pi pin 17 (3V3) → R1 A\n5. R1 B → T1 DATA\n\n## The code, line by line\n```python\nimport csv, time\nfrom w1thermsensor import W1ThermSensor\n\nsensor = W1ThermSensor()                      # finds the DS18B20 on the 1-Wire bus (GPIO4)\nprint(\"Sensor\", sensor.id)\n\nwith open(\"log.csv\", \"a\", newline=\"\") as f:\n    writer = csv.writer(f)\n    for sample in range(5):\n        celsius = sensor.get_temperature()\n        writer.writerow([sample, round(celsius, 2)])\n        f.flush()\n        print(f\"Logged {celsius:.1f} C\")\n        time.sleep(1)\nprint(\"Saved log.csv\")\n```\n- `W1ThermSensor()` — find the first sensor\n- `csv.writer` — writes comma-separated rows\n- `f.flush()` — write to disk now\n\n## Try this\n- Log a timestamp as well.\n- Plot the CSV in a spreadsheet.\n\n## Common mistakes\n- No pull-up resistor, or DATA on the wrong pin.\n\n## Read more\n- `concepts/floating-input` (Docs tab)\n",
+ "stretch": [
+  "Log a timestamp as well.",
+  "Plot the CSV in a spreadsheet."
+ ],
+ "circuit": {
+  "components": [
+   {
+    "id": "c1",
+    "type": "rpi",
+    "name": "PI1"
+   },
+   {
+    "id": "t",
+    "type": "ds18b20",
+    "params": {}
+   },
+   {
+    "id": "pu",
+    "type": "resistor",
+    "params": {
+     "ohms": 4700
+    }
+   }
+  ],
+  "wires": [
+   [
+    "c1.GND_6",
+    "t.gnd"
+   ],
+   [
+    "c1.3V3_1",
+    "t.vcc"
+   ],
+   [
+    "c1.GPIO4",
+    "t.data"
+   ],
+   [
+    "c1.3V3_17",
+    "pu.a"
+   ],
+   [
+    "pu.b",
+    "t.data"
+   ]
+  ]
+ },
+ "files": {
+  "main.py": "import csv, time\nfrom w1thermsensor import W1ThermSensor\n\nsensor = W1ThermSensor()                      # finds the DS18B20 on the 1-Wire bus (GPIO4)\nprint(\"Sensor\", sensor.id)\n\nwith open(\"log.csv\", \"a\", newline=\"\") as f:\n    writer = csv.writer(f)\n    for sample in range(5):\n        celsius = sensor.get_temperature()\n        writer.writerow([sample, round(celsius, 2)])\n        f.flush()\n        print(f\"Logged {celsius:.1f} C\")\n        time.sleep(1)\nprint(\"Saved log.csv\")\n"
+ },
+ "steps": [
+  {
+   "title": "Gather the parts",
+   "text": "From the **Parts** list drag onto the canvas: 1× DS18B20 temperature sensor, 1× Resistor 4.7 kΩ. (Or choose *Show finished circuit* above.)",
+   "hint": "Search the palette by what you want to do, e.g. “light” or “press”.",
+   "check": {
+    "kind": "has_components",
+    "types": {
+     "ds18b20": 1,
+     "resistor": 1
+    }
+   }
+  },
+  {
+   "title": "Wire it up",
+   "text": "Connect the parts as in the **Wiring** tab. Drag from one dot to another; right-click a wire to delete it.",
+   "hint": "Watch the Problems panel while you wire.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "wired",
+      "port": "GPIO4",
+      "type": "ds18b20"
+     },
+     {
+      "kind": "no_errors"
+     }
+    ]
+   }
+  },
+  {
+   "title": "No problems",
+   "text": "The Problems panel should show no errors. Read any warnings: they teach you something.",
+   "check": {
+    "kind": "no_errors"
+   }
+  },
+  {
+   "title": "Run it",
+   "text": "Press **Run** and watch the circuit react. Interact by clicking parts on the canvas (buttons, switches, sensors).",
+   "hint": "Use the speed control if you're impatient.",
+   "check": {
+    "kind": "all",
+    "checks": [
+     {
+      "kind": "console_contains",
+      "text": "Logged 2"
+     },
+     {
+      "kind": "console_contains",
+      "text": "Saved log.csv"
+     }
+    ]
+   }
+  }
+ ],
+ "script": [
+  {
+   "at": 2.0,
+   "set": [
+    "t",
+    "temperature",
+    28.0
+   ]
+  }
+ ],
+ "seconds": 10,
+ "concepts": [
+  "concepts/floating-input"
+ ]
+}

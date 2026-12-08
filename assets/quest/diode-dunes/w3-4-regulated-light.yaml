@@ -1,0 +1,146 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w3-4-regulated-light
+world: diode-dunes
+order: 4
+title: 'BOSS: A light that ignores the battery'
+type: boss
+teaches:
+- zener
+- led
+- resistor
+story: Power a LED from the steady 5.1 V instead of the sagging battery.
+briefing: Add an **LED with its own resistor** across the Zener. Keep the voltmeter reading about 5.1
+  V, and make the LED glow.
+tutorial:
+- title: Combine your skills
+  text: 'You know three things now: a Zener holds a voltage, an LED needs a resistor, and parts in **parallel**
+    each get the same voltage.'
+- title: Plan
+  text: The LED branch (resistor + LED) goes **across the Zener**, the same two points the voltmeter touches.
+recap: Parts connected across a Zener share its steady voltage.
+quiz:
+  q: Two branches are connected across the same two points. They are in…
+  options:
+  - Parallel
+  - Series
+  answer: 0
+  why: Branches that share the same two end points are in parallel, so each gets the same voltage.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: &id001
+        volts: 9
+    - id: r1
+      type: resistor
+      params: &id002
+        ohms: 470
+    - id: z
+      type: zener_diode
+      params: &id003
+        vz: 5.1
+        watts: 0.5
+    - id: vm
+      type: voltmeter
+    wires:
+    - &id004
+      - bat.plus
+      - r1.a
+    - &id005
+      - r1.b
+      - z.cathode
+    - &id006
+      - z.anode
+      - bat.minus
+    - &id007
+      - vm.plus
+      - z.cathode
+    - &id008
+      - vm.minus
+      - bat.minus
+  pi: false
+  locked:
+  - bat
+  - r1
+  - z
+  - vm
+  palette:
+    allow:
+    - resistor
+    - led
+goals:
+- id: led
+  text: An LED and an extra resistor
+  when:
+    kind: has_components
+    types:
+      led: 1
+      resistor: 2
+- id: band
+  text: Still about 5.1 V
+  when:
+    kind: band
+    type: voltmeter
+    key: volts
+    lo: 4.8
+    hi: 5.4
+- id: lit
+  text: The LED glows
+  when:
+    kind: lit_now
+    count: 1
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+- text: LED between 5 and 15 mA
+  when:
+    kind: band
+    type: led
+    key: current_ma
+    lo: 5
+    hi: 15
+hints:
+- text: New resistor from the Zener's cathode to the LED anode. LED cathode to battery −.
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params: *id001
+    - id: r1
+      type: resistor
+      params: *id002
+    - id: z
+      type: zener_diode
+      params: *id003
+    - id: vm
+      type: voltmeter
+    - id: r2
+      type: resistor
+      params:
+        ohms: 330
+    - id: d1
+      type: led
+      params:
+        color: green
+    wires:
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - - z.cathode
+      - r2.a
+    - - r2.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  seconds: 2
+  stars: 3

@@ -1,0 +1,101 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: m2-gentle-glow
+world: maker-missions
+order: 2
+title: A gentle glow
+type: build
+teaches:
+- ohms-law
+- led
+story: A dim LED is a happy, long-lived LED.
+briefing: 'Light **one LED** so that **2 to 8 mA** flows through it. Pick the resistor yourself. (Remember:
+  current = (9 V − 2 V) ÷ resistance.)'
+tutorial:
+- title: Choose the current
+  text: The LED keeps about 2 V for itself. The resistor gets the rest of the 9 V. Bigger resistor = smaller
+    current.
+- title: Do the sum
+  text: 'For 5 mA: 7 V ÷ 0.005 A = 1400 Ω. Close enough to try 1000 Ω or 1500 Ω. The LED current shows
+    in the Inspector.'
+recap: 'You choose the LED''s current with the resistor: I = (supply − LED voltage) ÷ R.'
+quiz:
+  q: To make an LED dimmer you should use…
+  options:
+  - A bigger resistor
+  - A smaller resistor
+  - No resistor
+  answer: 0
+  why: A bigger resistor lets less current through.
+start:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    wires: []
+  pi: false
+  locked:
+  - bat
+  palette:
+    allow:
+    - resistor
+    - led
+goals:
+- id: lit
+  text: The LED glows
+  when:
+    kind: lit_now
+    count: 1
+- id: band
+  text: LED current between 2 and 8 mA
+  when:
+    kind: band
+    type: led
+    key: current_ma
+    lo: 2
+    hi: 8
+- id: safe
+  text: No errors
+  when:
+    kind: no_errors
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+- text: Exactly 5 mA ± 1
+  when:
+    kind: band
+    type: led
+    key: current_ma
+    lo: 4
+    hi: 6
+hints:
+- text: Try a 1 kΩ (1000 Ω) resistor and look at the LED's mA in the Inspector.
+  cost: 0
+- text: For about 5 mA you need roughly 1400 Ω.
+  cost: 1
+solution:
+  circuit:
+    components:
+    - id: bat
+      type: battery
+      params:
+        volts: 9
+    - id: r1
+      type: resistor
+      params:
+        ohms: 1500
+    - id: d1
+      type: led
+      params:
+        color: red
+    wires:
+    - - bat.plus
+      - r1.a
+    - - r1.b
+      - d1.anode
+    - - d1.cathode
+      - bat.minus
+  seconds: 2
+  stars: 3

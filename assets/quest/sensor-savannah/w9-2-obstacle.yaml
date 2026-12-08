@@ -1,0 +1,165 @@
+# Circuitville Quest level. Format: docs/QUEST_FORMAT.md
+id: w9-2-obstacle
+world: sensor-savannah
+order: 2
+title: Something is in the way
+type: build
+teaches:
+- sensor
+- active-low
+story: Infrared sensors spot obstacles.
+briefing: Wire the obstacle sensor and LED. **Run**, then click the sensor to put an obstacle in front.
+tutorial:
+- title: Active low
+  text: This sensor pulls its output **LOW** when something is in front. Some sensors work upside down
+    like this. The code accounts for it.
+recap: 'Some sensors are active-low: the signal goes LOW when they detect something.'
+quiz:
+  q: An active-low sensor outputs LOW when it…
+  options:
+  - Detects something
+  - Detects nothing
+  answer: 0
+  why: Active-low means the active (detecting) state is LOW.
+start:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: ir
+      type: ir_obstacle
+    - id: led
+      type: led
+      params: &id001
+        color: red
+    - id: led_r
+      type: resistor
+      params: &id002
+        ohms: 330
+    wires: []
+  pi: true
+  locked:
+  - c1
+  - ir
+  - led
+  - led_r
+  palette:
+    allow: []
+  code: |
+    from gpiozero import DigitalInputDevice, LED
+    from time import sleep
+
+    sensor = DigitalInputDevice(17)       # reads the module's OUT pin
+    warning = LED(27)
+
+    while True:
+        if sensor.value == 0:             # this module pulls OUT LOW when it sees something
+            warning.on()
+        else:
+            warning.off()
+        sleep(0.1)
+goals:
+- id: w1
+  text: Wire a 3V3 pin to SN1 (VCC)
+  when:
+    kind: connected
+    a: c1.3V3_1
+    b: ir.vcc
+- id: w2
+  text: Wire a GND pin to SN1 (GND)
+  when:
+    kind: connected
+    a: c1.GND_9
+    b: ir.gnd
+- id: w3
+  text: Wire SN1 (OUT) to GPIO17
+  when:
+    kind: connected
+    a: ir.out
+    b: c1.GPIO17
+- id: w4
+  text: Wire GPIO27 to R1 (B)
+  when:
+    kind: connected
+    a: c1.GPIO27
+    b: led_r.b
+- id: w5
+  text: Wire R1 (A) to D1 (+ anode)
+  when:
+    kind: connected
+    a: led_r.a
+    b: led.anode
+- id: w6
+  text: Wire D1 (− cathode) to a GND pin
+  when:
+    kind: connected
+    a: led.cathode
+    b: c1.GND_9
+- id: s1
+  text: Run it
+  when:
+    kind: all
+    checks:
+    - kind: ever_lit
+    - kind: comp_flag
+      type: ir_obstacle
+      flag: obstacle
+stars:
+- text: No warnings
+  when:
+    kind: no_warnings
+hints:
+- text: 'Same three connections as the PIR: power, ground and OUT to a GPIO pin.'
+  cost: 0
+solution:
+  circuit:
+    components:
+    - id: c1
+      type: rpi
+    - id: ir
+      type: ir_obstacle
+    - id: led
+      type: led
+      params: *id001
+    - id: led_r
+      type: resistor
+      params: *id002
+    wires:
+    - - c1.3V3_1
+      - ir.vcc
+    - - c1.GND_9
+      - ir.gnd
+    - - ir.out
+      - c1.GPIO17
+    - - c1.GPIO27
+      - led_r.b
+    - - led_r.a
+      - led.anode
+    - - led.cathode
+      - c1.GND_9
+  script:
+  - at: 2.0
+    set:
+    - ir
+    - obstacle
+    - true
+  - at: 4.0
+    set:
+    - ir
+    - obstacle
+    - false
+  seconds: 7
+  stars: 2
+  code: |
+    from gpiozero import DigitalInputDevice, LED
+    from time import sleep
+
+    sensor = DigitalInputDevice(17)       # reads the module's OUT pin
+    warning = LED(27)
+
+    while True:
+        if sensor.value == 0:             # this module pulls OUT LOW when it sees something
+            warning.on()
+        else:
+            warning.off()
+        sleep(0.1)
