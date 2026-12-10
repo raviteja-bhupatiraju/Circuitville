@@ -4,6 +4,8 @@ Circuitville is a Raspberry Pi and electronics simulator for beginners.
 Build circuits on a schematic or a breadboard, watch real voltages and currents flow, write ordinary
 `gpiozero` / `RPi.GPIO` Python that controls them, and play through a hand-made game of levels that teaches the ideas one at a time.
 
+![Circuitville running a Raspberry Pi circuit: a knob read through an ADC lights a bar of LEDs through a shift register](screenshots/circuitville.png)
+
 ## Getting started
 
 With [Rust](https://rustup.rs) installed:
